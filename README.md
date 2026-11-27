@@ -28,6 +28,7 @@ The `Alchyr.Sts2.ModAnalyzers` package fails the build when a model is missing l
 | `NarutoSagaCode/Bonds` | Squads and factions, bond rules, formation (rest site, elite reward), combat triggers |
 | `NarutoSagaCode/Cards` | `NarutoCard` base class plus `Basic`, `Rampage`, `Genjutsu`, `Bond`, `General` |
 | `NarutoSagaCode/Powers`, `Relics` | Card powers and the 9 relics |
+| `NarutoSagaCode/Patches` | Harmony patches (relic collection grouping) |
 | `NarutoSaga/localization/{eng,zhs}` | All text |
 
 Extension points: powers and relics can implement `IChakraListener`, `IFirstChakraGainListener`,
@@ -67,6 +68,9 @@ Extension points: powers and relics can implement `IChakraListener`, `IFirstChak
 - The design gave no upgrade for Hundred Puppets, so I picked one: 3 -> 4 damage per hit.
 - Jashin Ritual's reflect lasts until the start of your next turn and returns the full damage of each
   enemy attack you take (blocked damage included).
+- Every card and relic of the character shows in the card library and relic collection without being
+  found first. In the relic collection they are all grouped in one "Jinchuriki Relics" section after the
+  Event section (`Patches/RelicCollectionPatch.cs`).
 
 ## Not in this version
 

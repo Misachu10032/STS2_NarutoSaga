@@ -18,4 +18,7 @@ public class NarutoCardPool : CustomCardPoolModel
     public override Color DeckEntryCardColor => new("f28c28");
 
     public override bool IsColorless => false;
+
+    /// <summary>Show every card of the character in the card library without having to find it first.</summary>
+    public override bool SeenByDefault => true;
 }
