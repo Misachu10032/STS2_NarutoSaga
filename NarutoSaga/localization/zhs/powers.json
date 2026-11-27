@@ -4,5 +4,14 @@
   "NARUTOSAGA-CHAKRA_POWER.smartDescription": "你拥有[blue]{Amount}[/blue]条尾巴。\n1：回合开始时获得[blue]3[/blue]点[gold]格挡[/gold]。\n2：每回合第一张攻击牌额外造成[blue]3[/blue]点伤害。\n3：回合开始时获得[blue]1[/blue]点能量。第一次进入时回复[blue]3[/blue]点生命。\n4：+[blue]1[/blue][gold]力量[/gold]，之后每多 1 条尾巴再 +[blue]1[/blue]。\n5：+[blue]2[/blue][gold]敏捷[/gold]。\n6：回合开始时获得[blue]1[/blue]点能量。第一次进入时回复[blue]6[/blue]点生命。\n7：回合开始时多抽[blue]1[/blue]张牌。\n8：回合结束时获得[blue]8[/blue]点[gold]格挡[/gold]。\n9：进入[gold]尾兽化[/gold]。",
   "NARUTOSAGA-JINCHURIKI_MODE_POWER.title": "尾兽化",
   "NARUTOSAGA-JINCHURIKI_MODE_POWER.description": "视为 9 尾：拥有全部尾兽能力。你造成的伤害翻倍。\n下回合结束时，失去[blue]12[/blue]点生命，查克拉归零。",
-  "NARUTOSAGA-JINCHURIKI_MODE_POWER.smartDescription": "视为 9 尾：拥有全部尾兽能力。你造成的伤害翻倍。\n下回合结束时，失去[blue]12[/blue]点生命，查克拉归零。"
+  "NARUTOSAGA-JINCHURIKI_MODE_POWER.smartDescription": "视为 9 尾：拥有全部尾兽能力。你造成的伤害翻倍。\n下回合结束时，失去[blue]12[/blue]点生命，查克拉归零。",
+  "NARUTOSAGA-GENJUTSU_POWER.title": "幻术",
+  "NARUTOSAGA-GENJUTSU_POWER.description": "减少该敌人下一次攻击的总伤害。\n若攻击被完全抵消：取消这次攻击（附带的负面效果一并取消），敌人改为打在自己身上，你获得[blue]1[/blue]点[gold]查克拉[/gold]，然后[gold]幻术[/gold]清零。\n敌人不攻击时不消耗，每回合结束时 -[blue]3[/blue]。",
+  "NARUTOSAGA-GENJUTSU_POWER.smartDescription": "该敌人下一次攻击的总伤害减少[blue]{Amount}[/blue]。\n若攻击被完全抵消：取消这次攻击（附带的负面效果一并取消），敌人改为打在自己身上，你获得[blue]1[/blue]点[gold]查克拉[/gold]，然后[gold]幻术[/gold]清零。\n敌人不攻击时不消耗，每回合结束时 -[blue]3[/blue]。",
+  "NARUTOSAGA-DOJUTSU_POWER.title": "瞳力",
+  "NARUTOSAGA-DOJUTSU_POWER.description": "你每次施加[gold]幻术[/gold]时，层数增加。",
+  "NARUTOSAGA-DOJUTSU_POWER.smartDescription": "你每次施加[gold]幻术[/gold]时，层数 +[blue]{Amount}[/blue]（全体幻术对每名敌人各 +[blue]{Amount}[/blue]）。",
+  "NARUTOSAGA-INFINITE_TSUKUYOMI_POWER.title": "无限月读",
+  "NARUTOSAGA-INFINITE_TSUKUYOMI_POWER.description": "[gold]幻术[/gold]完全抵消攻击后不再清零，只在每回合结束时 -[blue]3[/blue]。",
+  "NARUTOSAGA-INFINITE_TSUKUYOMI_POWER.smartDescription": "[gold]幻术[/gold]完全抵消攻击后不再清零，只在每回合结束时 -[blue]3[/blue]。"
 }

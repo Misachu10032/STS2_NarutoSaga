@@ -4,5 +4,14 @@
   "NARUTOSAGA-CHAKRA_POWER.smartDescription": "You have [blue]{Amount}[/blue] {Amount:plural:tail|tails}.\n1: Start of turn, gain [blue]3[/blue] [gold]Block[/gold].\n2: Your first Attack each turn deals [blue]3[/blue] extra damage.\n3: Start of turn, gain [blue]1[/blue] energy. First time: heal [blue]3[/blue].\n4: +[blue]1[/blue] [gold]Strength[/gold], +[blue]1[/blue] per extra tail.\n5: +[blue]2[/blue] [gold]Dexterity[/gold].\n6: Start of turn, gain [blue]1[/blue] energy. First time: heal [blue]6[/blue].\n7: Draw [blue]1[/blue] extra card each turn.\n8: End of turn, gain [blue]8[/blue] [gold]Block[/gold].\n9: Enter [gold]Jinchuriki Mode[/gold].",
   "NARUTOSAGA-JINCHURIKI_MODE_POWER.title": "Jinchuriki Mode",
   "NARUTOSAGA-JINCHURIKI_MODE_POWER.description": "Counts as 9 tails: all tailed beast passives are active. Damage you deal is doubled.\nAt the end of next turn, lose [blue]12[/blue] HP and your chakra drops to [blue]0[/blue].",
-  "NARUTOSAGA-JINCHURIKI_MODE_POWER.smartDescription": "Counts as 9 tails: all tailed beast passives are active. Damage you deal is doubled.\nAt the end of next turn, lose [blue]12[/blue] HP and your chakra drops to [blue]0[/blue]."
+  "NARUTOSAGA-JINCHURIKI_MODE_POWER.smartDescription": "Counts as 9 tails: all tailed beast passives are active. Damage you deal is doubled.\nAt the end of next turn, lose [blue]12[/blue] HP and your chakra drops to [blue]0[/blue].",
+  "NARUTOSAGA-GENJUTSU_POWER.title": "Genjutsu",
+  "NARUTOSAGA-GENJUTSU_POWER.description": "Reduces the total damage of this enemy's next attack.\nIf the attack is fully negated, it is cancelled (with its debuffs), the enemy hits itself instead and you gain [blue]1[/blue] [gold]Chakra[/gold]. Then [gold]Genjutsu[/gold] is cleared.\nIf the enemy doesn't attack, it loses [blue]3[/blue] at the end of the round.",
+  "NARUTOSAGA-GENJUTSU_POWER.smartDescription": "Reduces the total damage of this enemy's next attack by [blue]{Amount}[/blue].\nIf the attack is fully negated, it is cancelled (with its debuffs), the enemy hits itself instead and you gain [blue]1[/blue] [gold]Chakra[/gold]. Then [gold]Genjutsu[/gold] is cleared.\nIf the enemy doesn't attack, it loses [blue]3[/blue] at the end of the round.",
+  "NARUTOSAGA-DOJUTSU_POWER.title": "Dojutsu",
+  "NARUTOSAGA-DOJUTSU_POWER.description": "Whenever you apply [gold]Genjutsu[/gold], apply that much more.",
+  "NARUTOSAGA-DOJUTSU_POWER.smartDescription": "Whenever you apply [gold]Genjutsu[/gold], apply [blue]{Amount}[/blue] more (to each enemy).",
+  "NARUTOSAGA-INFINITE_TSUKUYOMI_POWER.title": "Infinite Tsukuyomi",
+  "NARUTOSAGA-INFINITE_TSUKUYOMI_POWER.description": "[gold]Genjutsu[/gold] is no longer cleared after fully negating an attack. It only loses [blue]3[/blue] at the end of each round.",
+  "NARUTOSAGA-INFINITE_TSUKUYOMI_POWER.smartDescription": "[gold]Genjutsu[/gold] is no longer cleared after fully negating an attack. It only loses [blue]3[/blue] at the end of each round."
 }
