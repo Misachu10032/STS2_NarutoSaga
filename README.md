@@ -71,8 +71,8 @@ Extension points: powers and relics can implement `IChakraListener`, `IFirstChak
 ## Not in this version
 
 - UI and audio: tails behind the character, chain icon on bonded cards (for now a hover tip shows squad
-  and partners), the first-time faction warning popup, intent numbers that include Genjutsu, card and
-  relic art (base-game placeholders are used), character visuals.
+  and partners), the first-time faction warning popup, intent numbers that include Genjutsu, card art (for now a
+  generated color per type: Attack red, Skill blue, Power gold), relic art (base-game placeholders), character visuals.
 - Act 3 routes and the new enemies, elites and bosses.
 - Multiplayer has not been considered beyond not crashing; the design targets single player.
 

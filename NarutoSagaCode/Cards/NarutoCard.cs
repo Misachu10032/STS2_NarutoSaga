@@ -31,6 +31,9 @@ public abstract class NarutoCard(int cost, CardType type, CardRarity rarity, Tar
     public override string PortraitPath => Placeholders.CardPortrait;
     public override string BetaPortraitPath => Placeholders.CardPortrait;
 
+    /// <summary>Placeholder art colored by card type until real portraits exist.</summary>
+    public override Godot.Texture2D? CustomPortrait => Placeholders.CardArt(Type);
+
     /// <summary>人物. None for basic and tailed beast cards.</summary>
     public virtual Shinobi Shinobi => Shinobi.None;
 
