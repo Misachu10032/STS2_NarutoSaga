@@ -37,5 +37,11 @@
   "NARUTOSAGA-SAGE_TRANSFORMATION_POWER.smartDescription": "回合开始时失去[blue]2[/blue]点生命，获得[blue]{Amount}[/blue]点[gold]力量[/gold]和[blue]1[/blue]点[gold]查克拉[/gold]（3 尾时为[blue]2[/blue]）。",
   "NARUTOSAGA-FULL_TAILED_BEAST_MODE_POWER.title": "完全尾兽化",
   "NARUTOSAGA-FULL_TAILED_BEAST_MODE_POWER.description": "[gold]尾兽化[/gold]结束时，[gold]查克拉[/gold]降到[blue]5[/blue]层而不是 0，失去的生命减半。",
-  "NARUTOSAGA-FULL_TAILED_BEAST_MODE_POWER.smartDescription": "[gold]尾兽化[/gold]结束时，[gold]查克拉[/gold]降到[blue]5[/blue]层而不是 0，失去的生命减半。"
+  "NARUTOSAGA-FULL_TAILED_BEAST_MODE_POWER.smartDescription": "[gold]尾兽化[/gold]结束时，[gold]查克拉[/gold]降到[blue]5[/blue]层而不是 0，失去的生命减半。",
+  "NARUTOSAGA-HELL_VIEWING_POWER.title": "奈落见之术",
+  "NARUTOSAGA-HELL_VIEWING_POWER.description": "每当敌人陷入[gold]幻术[/gold]，额外获得[gold]查克拉[/gold]并抽牌。",
+  "NARUTOSAGA-HELL_VIEWING_POWER.smartDescription": "每当敌人陷入[gold]幻术[/gold]，额外获得[blue]{Amount}[/blue]点[gold]查克拉[/gold]并抽[blue]{Amount}[/blue]张牌。",
+  "NARUTOSAGA-ETERNAL_MANGEKYO_POWER.title": "永恒万花筒",
+  "NARUTOSAGA-ETERNAL_MANGEKYO_POWER.description": "每当敌人陷入[gold]幻术[/gold]，抽牌并获得能量。",
+  "NARUTOSAGA-ETERNAL_MANGEKYO_POWER.smartDescription": "每当敌人陷入[gold]幻术[/gold]，抽[blue]{Amount}[/blue]张牌并获得[blue]{Amount}[/blue]点能量。"
 }

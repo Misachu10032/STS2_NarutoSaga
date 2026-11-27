@@ -37,5 +37,11 @@
   "NARUTOSAGA-SAGE_TRANSFORMATION_POWER.smartDescription": "At the start of your turn, lose [blue]2[/blue] HP, gain [blue]{Amount}[/blue] [gold]Strength[/gold] and [blue]1[/blue] [gold]Chakra[/gold] ([blue]2[/blue] with 3 tails).",
   "NARUTOSAGA-FULL_TAILED_BEAST_MODE_POWER.title": "Full Tailed Beast Mode",
   "NARUTOSAGA-FULL_TAILED_BEAST_MODE_POWER.description": "When [gold]Jinchuriki Mode[/gold] ends, [gold]Chakra[/gold] drops to [blue]5[/blue] instead of 0 and you lose half as much HP.",
-  "NARUTOSAGA-FULL_TAILED_BEAST_MODE_POWER.smartDescription": "When [gold]Jinchuriki Mode[/gold] ends, [gold]Chakra[/gold] drops to [blue]5[/blue] instead of 0 and you lose half as much HP."
+  "NARUTOSAGA-FULL_TAILED_BEAST_MODE_POWER.smartDescription": "When [gold]Jinchuriki Mode[/gold] ends, [gold]Chakra[/gold] drops to [blue]5[/blue] instead of 0 and you lose half as much HP.",
+  "NARUTOSAGA-HELL_VIEWING_POWER.title": "Hell Viewing",
+  "NARUTOSAGA-HELL_VIEWING_POWER.description": "Whenever an enemy is trapped in [gold]Genjutsu[/gold], gain extra [gold]Chakra[/gold] and draw cards.",
+  "NARUTOSAGA-HELL_VIEWING_POWER.smartDescription": "Whenever an enemy is trapped in [gold]Genjutsu[/gold], gain [blue]{Amount}[/blue] extra [gold]Chakra[/gold] and draw [blue]{Amount}[/blue] {Amount:plural:card|cards}.",
+  "NARUTOSAGA-ETERNAL_MANGEKYO_POWER.title": "Eternal Mangekyo",
+  "NARUTOSAGA-ETERNAL_MANGEKYO_POWER.description": "Whenever an enemy is trapped in [gold]Genjutsu[/gold], draw cards and gain energy.",
+  "NARUTOSAGA-ETERNAL_MANGEKYO_POWER.smartDescription": "Whenever an enemy is trapped in [gold]Genjutsu[/gold], draw [blue]{Amount}[/blue] {Amount:plural:card|cards} and gain [blue]{Amount}[/blue] energy."
 }
