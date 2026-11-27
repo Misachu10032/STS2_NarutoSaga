@@ -22,10 +22,10 @@ public interface IChakraListener
     Task AfterJinchurikiModeEnded(PlayerChoiceContext ctx, Player player) => Task.CompletedTask;
 }
 
-/// <summary>Notified the first time each turn the player spends chakra.</summary>
-public interface IFirstChakraSpendListener
+/// <summary>Notified the first time each turn the player gains chakra.</summary>
+public interface IFirstChakraGainListener
 {
-    Task AfterFirstChakraSpentThisTurn(PlayerChoiceContext ctx, Player player);
+    Task AfterFirstChakraGainedThisTurn(PlayerChoiceContext ctx, Player player);
 }
 
 /// <summary>What happens when Jinchuriki Mode ends. Listeners such as Full Tailed Beast Mode can change the values.</summary>

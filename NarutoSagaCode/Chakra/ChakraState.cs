@@ -51,7 +51,7 @@ public sealed class ChakraState
 
     // Per-turn flags.
     public bool LostHpThisTurn { get; set; }
-    public bool SpentChakraThisTurn { get; set; }
+    public bool GainedChakraThisTurn { get; set; }
     public CardModel? FirstAttackThisTurn { get; set; }
     public bool FirstAttackFinished { get; set; }
     public int CardsPlayedThisTurn { get; set; }
@@ -63,7 +63,7 @@ public sealed class ChakraState
     {
         PeakTails = Chakra;
         LostHpThisTurn = false;
-        SpentChakraThisTurn = false;
+        GainedChakraThisTurn = false;
         FirstAttackThisTurn = null;
         FirstAttackFinished = false;
         CardsPlayedThisTurn = 0;

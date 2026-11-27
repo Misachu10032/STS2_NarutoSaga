@@ -34,6 +34,15 @@ public static class ChakraCmd
         state.PeakTails = Math.Max(state.PeakTails, state.Chakra);
         await AfterTailsChanged(ctx, player);
 
+        if (!state.GainedChakraThisTurn)
+        {
+            state.GainedChakraThisTurn = true;
+            foreach (var listener in NarutoListeners.Of<IFirstChakraGainListener>(player))
+            {
+                await listener.AfterFirstChakraGainedThisTurn(ctx, player);
+            }
+        }
+
         if (state.Chakra >= ChakraState.MaxChakra)
         {
             await EnterJinchurikiMode(ctx, player);
@@ -50,18 +59,9 @@ public static class ChakraCmd
         state.Chakra -= amount;
         await SyncDisplay(ctx, player);
 
-        var firstThisTurn = !state.SpentChakraThisTurn;
-        state.SpentChakraThisTurn = true;
         foreach (var listener in NarutoListeners.Of<IChakraListener>(player))
         {
             await listener.AfterChakraSpent(ctx, player, amount);
-        }
-        if (firstThisTurn)
-        {
-            foreach (var listener in NarutoListeners.Of<IFirstChakraSpendListener>(player))
-            {
-                await listener.AfterFirstChakraSpentThisTurn(ctx, player);
-            }
         }
         return true;
     }

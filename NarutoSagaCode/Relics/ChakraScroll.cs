@@ -8,15 +8,15 @@ using NarutoSaga.NarutoSagaCode.Core;
 
 namespace NarutoSaga.NarutoSagaCode.Relics;
 
-/// <summary>查克拉卷轴：每回合第一次消耗查克拉时，获得 4 格挡。</summary>
-public sealed class ChakraScroll : NarutoRelic, IFirstChakraSpendListener
+/// <summary>查克拉卷轴：每回合第一次获得查克拉时，获得 4 格挡。</summary>
+public sealed class ChakraScroll : NarutoRelic, IFirstChakraGainListener
 {
     public override RelicRarity Rarity => RelicRarity.Common;
     protected override string PlaceholderIcon => "ninja_scroll";
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(4m, ValueProp.Unpowered)];
 
-    public async Task AfterFirstChakraSpentThisTurn(PlayerChoiceContext ctx, Player player)
+    public async Task AfterFirstChakraGainedThisTurn(PlayerChoiceContext ctx, Player player)
     {
         if (player != Owner) return;
         Flash();
