@@ -188,8 +188,6 @@ public static class ChakraCmd
 
         if (info.HpLoss > 0)
         {
-            // The mode's own HP cost must not refill chakra via "first HP loss each turn".
-            state.LostHpThisTurn = true;
             await LoseHp(ctx, player, info.HpLoss);
         }
 

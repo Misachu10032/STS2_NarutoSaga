@@ -21,7 +21,6 @@ namespace NarutoSaga.NarutoSagaCode.Chakra;
 ///  7 tails (Chomei)   - draw 1 extra card at the start of turn
 ///  8 tails (Gyuki)    - end of turn: gain 8 Block
 ///  9 tails (Kurama)   - Jinchuriki Mode: double damage, ends at the end of next turn
-/// Also: the first time each turn the player loses HP, gain 1 chakra.
 /// </summary>
 public sealed class TailedBeastHooks() : CustomSingletonModel(HookType.Combat)
 {
@@ -68,17 +67,6 @@ public sealed class TailedBeastHooks() : CustomSingletonModel(HookType.Combat)
                 await ChakraCmd.EndJinchurikiMode(ctx, player);
             }
         }
-    }
-
-    public override async Task AfterCurrentHpChanged(Creature creature, decimal delta)
-    {
-        if (delta >= 0 || creature.Player is not { } player || creature.IsDead) return;
-        if (!CombatManager.Instance.IsInProgress) return;
-
-        var state = ChakraState.Of(player);
-        if (state.LostHpThisTurn) return;
-        state.LostHpThisTurn = true;
-        await ChakraCmd.Gain(new ThrowingPlayerChoiceContext(), player, 1);
     }
 
     public override Task BeforeCardPlayed(CardPlay cardPlay)

@@ -50,7 +50,6 @@ public sealed class ChakraState
     public int DexterityGranted { get; set; }
 
     // Per-turn flags.
-    public bool LostHpThisTurn { get; set; }
     public bool GainedChakraThisTurn { get; set; }
     public CardModel? FirstAttackThisTurn { get; set; }
     public bool FirstAttackFinished { get; set; }
@@ -62,7 +61,6 @@ public sealed class ChakraState
     public void StartTurn()
     {
         PeakTails = Chakra;
-        LostHpThisTurn = false;
         GainedChakraThisTurn = false;
         FirstAttackThisTurn = null;
         FirstAttackFinished = false;
