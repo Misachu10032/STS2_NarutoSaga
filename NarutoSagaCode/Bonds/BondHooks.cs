@@ -14,8 +14,8 @@ namespace NarutoSaga.NarutoSagaCode.Bonds;
 /// <summary>
 /// Bond triggers in combat. When the player plays a bonded card from hand:
 ///  - pair-type bonds: if the partner is not in hand, it moves from the draw/discard pile to hand
-///    (not with a full hand). Mentor/partner bonds make it cost 1 less this turn; the jinchuriki
-///    partner also gives 1 chakra.
+///    (not with a full hand). Mentor/partner bonds make it cost 1 less this turn, even when it was
+///    already in hand (that alone is not a trigger); the jinchuriki partner also gives 1 chakra.
 ///  - trios: the other two cards are auto-played for free from wherever they are, at the same target.
 /// Each trigger gives 1 chakra. Each bond triggers once per turn; auto-played cards never trigger bonds.
 /// Exhausted cards do not take part.
@@ -78,13 +78,16 @@ public sealed class BondHooks() : CustomSingletonModel(HookType.Combat)
     {
         var partner = partners[0];
         var hand = player.PlayerCombatState!.Hand;
-        if (partner.Pile?.Type == PileType.Hand || hand.Cards.Count >= CardPile.MaxCardsInHand) return [];
+        if (partner.Pile?.Type == PileType.Hand)
+        {
+            // Partner already in hand: the bond does not trigger, but the mentor/partner discount still applies.
+            ReduceCost(player, kind, partner);
+            return [];
+        }
+        if (hand.Cards.Count >= CardPile.MaxCardsInHand) return [];
 
         await CardPileCmd.Add(partner, PileType.Hand);
-        if (kind is BondKind.Mentor or BondKind.Partner or BondKind.JinchurikiPartner)
-        {
-            partner.EnergyCost.AddThisTurn(-1, reduceOnly: true);
-        }
+        ReduceCost(player, kind, partner);
         if (kind == BondKind.JinchurikiPartner)
         {
             await ChakraCmd.Gain(ctx, player, 1);
@@ -96,6 +99,14 @@ public sealed class BondHooks() : CustomSingletonModel(HookType.Combat)
             listener.OnCardBroughtByBond(player, partner, kind);
         }
         return [partner];
+    }
+
+    /// <summary>Mentor/partner bonds: the partner costs 1 less this turn (at most once per card per turn).</summary>
+    private static void ReduceCost(Player player, BondKind kind, CardModel partner)
+    {
+        if (kind is not (BondKind.Mentor or BondKind.Partner or BondKind.JinchurikiPartner)) return;
+        if (!BondCombatState.Of(player).CostReducedThisTurn.Add(partner)) return;
+        partner.EnergyCost.AddThisTurn(-1, reduceOnly: true);
     }
 
     private static async Task<List<CardModel>> AutoPlayTrio(PlayerChoiceContext ctx, CardPlay cardPlay, List<CardModel> partners)

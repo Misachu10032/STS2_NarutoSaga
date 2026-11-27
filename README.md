@@ -49,7 +49,8 @@ Extension points: powers and relics can implement `IChakraListener`, `IFirstChak
 ## Choices made where the design was open
 
 - A bond "triggers" (1 chakra, once per turn) only when something happens. A pair's partner must actually
-  be pulled into hand; if it is already in hand, or the hand is full, nothing triggers. For a trio, at
+  be pulled into hand; if it is already in hand, or the hand is full, nothing triggers. Mentor / partner
+  bonds still give the partner its -1 cost this turn when it is already in hand (once per card per turn). For a trio, at
   least one other member must be auto-played.
 - Mentor / partner bonds work with any card of the two characters, not only the "typical" combo.
 - Orochimaru cards (Sound + Sannin) bonded together use the squad matching the current faction lock.
