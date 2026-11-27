@@ -31,12 +31,12 @@ public class NamelessJinchuriki : PlaceholderCharacterModel
         ModelDb.Card<Strike>(),
         ModelDb.Card<Strike>(),
         ModelDb.Card<Strike>(),
-        ModelDb.Card<Strike>(),
         ModelDb.Card<Defend>(),
         ModelDb.Card<Defend>(),
         ModelDb.Card<Defend>(),
         ModelDb.Card<Defend>(),
-        ModelDb.Card<Defend>(),
+        ModelDb.Card<ChakraRefine>(),
+        ModelDb.Card<TailedBeastClaw>(),
     ];
 
     public override IReadOnlyList<RelicModel> StartingRelics => [ModelDb.Relic<SealingFormula>()];

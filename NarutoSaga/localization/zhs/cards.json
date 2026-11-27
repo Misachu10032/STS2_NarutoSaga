@@ -2,5 +2,9 @@
   "NARUTOSAGA-STRIKE.title": "打击",
   "NARUTOSAGA-STRIKE.description": "造成{Damage:diff()}点伤害。",
   "NARUTOSAGA-DEFEND.title": "防御",
-  "NARUTOSAGA-DEFEND.description": "获得{Block:diff()}点[gold]格挡[/gold]。"
+  "NARUTOSAGA-DEFEND.description": "获得{Block:diff()}点[gold]格挡[/gold]。",
+  "NARUTOSAGA-CHAKRA_REFINE.title": "查克拉提炼",
+  "NARUTOSAGA-CHAKRA_REFINE.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n获得{Chakra:diff()}点[gold]查克拉[/gold]。",
+  "NARUTOSAGA-TAILED_BEAST_CLAW.title": "尾兽爪击",
+  "NARUTOSAGA-TAILED_BEAST_CLAW.description": "造成{Damage:diff()}点伤害。\n[gold]3 尾：[/gold]施加{VulnerablePower:diff()}层[gold]易伤[/gold]。"
 }

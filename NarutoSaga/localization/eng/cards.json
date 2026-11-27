@@ -2,5 +2,9 @@
   "NARUTOSAGA-STRIKE.title": "Strike",
   "NARUTOSAGA-STRIKE.description": "Deal {Damage:diff()} damage.",
   "NARUTOSAGA-DEFEND.title": "Defend",
-  "NARUTOSAGA-DEFEND.description": "Gain {Block:diff()} [gold]Block[/gold]."
+  "NARUTOSAGA-DEFEND.description": "Gain {Block:diff()} [gold]Block[/gold].",
+  "NARUTOSAGA-CHAKRA_REFINE.title": "Chakra Refining",
+  "NARUTOSAGA-CHAKRA_REFINE.description": "Gain {Block:diff()} [gold]Block[/gold].\nGain {Chakra:diff()} [gold]Chakra[/gold].",
+  "NARUTOSAGA-TAILED_BEAST_CLAW.title": "Tailed Beast Claw",
+  "NARUTOSAGA-TAILED_BEAST_CLAW.description": "Deal {Damage:diff()} damage.\n[gold]3 Tails:[/gold] Apply {VulnerablePower:diff()} [gold]Vulnerable[/gold]."
 }
