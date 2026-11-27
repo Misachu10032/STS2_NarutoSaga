@@ -17,7 +17,8 @@ namespace NarutoSaga.NarutoSagaCode.Bonds;
 ///    (not with a full hand). The partner costs 1 less this turn. A partner already in hand also counts
 ///    as a trigger (it just gets the discount); the jinchuriki partner gives 1 extra chakra when pulled.
 ///  - trios: the other two cards are auto-played for free from wherever they are, at the same target.
-/// Each trigger gives 1 chakra. Each card's bond triggers once per turn; auto-played cards never trigger bonds.
+/// Each trigger gives 1 chakra. A trigger uses up the bond for every card in it this turn; auto-played
+/// cards never trigger bonds.
 /// Exhausted cards do not take part.
 /// </summary>
 public sealed class BondHooks() : CustomSingletonModel(HookType.Combat)
@@ -61,7 +62,9 @@ public sealed class BondHooks() : CustomSingletonModel(HookType.Combat)
         }
         if (brought.Count == 0) return;
 
+        // Every card of the bond counts as triggered: after A pulls B, playing B does not trigger again.
         state.TriggeredThisTurn.Add(played);
+        foreach (var partner in partners) state.TriggeredThisTurn.Add(partner);
         state.TriggersThisTurn++;
         await ChakraCmd.Gain(ctx, player, 1);
 

@@ -48,8 +48,8 @@ Extension points: powers and relics can implement `IChakraListener`, `IFirstChak
 
 ## Choices made where the design was open
 
-- Each card's bond triggers (1 chakra) at most once per turn, so A can trigger and then B can trigger
-  back, but neither again that turn. For a pair, the partner is pulled into hand, or, if it is already in
+- A bond triggers (1 chakra) at most once per turn: when A triggers, A and its partner(s) all count as
+  triggered, so playing B afterwards does not trigger again. For a pair, the partner is pulled into hand, or, if it is already in
   hand, it just counts as triggered; with a full hand nothing happens. Every pair-type bond (same-squad,
   mentor, partner) makes the partner cost 1 less this turn (once per card per turn). For a trio, at least
   one other member must be auto-played.
