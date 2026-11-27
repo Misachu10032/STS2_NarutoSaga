@@ -7,7 +7,6 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
-using NarutoSaga.NarutoSagaCode.Chakra;
 using NarutoSaga.NarutoSagaCode.Core;
 
 namespace NarutoSaga.NarutoSagaCode.Genjutsu;
@@ -74,7 +73,7 @@ public static class GenjutsuCmd
 
     /// <summary>
     /// "The enemy is trapped in Genjutsu": its attack was fully negated. It hits itself (or another enemy with
-    /// Mind Body Disturbance), the caster gains 1 chakra and Genjutsu listeners trigger.
+    /// Mind Body Disturbance) and Genjutsu listeners trigger.
     /// </summary>
     public static async Task TrapEnemy(PlayerChoiceContext ctx, GenjutsuPower power, decimal attackTotal)
     {
@@ -108,7 +107,6 @@ public static class GenjutsuCmd
         }
 
         if (caster == null || caster.Creature.IsDead) return;
-        await ChakraCmd.Gain(ctx, caster, 1);
         foreach (var listener in NarutoListeners.Of<IGenjutsuListener>(caster))
         {
             await listener.AfterEnemyTrapped(ctx, caster, enemy);

@@ -17,7 +17,7 @@ namespace NarutoSaga.NarutoSagaCode.Genjutsu;
 /// 幻术 (Genjutsu): stacks of damage reduction placed on an enemy ("single-target Block that is kept").
 ///  - Attack total > Genjutsu: the attack is reduced by the Genjutsu amount, then Genjutsu becomes 0.
 ///  - Attack total &lt;= Genjutsu: the attack is cancelled (debuffs from that move too), the enemy deals the
-///    damage to itself and the caster gains 1 chakra. Genjutsu is cleared (unless Infinite Tsukuyomi).
+///    damage to itself. Genjutsu is cleared (unless Infinite Tsukuyomi).
 ///  - Enemy does not attack: Genjutsu is not consumed and loses 3 at the end of each round.
 /// Multi-hit attacks are judged by their total damage.
 /// </summary>

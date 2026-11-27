@@ -8,7 +8,7 @@ using NarutoSaga.NarutoSagaCode.Genjutsu;
 
 namespace NarutoSaga.NarutoSagaCode.Powers;
 
-/// <summary>魔幻·奈落见之术：每当敌人陷入幻术，额外获得 1 查克拉并抽 1 张牌。</summary>
+/// <summary>魔幻·奈落见之术：每当敌人陷入幻术，获得 1 查克拉并抽 1 张牌。</summary>
 public sealed class HellViewingPower : NarutoPower, IGenjutsuListener
 {
     public override PowerType Type => PowerType.Buff;
