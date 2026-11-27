@@ -105,7 +105,7 @@ public sealed class TailedBeastHooks() : CustomSingletonModel(HookType.Combat)
     /// <summary>Two Tails: the first Attack each turn deals 3 extra damage.</summary>
     public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
-        if (dealer?.Player is not { } player || cardSource is not { Type: CardType.Attack }) return 0m;
+        if (dealer?.Player is not { } player || cardSource is not { Type: CardType.Attack, IsMutable: true }) return 0m;
         if (!props.IsPoweredAttack() || cardSource.Owner != player) return 0m;
 
         var state = ChakraState.Of(player);
