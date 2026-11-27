@@ -1,0 +1,5 @@
+{
+  "OPTION_NARUTOSAGA_BOND.name": "结缘",
+  "OPTION_NARUTOSAGA_BOND.description": "选两张同小队的牌（或指定的师徒 / 搭档组合）结成羁绊，或为双人羁绊加入第三名成员，升级为三人羁绊。",
+  "OPTION_NARUTOSAGA_BOND.descriptionDisabled": "牌组中没有可以结成羁绊的牌。"
+}

@@ -1,0 +1,5 @@
+{
+  "OPTION_NARUTOSAGA_BOND.name": "Bond",
+  "OPTION_NARUTOSAGA_BOND.description": "Bond two cards of the same squad (or a mentor/partner pair), or add a third member to a pair to form a trio.",
+  "OPTION_NARUTOSAGA_BOND.descriptionDisabled": "No cards in your deck can form a bond."
+}
