@@ -2,7 +2,7 @@
 
 A Slay the Spire 2 character mod built on [BaseLib](https://github.com/Alchyr/BaseLib-StS2).
 The design lives in `杀戮尖塔2 火影角色 Mod 设计案：无名人柱力.md`. This first version adds the character,
-all 83 cards, 10 relics and the three mechanics. Bosses, elites and acts are the base game's;
+all 83 cards, 9 relics and the three mechanics. Bosses, elites and acts are the base game's;
 the act 3 routes, UI and audio come later.
 
 ## Build and install
@@ -27,10 +27,10 @@ The `Alchyr.Sts2.ModAnalyzers` package fails the build when a model is missing l
 | `NarutoSagaCode/Genjutsu` | Genjutsu / Dojutsu powers, `GenjutsuCmd`, debuff cancelling |
 | `NarutoSagaCode/Bonds` | Squads and factions, bond rules, formation (rest site, elite reward), combat triggers |
 | `NarutoSagaCode/Cards` | `NarutoCard` base class plus `Basic`, `Rampage`, `Genjutsu`, `Bond`, `General` |
-| `NarutoSagaCode/Powers`, `Relics` | Card powers and the 10 relics |
+| `NarutoSagaCode/Powers`, `Relics` | Card powers and the 9 relics |
 | `NarutoSaga/localization/{eng,zhs}` | All text |
 
-Extension points: powers and relics can implement `IChakraListener`, `IFirstChakraSpendListener`,
+Extension points: powers and relics can implement `IChakraListener`, `IFirstChakraGainListener`,
 `IGenjutsuListener`, `IBondListener`, `IBondCardBroughtListener` or `IBondFormedListener`.
 
 ## How the mechanics are implemented
