@@ -3,6 +3,7 @@ using Godot;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Models;
 using NarutoSaga.NarutoSagaCode.Cards.Basic;
+using NarutoSaga.NarutoSagaCode.Relics;
 
 namespace NarutoSaga.NarutoSagaCode.Character;
 
@@ -38,7 +39,7 @@ public class NamelessJinchuriki : PlaceholderCharacterModel
         ModelDb.Card<Defend>(),
     ];
 
-    public override IReadOnlyList<RelicModel> StartingRelics => [];
+    public override IReadOnlyList<RelicModel> StartingRelics => [ModelDb.Relic<SealingFormula>()];
 
     public override CardPoolModel CardPool => ModelDb.CardPool<NarutoCardPool>();
     public override RelicPoolModel RelicPool => ModelDb.RelicPool<NarutoRelicPool>();
