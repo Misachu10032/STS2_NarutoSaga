@@ -1,0 +1,6 @@
+{
+  "NARUTOSAGA-STRIKE.title": "Strike",
+  "NARUTOSAGA-STRIKE.description": "Deal {Damage:diff()} damage.",
+  "NARUTOSAGA-DEFEND.title": "Defend",
+  "NARUTOSAGA-DEFEND.description": "Gain {Block:diff()} [gold]Block[/gold]."
+}

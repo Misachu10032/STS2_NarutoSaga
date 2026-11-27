@@ -1,0 +1,17 @@
+{
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.title": "无名人柱力",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.titleObject": "无名人柱力",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.shortTitle": "人柱力",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.description": "一个没有村子的忍者，体内封印着九只尾兽的查克拉碎片。\n木叶和叛忍都想得到他，他结下的羁绊决定他站在哪一边。",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.pronounObject": "他",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.pronounSubject": "他",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.pronounPossessive": "他的",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.possessiveAdjective": "他的",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.aromaPrinciple": "查克拉",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.banter.alive.endTurnPing": "我是不会放弃的……",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.banter.dead.endTurnPing": "……封印……破了……",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.eventDeathPrevention": "体内的尾兽不会让我死在这里。",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.goldMonologue": "够吃一碗拉面了！",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.cardsModifierTitle": "人柱力卡牌",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.cardsModifierDescription": "无名人柱力的卡牌现在会出现在奖励和商店中。"
+}

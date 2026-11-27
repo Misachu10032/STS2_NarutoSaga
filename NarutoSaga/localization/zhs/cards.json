@@ -1,0 +1,6 @@
+{
+  "NARUTOSAGA-STRIKE.title": "打击",
+  "NARUTOSAGA-STRIKE.description": "造成{Damage:diff()}点伤害。",
+  "NARUTOSAGA-DEFEND.title": "防御",
+  "NARUTOSAGA-DEFEND.description": "获得{Block:diff()}点[gold]格挡[/gold]。"
+}

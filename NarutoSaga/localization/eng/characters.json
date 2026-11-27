@@ -1,0 +1,17 @@
+{
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.title": "The Nameless Jinchuriki",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.titleObject": "the Nameless Jinchuriki",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.shortTitle": "Jinchuriki",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.description": "A shinobi with no village, sealed with chakra from all nine tailed beasts.\nThe Leaf and the rogues both want him. The bonds he forms decide his side.",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.pronounObject": "him",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.pronounSubject": "he",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.pronounPossessive": "his",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.possessiveAdjective": "his",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.aromaPrinciple": "Chakra",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.banter.alive.endTurnPing": "Believe it...",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.banter.dead.endTurnPing": "...the seal... broke...",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.eventDeathPrevention": "The beasts inside won't let me die here.",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.goldMonologue": "Enough for a bowl of ramen!",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.cardsModifierTitle": "Jinchuriki Cards",
+  "NARUTOSAGA-NAMELESS_JINCHURIKI.cardsModifierDescription": "Nameless Jinchuriki cards will now appear in rewards and shops."
+}
