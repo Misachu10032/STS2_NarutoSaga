@@ -14,8 +14,8 @@ namespace NarutoSaga.NarutoSagaCode.Bonds;
 /// <summary>
 /// Bond triggers in combat. When the player plays a bonded card from hand:
 ///  - pair-type bonds: if the partner is not in hand, it moves from the draw/discard pile to hand
-///    (not with a full hand). Mentor/partner bonds make it cost 1 less this turn, even when it was
-///    already in hand (that alone is not a trigger); the jinchuriki partner also gives 1 chakra.
+///    (not with a full hand). The partner costs 1 less this turn, even when it was already in hand
+///    (that alone is not a trigger); the jinchuriki partner also gives 1 chakra when pulled.
 ///  - trios: the other two cards are auto-played for free from wherever they are, at the same target.
 /// Each trigger gives 1 chakra. Each bond triggers once per turn; auto-played cards never trigger bonds.
 /// Exhausted cards do not take part.
@@ -80,7 +80,7 @@ public sealed class BondHooks() : CustomSingletonModel(HookType.Combat)
         var hand = player.PlayerCombatState!.Hand;
         if (partner.Pile?.Type == PileType.Hand)
         {
-            // Partner already in hand: the bond does not trigger, but the mentor/partner discount still applies.
+            // Partner already in hand: the bond does not trigger, but the discount still applies.
             ReduceCost(player, kind, partner);
             return [];
         }
@@ -101,10 +101,10 @@ public sealed class BondHooks() : CustomSingletonModel(HookType.Combat)
         return [partner];
     }
 
-    /// <summary>Mentor/partner bonds: the partner costs 1 less this turn (at most once per card per turn).</summary>
+    /// <summary>Pair-type bonds: the partner costs 1 less this turn (at most once per card per turn).</summary>
     private static void ReduceCost(Player player, BondKind kind, CardModel partner)
     {
-        if (kind is not (BondKind.Mentor or BondKind.Partner or BondKind.JinchurikiPartner)) return;
+        if (!BondRules.IsPairLike(kind)) return;
         if (!BondCombatState.Of(player).CostReducedThisTurn.Add(partner)) return;
         partner.EnergyCost.AddThisTurn(-1, reduceOnly: true);
     }

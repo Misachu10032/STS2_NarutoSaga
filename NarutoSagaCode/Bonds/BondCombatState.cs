@@ -36,7 +36,7 @@ public sealed class BondCombatState
     /// <summary>Cards brought to hand or auto-played by bonds this turn (Power of Bonds).</summary>
     public HashSet<CardModel> BroughtThisTurn { get; } = [];
 
-    /// <summary>Partner cards that already got the mentor/partner cost discount this turn.</summary>
+    /// <summary>Partner cards that already got the pair bond cost discount this turn.</summary>
     public HashSet<CardModel> CostReducedThisTurn { get; } = [];
 
     public void StartTurn()
