@@ -1,0 +1,8 @@
+{
+  "NARUTOSAGA-CHAKRA_POWER.title": "尾兽查克拉",
+  "NARUTOSAGA-CHAKRA_POWER.description": "每层查克拉就是一条尾巴。第 N 层解锁第 N 只尾兽的能力（之前的保留）：\n1：回合开始时获得[blue]3[/blue]点[gold]格挡[/gold]。\n2：每回合第一张攻击牌额外造成[blue]3[/blue]点伤害。\n3：回合开始时获得[blue]1[/blue]点能量。第一次进入时回复[blue]3[/blue]点生命。\n4：+[blue]1[/blue][gold]力量[/gold]，之后每多 1 条尾巴再 +[blue]1[/blue]。\n5：+[blue]2[/blue][gold]敏捷[/gold]。\n6：回合开始时获得[blue]1[/blue]点能量。第一次进入时回复[blue]6[/blue]点生命。\n7：回合开始时多抽[blue]1[/blue]张牌。\n8：回合结束时获得[blue]8[/blue]点[gold]格挡[/gold]。\n9：进入[gold]尾兽化[/gold]。\n消耗查克拉而失去的尾巴，效果本回合保留。",
+  "NARUTOSAGA-CHAKRA_POWER.smartDescription": "你拥有[blue]{Amount}[/blue]条尾巴。\n1：回合开始时获得[blue]3[/blue]点[gold]格挡[/gold]。\n2：每回合第一张攻击牌额外造成[blue]3[/blue]点伤害。\n3：回合开始时获得[blue]1[/blue]点能量。第一次进入时回复[blue]3[/blue]点生命。\n4：+[blue]1[/blue][gold]力量[/gold]，之后每多 1 条尾巴再 +[blue]1[/blue]。\n5：+[blue]2[/blue][gold]敏捷[/gold]。\n6：回合开始时获得[blue]1[/blue]点能量。第一次进入时回复[blue]6[/blue]点生命。\n7：回合开始时多抽[blue]1[/blue]张牌。\n8：回合结束时获得[blue]8[/blue]点[gold]格挡[/gold]。\n9：进入[gold]尾兽化[/gold]。",
+  "NARUTOSAGA-JINCHURIKI_MODE_POWER.title": "尾兽化",
+  "NARUTOSAGA-JINCHURIKI_MODE_POWER.description": "视为 9 尾：拥有全部尾兽能力。你造成的伤害翻倍。\n下回合结束时，失去[blue]12[/blue]点生命，查克拉归零。",
+  "NARUTOSAGA-JINCHURIKI_MODE_POWER.smartDescription": "视为 9 尾：拥有全部尾兽能力。你造成的伤害翻倍。\n下回合结束时，失去[blue]12[/blue]点生命，查克拉归零。"
+}
