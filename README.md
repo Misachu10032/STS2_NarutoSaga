@@ -1,0 +1,81 @@
+# Naruto Saga: The Nameless Jinchuriki (StS2 mod)
+
+A Slay the Spire 2 character mod built on [BaseLib](https://github.com/Alchyr/BaseLib-StS2).
+The design lives in `杀戮尖塔2 火影角色 Mod 设计案：无名人柱力.md`. This first version adds the character,
+all 83 cards, 10 relics and the three mechanics. Bosses, elites and acts are the base game's;
+the act 3 routes, UI and audio come later.
+
+## Build and install
+
+1. Install BaseLib (3.4.8 or newer) into `Slay the Spire 2/mods` from its
+   [releases page](https://github.com/Alchyr/BaseLib-StS2/releases) (the `.dll`, `.pck` and `.json`).
+2. Run `dotnet build` (.NET 9 SDK). The Steam install is found automatically. To point at another install,
+   set `Sts2Path` in a `Directory.Build.props` (git-ignored).
+3. The build copies `NarutoSaga.dll`, `.pdb`, `.json` and `NarutoSaga.pck` to `mods/NarutoSaga`.
+   The `.pck` only holds the localization files (English and Simplified Chinese). BSchneppe.StS2.PckPacker
+   packs it, so you don't need Godot yet. Once real art and scenes exist, export with MegaDot through
+   `dotnet publish` (see `NarutoSaga.csproj`).
+
+The `Alchyr.Sts2.ModAnalyzers` package fails the build when a model is missing localization keys.
+
+## Layout
+
+| Folder | Contents |
+| --- | --- |
+| `NarutoSagaCode/Character` | Character (placeholder Ironclad visuals), card / relic / potion pools |
+| `NarutoSagaCode/Chakra` | Tailed Beast Chakra: per-combat state, commands, tail passives (`TailedBeastHooks`) |
+| `NarutoSagaCode/Genjutsu` | Genjutsu / Dojutsu powers, `GenjutsuCmd`, debuff cancelling |
+| `NarutoSagaCode/Bonds` | Squads and factions, bond rules, formation (rest site, elite reward), combat triggers |
+| `NarutoSagaCode/Cards` | `NarutoCard` base class plus `Basic`, `Rampage`, `Genjutsu`, `Bond`, `General` |
+| `NarutoSagaCode/Powers`, `Relics` | Card powers and the 10 relics |
+| `NarutoSaga/localization/{eng,zhs}` | All text |
+
+Extension points: powers and relics can implement `IChakraListener`, `IFirstChakraSpendListener`,
+`IGenjutsuListener`, `IBondListener`, `IBondCardBroughtListener` or `IBondFormedListener`.
+
+## How the mechanics are implemented
+
+- **Chakra / tails**: `ChakraState` is per player, per combat. `ChakraPower` only displays the number.
+  Tails lost by spending chakra keep their passives until next turn (`PeakTails`). The 4th and 5th tails
+  apply real Strength/Dexterity, which is taken back when the tails are lost. At 9 the player enters
+  Jinchuriki Mode, which ends at the end of next turn.
+- **Genjutsu**: `GenjutsuPower` (on the enemy) estimates the attack's total damage in `BeforeAttack`.
+  If Genjutsu covers it, the hit count becomes 0 and the enemy takes the damage itself. Otherwise each hit
+  is capped until the Genjutsu is used up.
+- **Bonds**: bond id, kind and squad are `[SavedProperty]` values on the deck card, so they persist in
+  saves. In combat a card's bond is read from its `DeckVersion`, so copies made in combat never carry one.
+  Removing or transforming a member breaks the whole bond the next time it is checked.
+
+## Choices made where the design was open
+
+- A bond "triggers" (1 chakra, once per turn) only when something happens. A pair's partner must actually
+  be pulled into hand; if it is already in hand, or the hand is full, nothing triggers. For a trio, at
+  least one other member must be auto-played.
+- Mentor / partner bonds work with any card of the two characters, not only the "typical" combo.
+- Orochimaru cards (Sound + Sannin) bonded together use the squad matching the current faction lock.
+  With no lock they prefer Sannin (neutral).
+- The elite-reward bond replaces the card reward and cannot be cancelled once chosen. The rest site and
+  Ichiraku Ramen flows can be cancelled.
+- Jinchuriki Mode doubles attack damage only, so Reaper Death Seal's percentage damage is not doubled.
+- Genjutsu decays by 3 at the end of each enemy turn. A negated move's debuffs are blocked until the next
+  turn starts; status cards that move adds are not blocked.
+- Mind Body Disturbance redirects the negated attack to a random other enemy.
+- Strength of a Hundred Seal only heals while you are damaged. When its charges run out, the power (and
+  its Jinchuriki-Mode-end heal) goes away.
+- The design gave no upgrade for these cards, so I picked one: Jashin Ritual (enemy loses 3 HP instead
+  of 1) and Hundred Puppets (3 -> 4 damage per hit).
+
+## Not in this version
+
+- UI and audio: tails behind the character, chain icon on bonded cards (for now a hover tip shows squad
+  and partners), the first-time faction warning popup, intent numbers that include Genjutsu, card and
+  relic art (base-game placeholders are used), character visuals.
+- Act 3 routes and the new enemies, elites and bosses.
+- Multiplayer has not been considered beyond not crashing; the design targets single player.
+
+## Testing status
+
+Everything compiles, and the analyzer confirms every model has text, but nothing has been tested in the
+game yet. Test these first: the elite reward "Bond" button (it opens a deck picker from the card reward
+screen), Ichiraku Ramen opening the picker when you enter a shop, Genjutsu against multi-hit enemy
+attacks, and trio auto-play from the draw pile.
