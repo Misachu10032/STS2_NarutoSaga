@@ -21,7 +21,7 @@
   "NARUTOSAGA-SHISUI_EYE.description": "每场战斗开始时，获得{DojutsuPower:diff()}点[gold]瞳力[/gold]。",
   "NARUTOSAGA-SHISUI_EYE.flavor": "托付于此，以任何方式守护村子。",
   "NARUTOSAGA-UCHIHA_FAN.title": "宇智波团扇",
-  "NARUTOSAGA-UCHIHA_FAN.description": "每当有敌人陷入[gold]幻术[/gold]，抽{Cards:diff()}张牌并获得{Energy:energyIcons()}。",
+  "NARUTOSAGA-UCHIHA_FAN.description": "每当有敌人陷入[gold]幻术[/gold]，抽{Cards:diff()}张牌并获得{Chakra:diff()}点[gold]查克拉[/gold]。",
   "NARUTOSAGA-UCHIHA_FAN.flavor": "扇子，是用来扇火的。",
   "NARUTOSAGA-ICHIRAKU_RAMEN.title": "一乐拉面",
   "NARUTOSAGA-ICHIRAKU_RAMEN.description": "进入商店时，可以结成一个[gold]羁绊[/gold]。",

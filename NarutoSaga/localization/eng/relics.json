@@ -21,7 +21,7 @@
   "NARUTOSAGA-SHISUI_EYE.description": "At the start of each combat, gain {DojutsuPower:diff()} [gold]Dojutsu[/gold].",
   "NARUTOSAGA-SHISUI_EYE.flavor": "Entrusted to protect the village, by any means.",
   "NARUTOSAGA-UCHIHA_FAN.title": "Uchiha Fan",
-  "NARUTOSAGA-UCHIHA_FAN.description": "Whenever an enemy is trapped in [gold]Genjutsu[/gold], draw {Cards:diff()} card and gain {Energy:energyIcons()}.",
+  "NARUTOSAGA-UCHIHA_FAN.description": "Whenever an enemy is trapped in [gold]Genjutsu[/gold], draw {Cards:diff()} card and gain {Chakra:diff()} [gold]Chakra[/gold].",
   "NARUTOSAGA-UCHIHA_FAN.flavor": "It fans the flames.",
   "NARUTOSAGA-ICHIRAKU_RAMEN.title": "Ichiraku Ramen",
   "NARUTOSAGA-ICHIRAKU_RAMEN.description": "Whenever you enter a shop, you may form a [gold]Bond[/gold].",

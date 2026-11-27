@@ -63,8 +63,9 @@ Extension points: powers and relics can implement `IChakraListener`, `IFirstChak
 - Mind Body Disturbance redirects the negated attack to a random other enemy.
 - Strength of a Hundred Seal only heals while you are damaged. When its charges run out, the power (and
   its Jinchuriki-Mode-end heal) goes away.
-- The design gave no upgrade for these cards, so I picked one: Jashin Ritual (enemy loses 3 HP instead
-  of 1) and Hundred Puppets (3 -> 4 damage per hit).
+- The design gave no upgrade for Hundred Puppets, so I picked one: 3 -> 4 damage per hit.
+- Jashin Ritual's reflect lasts until the start of your next turn and returns the full damage of each
+  enemy attack you take (blocked damage included).
 
 ## Not in this version
 
