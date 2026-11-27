@@ -1,6 +1,6 @@
 {
   "NARUTOSAGA-BOND.title": "Bond",
-  "NARUTOSAGA-BOND.description": "Bond cards at rest sites or after elites. Playing a bonded card from hand pulls its partner into your hand, or auto-plays the other two members of a trio. Each bond triggers once per turn and gives [blue]1[/blue] [gold]Chakra[/gold].",
+  "NARUTOSAGA-BOND.description": "Bond cards at rest sites or after elites. Playing a bonded card from hand pulls its partner into your hand, or auto-plays the other two members of a trio. Each card's bond triggers once per turn and gives [blue]1[/blue] [gold]Chakra[/gold].",
   "NARUTOSAGA-BOND.squads": "Squad: {Squads}",
   "NARUTOSAGA-BOND.bonded": "{Kind} bond with: {Partners}",
   "NARUTOSAGA-BOND_KIND_PAIR.title": "Pair",

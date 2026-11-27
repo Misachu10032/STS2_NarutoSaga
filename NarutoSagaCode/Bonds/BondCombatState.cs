@@ -24,8 +24,8 @@ public sealed class BondCombatState
         return state;
     }
 
-    /// <summary>Bond ids that already triggered this turn (each bond triggers at most once per turn).</summary>
-    public HashSet<int> TriggeredThisTurn { get; } = [];
+    /// <summary>Cards whose bond already triggered this turn (each card's bond triggers at most once per turn).</summary>
+    public HashSet<CardModel> TriggeredThisTurn { get; } = [];
 
     /// <summary>How many times any bond triggered this turn.</summary>
     public int TriggersThisTurn { get; set; }

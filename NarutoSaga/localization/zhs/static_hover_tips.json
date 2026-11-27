@@ -1,6 +1,6 @@
 {
   "NARUTOSAGA-BOND.title": "羁绊",
-  "NARUTOSAGA-BOND.description": "在火堆或精英奖励处结缘。从手牌打出羁绊牌时，把伙伴放入手牌；三人羁绊则自动打出另外两张。每个羁绊每回合触发 1 次，触发时获得[blue]1[/blue]点[gold]查克拉[/gold]。",
+  "NARUTOSAGA-BOND.description": "在火堆或精英奖励处结缘。从手牌打出羁绊牌时，把伙伴放入手牌；三人羁绊则自动打出另外两张。每张牌的羁绊每回合触发 1 次，触发时获得[blue]1[/blue]点[gold]查克拉[/gold]。",
   "NARUTOSAGA-BOND.squads": "小队：{Squads}",
   "NARUTOSAGA-BOND.bonded": "{Kind}羁绊：{Partners}",
   "NARUTOSAGA-BOND_KIND_PAIR.title": "双人",

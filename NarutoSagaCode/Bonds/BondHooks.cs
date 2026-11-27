@@ -14,10 +14,10 @@ namespace NarutoSaga.NarutoSagaCode.Bonds;
 /// <summary>
 /// Bond triggers in combat. When the player plays a bonded card from hand:
 ///  - pair-type bonds: if the partner is not in hand, it moves from the draw/discard pile to hand
-///    (not with a full hand). The partner costs 1 less this turn, even when it was already in hand
-///    (that alone is not a trigger); the jinchuriki partner also gives 1 chakra when pulled.
+///    (not with a full hand). The partner costs 1 less this turn. A partner already in hand also counts
+///    as a trigger (it just gets the discount); the jinchuriki partner gives 1 extra chakra when pulled.
 ///  - trios: the other two cards are auto-played for free from wherever they are, at the same target.
-/// Each trigger gives 1 chakra. Each bond triggers once per turn; auto-played cards never trigger bonds.
+/// Each trigger gives 1 chakra. Each card's bond triggers once per turn; auto-played cards never trigger bonds.
 /// Exhausted cards do not take part.
 /// </summary>
 public sealed class BondHooks() : CustomSingletonModel(HookType.Combat)
@@ -41,7 +41,7 @@ public sealed class BondHooks() : CustomSingletonModel(HookType.Combat)
 
         var state = BondCombatState.Of(player);
         state.FirstBondCardPlayedThisTurn ??= played;
-        if (state.TriggeredThisTurn.Contains(holder.BondId)) return;
+        if (state.TriggeredThisTurn.Contains(played)) return;
 
         var combatCards = player.PlayerCombatState?.AllCards.ToList() ?? [];
         var partners = group.Where(m => m != holder)
@@ -61,7 +61,7 @@ public sealed class BondHooks() : CustomSingletonModel(HookType.Combat)
         }
         if (brought.Count == 0) return;
 
-        state.TriggeredThisTurn.Add(holder.BondId);
+        state.TriggeredThisTurn.Add(played);
         state.TriggersThisTurn++;
         await ChakraCmd.Gain(ctx, player, 1);
 
@@ -80,9 +80,9 @@ public sealed class BondHooks() : CustomSingletonModel(HookType.Combat)
         var hand = player.PlayerCombatState!.Hand;
         if (partner.Pile?.Type == PileType.Hand)
         {
-            // Partner already in hand: the bond does not trigger, but the discount still applies.
+            // Partner already in hand: still a bond trigger; the partner just gets the discount.
             ReduceCost(player, kind, partner);
-            return [];
+            return [partner];
         }
         if (hand.Cards.Count >= CardPile.MaxCardsInHand) return [];
 
