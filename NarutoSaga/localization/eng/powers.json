@@ -13,5 +13,8 @@
   "NARUTOSAGA-DOJUTSU_POWER.smartDescription": "Whenever you apply [gold]Genjutsu[/gold], apply [blue]{Amount}[/blue] more (to each enemy).",
   "NARUTOSAGA-INFINITE_TSUKUYOMI_POWER.title": "Infinite Tsukuyomi",
   "NARUTOSAGA-INFINITE_TSUKUYOMI_POWER.description": "[gold]Genjutsu[/gold] is no longer cleared after fully negating an attack. It only loses [blue]3[/blue] at the end of each round.",
-  "NARUTOSAGA-INFINITE_TSUKUYOMI_POWER.smartDescription": "[gold]Genjutsu[/gold] is no longer cleared after fully negating an attack. It only loses [blue]3[/blue] at the end of each round."
+  "NARUTOSAGA-INFINITE_TSUKUYOMI_POWER.smartDescription": "[gold]Genjutsu[/gold] is no longer cleared after fully negating an attack. It only loses [blue]3[/blue] at the end of each round.",
+  "NARUTOSAGA-POWER_OF_BONDS_POWER.title": "Power of Bonds",
+  "NARUTOSAGA-POWER_OF_BONDS_POWER.description": "Cards brought to your hand or auto-played by [gold]Bonds[/gold] deal more damage, give more [gold]Block[/gold] and heal more.",
+  "NARUTOSAGA-POWER_OF_BONDS_POWER.smartDescription": "Cards brought to your hand or auto-played by [gold]Bonds[/gold] deal [blue]{Amount}%[/blue] more damage, give [blue]{Amount}%[/blue] more [gold]Block[/gold] and heal [blue]{Amount}%[/blue] more."
 }

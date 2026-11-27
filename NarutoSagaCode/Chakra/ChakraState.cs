@@ -54,6 +54,7 @@ public sealed class ChakraState
     public bool SpentChakraThisTurn { get; set; }
     public CardModel? FirstAttackThisTurn { get; set; }
     public bool FirstAttackFinished { get; set; }
+    public int CardsPlayedThisTurn { get; set; }
 
     /// <summary>Tails whose passives are active: 9 in Jinchuriki Mode, otherwise max(current, peak this turn).</summary>
     public int EffectiveTails => InJinchurikiMode ? JinchurikiModeTails : Math.Max(Chakra, PeakTails);
@@ -65,6 +66,7 @@ public sealed class ChakraState
         SpentChakraThisTurn = false;
         FirstAttackThisTurn = null;
         FirstAttackFinished = false;
+        CardsPlayedThisTurn = 0;
     }
 
     private void ResetForCombat(ICombatState? combat)

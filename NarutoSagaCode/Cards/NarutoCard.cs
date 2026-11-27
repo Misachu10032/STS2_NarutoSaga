@@ -1,12 +1,20 @@
 using BaseLib.Abstracts;
 using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.ValueProps;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Saves.Runs;
 using NarutoSaga.NarutoSagaCode.Bonds;
+using NarutoSaga.NarutoSagaCode.Chakra;
 using NarutoSaga.NarutoSagaCode.Character;
 using NarutoSaga.NarutoSagaCode.Core;
+using NarutoSaga.NarutoSagaCode.Genjutsu;
+using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards;
 
@@ -99,7 +107,60 @@ public abstract class NarutoCard(int cost, CardType type, CardRarity rarity, Tar
         yield return new HoverTip(BondLoc.TipTitle, description);
     }
 
-    // ---- helpers for card implementations ----
+    // ---- Tailed Beast Chakra helpers ----
 
-    protected Player Me => Owner;
+    /// <summary>Current tails (Jinchuriki Mode counts as 9).</summary>
+    protected int Tails => IsInCombat ? ChakraCmd.Tails(Owner) : 0;
+    protected bool HasTails(int tails) => Tails >= tails;
+    protected bool InJinchurikiMode => IsInCombat && ChakraCmd.InJinchurikiMode(Owner);
+    protected int CurrentChakra => IsInCombat ? ChakraCmd.Chakra(Owner) : 0;
+
+    /// <summary>"Spend N Chakra:" cards cannot be played without enough chakra. Spend it with SpendChakraCost.</summary>
+    protected virtual int ChakraCost => 0;
+
+    protected override bool IsPlayable => base.IsPlayable && (ChakraCost <= 0 || !IsInCombat || ChakraCmd.CanSpend(Owner, ChakraCost));
+
+    protected Task<bool> SpendChakraCost(PlayerChoiceContext ctx) => ChakraCmd.Spend(ctx, Owner, ChakraCost);
+
+    protected Task GainChakra(PlayerChoiceContext ctx, int amount) => ChakraCmd.Gain(ctx, Owner, amount);
+
+    /// <summary>Energy cost reduction that depends on combat state ("N tails: cost -X", Dojutsu, ...).</summary>
+    protected virtual int CombatCostReduction => 0;
+
+    public override bool TryModifyEnergyCostInCombat(CardModel card, decimal originalCost, out decimal modifiedCost)
+    {
+        if (card == this && IsInCombat && CombatCostReduction > 0)
+        {
+            modifiedCost = Math.Max(0m, originalCost - CombatCostReduction);
+            return true;
+        }
+        modifiedCost = originalCost;
+        return false;
+    }
+
+    /// <summary>Lose HP (unblockable).</summary>
+    protected Task LoseHp(PlayerChoiceContext ctx, decimal amount, CardPlay? play) =>
+        CreatureCmd.Damage(ctx, Owner.Creature, amount, ValueProp.Unblockable | ValueProp.Unpowered | ValueProp.Move, this, play);
+
+    /// <summary>Heal the player; boosted by Power of Bonds when this card was brought by a bond.</summary>
+    protected Task HealSelf(decimal amount)
+    {
+        var bonus = Owner.Creature.GetPower<PowerOfBondsPower>()?.MultiplierFor(this) ?? 1m;
+        return CreatureCmd.Heal(Owner.Creature, Math.Floor(amount * bonus));
+    }
+
+    // ---- Genjutsu helpers ----
+
+    protected int Dojutsu => IsInCombat ? GenjutsuCmd.Dojutsu(Owner) : 0;
+
+    protected Task<GenjutsuPower?> ApplyGenjutsu(PlayerChoiceContext ctx, Creature target, decimal amount) =>
+        GenjutsuCmd.Apply(ctx, Owner, target, amount, this);
+
+    protected Task ApplyGenjutsuToAll(PlayerChoiceContext ctx, decimal amount) =>
+        GenjutsuCmd.ApplyToAll(ctx, Owner, amount, this);
+
+    protected IReadOnlyList<Creature> Enemies => CombatState?.HittableEnemies.ToList() ?? [];
+
+    /// <summary>X for X-cost cards. Auto-played X cards (e.g. by a trio bond) count X as 0.</summary>
+    protected int XValue(CardPlay play) => play.IsAutoPlay ? 0 : ResolveEnergyXValue();
 }

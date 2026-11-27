@@ -94,6 +94,7 @@ public sealed class TailedBeastHooks() : CustomSingletonModel(HookType.Combat)
     public override Task AfterCardPlayed(PlayerChoiceContext ctx, CardPlay cardPlay)
     {
         var state = ChakraState.Of(cardPlay.Player);
+        if (cardPlay.IsFirstInSeries) state.CardsPlayedThisTurn++;
         if (cardPlay.Card == state.FirstAttackThisTurn && cardPlay.IsLastInSeries)
         {
             state.FirstAttackFinished = true;
@@ -112,10 +113,11 @@ public sealed class TailedBeastHooks() : CustomSingletonModel(HookType.Combat)
         return state.FirstAttackThisTurn == null || state.FirstAttackThisTurn == cardSource ? 3m : 0m;
     }
 
-    /// <summary>Jinchuriki Mode: damage you deal to enemies is doubled.</summary>
+    /// <summary>Jinchuriki Mode: attack damage you deal to enemies is doubled (percent-based damage is not).</summary>
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
         if (dealer?.Player is not { } player || target == null || target.Side == dealer.Side) return 1m;
+        if (!props.IsPoweredAttack()) return 1m;
         return ChakraState.Of(player).InJinchurikiMode ? 2m : 1m;
     }
 }

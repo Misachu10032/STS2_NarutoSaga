@@ -13,5 +13,8 @@
   "NARUTOSAGA-DOJUTSU_POWER.smartDescription": "你每次施加[gold]幻术[/gold]时，层数 +[blue]{Amount}[/blue]（全体幻术对每名敌人各 +[blue]{Amount}[/blue]）。",
   "NARUTOSAGA-INFINITE_TSUKUYOMI_POWER.title": "无限月读",
   "NARUTOSAGA-INFINITE_TSUKUYOMI_POWER.description": "[gold]幻术[/gold]完全抵消攻击后不再清零，只在每回合结束时 -[blue]3[/blue]。",
-  "NARUTOSAGA-INFINITE_TSUKUYOMI_POWER.smartDescription": "[gold]幻术[/gold]完全抵消攻击后不再清零，只在每回合结束时 -[blue]3[/blue]。"
+  "NARUTOSAGA-INFINITE_TSUKUYOMI_POWER.smartDescription": "[gold]幻术[/gold]完全抵消攻击后不再清零，只在每回合结束时 -[blue]3[/blue]。",
+  "NARUTOSAGA-POWER_OF_BONDS_POWER.title": "羁绊之力",
+  "NARUTOSAGA-POWER_OF_BONDS_POWER.description": "由[gold]羁绊[/gold]加入手牌或自动打出的牌，伤害、格挡和回血提高。",
+  "NARUTOSAGA-POWER_OF_BONDS_POWER.smartDescription": "由[gold]羁绊[/gold]加入手牌或自动打出的牌，伤害、格挡和回血 +[blue]{Amount}%[/blue]。"
 }
