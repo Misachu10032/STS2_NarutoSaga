@@ -8,23 +8,26 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace NarutoSaga.NarutoSagaCode.Powers;
 
-/// <summary>死司凭血：本回合它也会承受它自己造成的伤害。Lasts until the end of the round.</summary>
+/// <summary>
+/// 死司凭血：反伤。Until the start of your next turn, an enemy that attacks you takes the same damage
+/// it dealt to you (blocked damage included).
+/// </summary>
 public sealed class JashinCursePower : NarutoPower
 {
-    public override PowerType Type => PowerType.Debuff;
+    public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Single;
-    protected override string PlaceholderIcon => "doom_power";
+    protected override string PlaceholderIcon => "thorns_power";
 
-    public override async Task AfterDamageGiven(PlayerChoiceContext choiceContext, Creature? dealer, DamageResult result, ValueProp props, Creature target, CardModel? cardSource)
+    public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result, ValueProp props, Creature? dealer, CardModel? cardSource)
     {
-        if (dealer != Owner || target == Owner || !target.IsPlayer || Owner.IsDead) return;
-        if (result.TotalDamage <= 0) return;
+        if (target != Owner || dealer == null || dealer.Side == Owner.Side || dealer.IsDead) return;
+        if (!props.IsPoweredAttack() || result.TotalDamage <= 0) return;
         Flash();
-        await CreatureCmd.Damage(choiceContext, Owner, result.TotalDamage, ValueProp.Unpowered, null, null);
+        await CreatureCmd.Damage(choiceContext, dealer, result.TotalDamage, ValueProp.Unpowered, null, null, null);
     }
 
-    public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
+    public override async Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
     {
-        if (side == CombatSide.Enemy) await PowerCmd.Remove(this);
+        if (side == CombatSide.Player) await PowerCmd.Remove(this);
     }
 }

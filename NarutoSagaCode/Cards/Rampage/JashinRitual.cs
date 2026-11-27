@@ -1,37 +1,36 @@
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 using NarutoSaga.NarutoSagaCode.Bonds;
 using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Rampage;
-/// <summary>死司凭血（飞段·晓）：你和它各失去 1 生命；本回合它也会承受它自己造成的伤害。6 尾：改为对所有敌人生效。</summary>
-public class JashinRitual() : NarutoCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
+
+/// <summary>死司凭血（飞段·晓）：所有人失去 1 生命。获得 3（5）格挡。你这回合拥有反伤。</summary>
+public class JashinRitual() : NarutoCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.AllEnemies)
 {
     public override Shinobi Shinobi => Shinobi.Hidan;
     public override IReadOnlyList<Squad> Squads => [Squad.Akatsuki];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new HpLossVar(1m), new DynamicVar("EnemyHpLoss", 1m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new HpLossVar(1m), new BlockVar(3m, ValueProp.Move)];
     protected override IEnumerable<IHoverTip> CardHoverTips => [HoverTipFactory.FromPower<JashinCursePower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
-        var targets = HasTails(6) ? Enemies : play.Target is { } t ? [t] : [];
-        await LoseHp(ctx, DynamicVars.HpLoss.BaseValue, play);
-        foreach (var target in targets)
+        var hpLoss = DynamicVars.HpLoss.BaseValue;
+        await LoseHp(ctx, hpLoss, play);
+        foreach (var enemy in Enemies)
         {
-            if (target.IsDead) continue;
-            await CreatureCmd.Damage(ctx, target, DynamicVars["EnemyHpLoss"].BaseValue,
-                ValueProp.Unblockable | ValueProp.Unpowered | ValueProp.Move, Owner.Creature, this, play);
-            if (target.IsAlive) await PowerCmd.Apply<JashinCursePower>(ctx, target, 1m, Owner.Creature, this);
+            if (enemy.IsAlive)
+                await CreatureCmd.Damage(ctx, enemy, hpLoss, ValueProp.Unblockable | ValueProp.Unpowered | ValueProp.Move, Owner.Creature, this, play);
         }
+        await CommonActions.CardBlock(this, play);
+        await PowerCmd.Apply<JashinCursePower>(ctx, Owner.Creature, 1m, Owner.Creature, this);
     }
 
-    protected override void OnUpgrade() => DynamicVars["EnemyHpLoss"].UpgradeValueBy(2m);
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(2m);
 }
