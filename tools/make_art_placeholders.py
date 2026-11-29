@@ -5,6 +5,7 @@ Existing images are never overwritten, so it is safe to rerun after adding cards
 File names must match NarutoSagaCode/Core/Art.cs: the class name in snake_case.
 """
 import json
+import math
 import re
 from pathlib import Path
 
@@ -222,8 +223,56 @@ def labeled(size, color, lines, shape="rect", radius=0):
     return img
 
 
+def combat_pose(name_zh, name_en):
+    """800x800 transparent canvas with guides: a 650 px tall figure box standing on the bottom centre, facing right."""
+    w, h, fig_w, fig_h = 800, 800, 300, 650
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    x0, y0 = (w - fig_w) // 2, h - fig_h
+    d.rounded_rectangle([x0, y0, x0 + fig_w, h - 1], radius=40, fill=ORANGE + (150,), outline=(255, 255, 255, 220), width=3)
+    d.line([(0, h - 2), (w, h - 2)], fill=(255, 255, 255, 255), width=3)  # feet line
+    d.line([(w // 2, h - 30), (w // 2, h)], fill=(255, 255, 255, 255), width=3)  # feet centre
+    centered(d, (w / 2, y0 + 120), name_zh, font(64), (255, 255, 255))
+    centered(d, (w / 2, y0 + 200), name_en, font(32, False), (255, 255, 255, 230))
+    centered(d, (w / 2, y0 + 300), "面朝右 →", font(44), (255, 255, 255))
+    centered(d, (w / 2, y0 + 400), "人物高约 650", font(30, False), (255, 255, 255, 230))
+    centered(d, (w / 2, y0 + 450), "脚踩底边、左右居中", font(30, False), (255, 255, 255, 230))
+    centered(d, (w / 2, y0 + 540), "800×800 透明背景", font(26, False), (255, 255, 255, 200))
+    return img
+
+
+def energy_icon(size, swirl=True):
+    """Nine-pointed gem star (one point per tail; the Regent's has eight), drawn 4x and scaled down."""
+    s4 = size * 4
+    img = Image.new("RGBA", (s4, s4), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    c, n, a0 = s4 / 2, 9, -math.pi / 2  # first point straight up
+
+    def pt(rad, i):  # i counts in points; half steps are the valleys
+        ang = a0 + 2 * math.pi * i / n
+        return c + rad * math.cos(ang), c + rad * math.sin(ang)
+
+    tip, valley, hub_r = s4 * 0.49, s4 * 0.355, s4 * 0.27
+    d.polygon([p for i in range(n) for p in (pt(tip, i), pt(valley, i + 0.5))], fill=(95, 25, 12, 255))  # dark rim
+    for i in range(n):  # each point: a lit left facet and a shaded right facet
+        t = pt(tip * 0.93, i)
+        d.polygon([t, pt(valley * 0.93, i - 0.5), pt(hub_r, i - 0.5), pt(hub_r, i)], fill=(255, 128, 48, 255))
+        d.polygon([t, pt(hub_r, i), pt(hub_r, i + 0.5), pt(valley * 0.93, i + 0.5)], fill=(214, 68, 26, 255))
+    d.polygon([pt(hub_r, i + 0.5) for i in range(n)], fill=(150, 40, 18, 255))  # bevel
+    d.polygon([pt(s4 * 0.25, i + 0.5) for i in range(n)], fill=(240, 105, 34, 255))
+    cr = s4 * 0.19
+    d.ellipse([c - cr, c - cr, c + cr, c + cr], fill=(255, 196, 70, 255))
+    if swirl:
+        turns = 2.3
+        spiral = [pt(cr * (0.06 + 0.82 * t / 239), 9 * turns * t / 239) for t in range(240)]
+        d.line(spiral, fill=(232, 104, 30, 255), width=max(2, int(s4 * 0.03)), joint="curve")
+    return img.resize((size, size), Image.LANCZOS)
+
+
 GREY = (90, 90, 90)
 character = [
+    ("combat_idle.png", (800, 800), "战斗中的站姿立绘（透明背景，人物高约 650、脚踩底边居中、面朝右；游戏里缩到一半显示）。"
+     "战斗场景做好后生效，现在仍是铁甲战士", combat_pose("战斗站姿", "combat idle")),
     ("select_bg.png", (1920, 1080), "角色选择界面的背景（人物画在背景里；由 scenes/char_select_bg.tscn 铺满全屏）",
      labeled((1920, 1080), (40, 40, 60), [("角色选择背景", 120), ("1920×1080", 60)])),
     ("char_select.png", (132, 195), "角色选择按钮", labeled((132, 195), ORANGE, [("无名", 34), ("人柱力", 30), ("132×195", 14)], radius=10)),
@@ -231,8 +280,8 @@ character = [
     ("top_panel_icon.png", (85, 85), "左上角角色头像", labeled((85, 85), ORANGE, [("人柱", 28)], shape="circle")),
     ("top_panel_icon_outline.png", (85, 85), "左上角头像描边（白色剪影）", labeled((85, 85), ORANGE, [], shape="silhouette")),
     ("map_marker.png", (49, 64), "地图上的位置标记", labeled((49, 64), ORANGE, [("人", 20)], shape="pin")),
-    ("energy_big.png", (74, 74), "卡牌左上角费用球", labeled((74, 74), ORANGE, [("能", 30)], shape="circle")),
-    ("energy_text.png", (24, 24), "卡牌文字里的能量图标", labeled((24, 24), ORANGE, [], shape="circle")),
+    ("energy_big.png", (74, 74), "卡牌左上角费用球（九角星，一角一尾；已由脚本画好，可直接用）", energy_icon(74)),
+    ("energy_text.png", (24, 24), "卡牌文字里的能量图标（同上，小图不画螺旋）", energy_icon(24, swirl=False)),
 ]
 for gesture, zh in [("rock", "石头"), ("paper", "布"), ("scissors", "剪刀"), ("point", "指向")]:
     character.append((f"multiplayer_hand_{gesture}.png", (422, 1200), f"多人模式的手（{zh}）",

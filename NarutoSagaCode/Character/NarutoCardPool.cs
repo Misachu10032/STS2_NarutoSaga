@@ -14,9 +14,10 @@ public class NarutoCardPool : CustomCardPoolModel
     public override string? TextEnergyIconPath => Art.TextEnergyIcon;
 
     // Orange card frames (applied as an HSV shader over the base frame).
-    public override float H => 0.08f;
-    public override float S => 0.9f;
-    public override float V => 1f;
+    // Vivid red-orange, kept apart from the Regent's golden orange (0.12 / 1.5 / 1.2).
+    public override float H => 0.07f;
+    public override float S => 1.5f;
+    public override float V => 1.25f;
 
     public override Color DeckEntryCardColor => new("f28c28");
 
