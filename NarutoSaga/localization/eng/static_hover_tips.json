@@ -21,5 +21,7 @@
   "NARUTOSAGA-SQUAD_SANNIN.title": "Sannin",
   "NARUTOSAGA-SQUAD_SANDSIBLINGS.title": "Sand Siblings",
   "NARUTOSAGA-SQUAD_CLOUD.title": "Cloud",
-  "NARUTOSAGA-SQUAD_NONE.title": "None"
+  "NARUTOSAGA-SQUAD_NONE.title": "None",
+  "NARUTOSAGA-RUB.title": "Rub",
+  "NARUTOSAGA-RUB.description": "If you have no [gold]Rasengan[/gold] in hand, add one to your hand. Otherwise, it hits 1 more time."
 }

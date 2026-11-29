@@ -11,9 +11,6 @@
   "NARUTOSAGA-SEALING_SCROLL.title": "封印卷轴",
   "NARUTOSAGA-SEALING_SCROLL.description": "在火堆结缘时，同时[gold]升级[/gold]羁绊中的 1 张牌。",
   "NARUTOSAGA-SEALING_SCROLL.flavor": "封在一起的，就会一直在一起。",
-  "NARUTOSAGA-TAILED_BEAST_BELL.title": "尾兽之铃",
-  "NARUTOSAGA-TAILED_BEAST_BELL.description": "每场战斗第一次进入[gold]尾兽化[/gold]时，获得{Energy:energyIcons()}并抽{Cards:diff()}张牌。",
-  "NARUTOSAGA-TAILED_BEAST_BELL.flavor": "体内有什么醒过来时，它就会响。",
   "NARUTOSAGA-FIRST_HOKAGE_NECKLACE.title": "初代项链",
   "NARUTOSAGA-FIRST_HOKAGE_NECKLACE.description": "每回合第一次触发[gold]羁绊[/gold]时，抽{Cards:diff()}张牌。",
   "NARUTOSAGA-FIRST_HOKAGE_NECKLACE.flavor": "据赌徒们说，值三座金矿。",
@@ -25,5 +22,8 @@
   "NARUTOSAGA-UCHIHA_FAN.flavor": "扇子，是用来扇火的。",
   "NARUTOSAGA-ICHIRAKU_RAMEN.title": "一乐拉面",
   "NARUTOSAGA-ICHIRAKU_RAMEN.description": "进入商店时，可以结成一个[gold]羁绊[/gold]。",
-  "NARUTOSAGA-ICHIRAKU_RAMEN.flavor": "友情是在第二碗拉面时结下的。"
+  "NARUTOSAGA-ICHIRAKU_RAMEN.flavor": "友情是在第二碗拉面时结下的。",
+  "NARUTOSAGA-FOURTH_HOKAGE_SCROLL.title": "四代目的卷轴",
+  "NARUTOSAGA-FOURTH_HOKAGE_SCROLL.description": "每场战斗开始时，[gold]搓[/gold] 1 次[gold]螺旋丸[/gold]。",
+  "NARUTOSAGA-FOURTH_HOKAGE_SCROLL.flavor": "写满了改良螺旋丸的笔记，最后一页还没写完。"
 }

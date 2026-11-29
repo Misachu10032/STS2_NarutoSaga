@@ -15,7 +15,7 @@ using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.General;
 /// <summary>影首缚之术（鹿丸·第十班）：使一名敌人本回合失去 8（11）力量。消耗。</summary>
-public class ShadowNeckBind() : NarutoCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
+public class ShadowNeckBind() : NarutoCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     public override Shinobi Shinobi => Shinobi.Shikamaru;
     public override IReadOnlyList<Squad> Squads => [Squad.Team10];

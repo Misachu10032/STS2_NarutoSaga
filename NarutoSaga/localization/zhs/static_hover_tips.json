@@ -21,5 +21,7 @@
   "NARUTOSAGA-SQUAD_SANNIN.title": "三忍",
   "NARUTOSAGA-SQUAD_SANDSIBLINGS.title": "砂隐三姐弟",
   "NARUTOSAGA-SQUAD_CLOUD.title": "云隐",
-  "NARUTOSAGA-SQUAD_NONE.title": "无"
+  "NARUTOSAGA-SQUAD_NONE.title": "无",
+  "NARUTOSAGA-RUB.title": "搓",
+  "NARUTOSAGA-RUB.description": "手中没有[gold]螺旋丸[/gold]时，生成 1 张[gold]螺旋丸[/gold]加入手牌；已有时，它的攻击次数 +1。"
 }

@@ -5,9 +5,9 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
-using NarutoSaga.NarutoSagaCode.Cards.Tokens;
 using NarutoSaga.NarutoSagaCode.Core;
 using NarutoSaga.NarutoSagaCode.Genjutsu;
+using NarutoSaga.NarutoSagaCode.RasenganRub;
 using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Chakra;
@@ -90,11 +90,10 @@ public static class ChakraCmd
             state.ReachedThreeTails = true; // Three Tails: heal 3 the first time
             await CreatureCmd.Heal(creature, 3m);
         }
-        if (state.EffectiveTails >= 4 && !state.ReachedFourTails && creature.CombatState is { } combatState)
+        if (state.EffectiveTails >= 4 && !state.ReachedFourTails)
         {
-            state.ReachedFourTails = true; // Four Tails: add a Tailed Beast Rasengan to hand the first time
-            var rasengan = combatState.CreateCard<TailedBeastRasengan>(player);
-            await CardPileCmd.AddGeneratedCardToCombat(rasengan, PileType.Hand, player);
+            state.ReachedFourTails = true; // Four Tails: 搓 the Rasengan once, the first time
+            await RasenganCmd.Rub(ctx, player, 1);
         }
         if (state.EffectiveTails >= 8 && !state.ReachedEightTails)
         {

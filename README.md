@@ -2,7 +2,8 @@
 
 A Slay the Spire 2 character mod built on [BaseLib](https://github.com/Alchyr/BaseLib-StS2).
 The design lives in `杀戮尖塔2 火影角色 Mod 设计案：无名人柱力.md`. This first version adds the character,
-all 83 cards, 9 relics and the three mechanics. Bosses, elites and acts are the base game's;
+all 83 cards of card sheet v12 (`火影Mod卡牌表_v12.xlsx`) plus 2 tokens, 9 relics and the
+three mechanics. Bosses, elites and acts are the base game's;
 the act 3 routes, UI and audio come later.
 
 ## Build and install
@@ -26,7 +27,8 @@ The `Alchyr.Sts2.ModAnalyzers` package fails the build when a model is missing l
 | `NarutoSagaCode/Chakra` | Tailed Beast Chakra: per-combat state, commands, tail passives (`TailedBeastHooks`) |
 | `NarutoSagaCode/Genjutsu` | Genjutsu / Dojutsu powers, `GenjutsuCmd`, debuff cancelling |
 | `NarutoSagaCode/Bonds` | Squads and factions, bond rules, formation (rest site, elite reward), combat triggers |
-| `NarutoSagaCode/Cards` | `NarutoCard` base class plus `Basic`, `Rampage`, `Genjutsu`, `Bond`, `General` |
+| `NarutoSagaCode/Cards` | `NarutoCard` base class plus `Basic`, `Rampage`, `Genjutsu`, `Bond`, `General`, `Tokens` |
+| `NarutoSagaCode/RasenganRub` | `RasenganCmd`: the 搓 (Rub) keyword that makes and grows the Rasengan token |
 | `NarutoSagaCode/Powers`, `Relics` | Card powers and the 9 relics |
 | `NarutoSagaCode/Patches` | Harmony patches (relic collection grouping) |
 | `NarutoSaga/localization/{eng,zhs}` | All text |
@@ -39,7 +41,7 @@ Extension points: powers and relics can implement `IChakraListener`, `IFirstChak
 - **Chakra / tails**: `ChakraState` is per player, per combat. `ChakraPower` only displays the number.
   Tails lost by spending chakra keep their passives until next turn (`PeakTails`). The 2nd, 5th and 6th
   tails apply real Dojutsu/Strength/Dexterity, which is taken back when the tails are lost. The 4th tail
-  adds the token card Tailed Beast Rasengan (`Cards/Tokens`) to hand once per combat. At 10 the player enters
+  搓 (rubs) the Rasengan once per combat. At 10 the player enters
   Jinchuriki Mode, which ends at the end of next turn.
 - **Genjutsu**: `GenjutsuPower` (on the enemy) estimates the attack's total damage in `BeforeAttack`.
   If Genjutsu covers it, the hit count becomes 0 and the enemy takes the damage itself. Otherwise each hit
@@ -47,6 +49,10 @@ Extension points: powers and relics can implement `IChakraListener`, `IFirstChak
 - **Bonds**: bond id, kind and squad are `[SavedProperty]` values on the deck card, so they persist in
   saves. In combat a card's bond is read from its `DeckVersion`, so copies made in combat never carry one.
   Removing or transforming a member breaks the whole bond the next time it is checked.
+  Only the cards in `BondRules.BondableCards` (the ✓ column of the card sheet) can bond.
+- **Rasengan / 搓**: the Rasengan token (`Cards/Tokens/Rasengan.cs`) works like the base game's Sovereign
+  Blade: its damage, hit count and all-enemy flag live on the card instance. `RasenganCmd.Rub` adds one to
+  hand, or a hit to the one already in hand. Cards that modify it rub first, then modify the result.
 
 ## Choices made where the design was open
 
@@ -64,9 +70,13 @@ Extension points: powers and relics can implement `IChakraListener`, `IFirstChak
 - Genjutsu decays by 3 at the end of each enemy turn. A negated move's debuffs are blocked until the next
   turn starts; status cards that move adds are not blocked.
 - Mind Body Disturbance redirects the negated attack to a random other enemy.
-- Strength of a Hundred Seal only heals while you are damaged. When its charges run out, the power (and
-  its Jinchuriki-Mode-end heal) goes away.
-- The design gave no upgrade for Hundred Puppets, so I picked one: 3 -> 4 damage per hit.
+- 拉伸 (Stretch, from Multi-Size Technique) is a new power: the next time one of your cards gives you
+  Block, it gives that much more; then it is used up.
+- Tailed Beast Resonance picks from the nine tailed beast cards (not the Ancient Tailed Beast Bomb).
+- Tailed Beast Bomb refunds the chakra of the first "spend chakra" card each turn (once per copy).
+- Isobu Shell gains its retain bonus at the end of each of your turns it stays in hand, using the tail
+  count at that moment.
+- The Rasengan token can be upgraded (e.g. by upgrade effects in combat): +3 damage.
 - Jashin Ritual's reflect lasts until the start of your next turn and returns the full damage of each
   enemy attack you take (blocked damage included).
 - Every card and relic of the character shows in the card library and relic collection without being

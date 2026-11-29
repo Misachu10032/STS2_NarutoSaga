@@ -14,7 +14,7 @@ using NarutoSaga.NarutoSagaCode.Genjutsu;
 using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Genjutsu;
-/// <summary>写轮眼·幻术（卡卡西·第七班）：施加 5（7）幻术，抽 1 张牌。</summary>
+/// <summary>写轮眼·幻术（卡卡西·第七班）：施加 5（8）幻术，抽 1 张牌。</summary>
 public class SharinganGenjutsu() : NarutoCard(1, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy)
 {
     public override Shinobi Shinobi => Shinobi.Kakashi;
@@ -29,5 +29,5 @@ public class SharinganGenjutsu() : NarutoCard(1, CardType.Skill, CardRarity.Comm
         await CommonActions.Draw(this, ctx);
     }
 
-    protected override void OnUpgrade() => DynamicVars["Genjutsu"].UpgradeValueBy(2m);
+    protected override void OnUpgrade() => DynamicVars["Genjutsu"].UpgradeValueBy(3m);
 }

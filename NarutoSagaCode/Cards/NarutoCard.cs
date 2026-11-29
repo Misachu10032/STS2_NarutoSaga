@@ -112,7 +112,7 @@ public abstract class NarutoCard(int cost, CardType type, CardRarity rarity, Tar
 
     // ---- Tailed Beast Chakra helpers ----
 
-    /// <summary>Current tails (Jinchuriki Mode counts as 9).</summary>
+    /// <summary>Current tails (Jinchuriki Mode counts as 10).</summary>
     protected int Tails => IsInCombat ? ChakraCmd.Tails(Owner) : 0;
     protected bool HasTails(int tails) => Tails >= tails;
     protected bool InJinchurikiMode => IsInCombat && ChakraCmd.InJinchurikiMode(Owner);
@@ -123,7 +123,15 @@ public abstract class NarutoCard(int cost, CardType type, CardRarity rarity, Tar
 
     protected override bool IsPlayable => base.IsPlayable && (ChakraCost <= 0 || !IsInCombat || ChakraCmd.CanSpend(Owner, ChakraCost));
 
-    protected Task<bool> SpendChakraCost(PlayerChoiceContext ctx) => ChakraCmd.Spend(ctx, Owner, ChakraCost);
+    /// <summary>Pay the chakra cost. Tailed Beast Bomb may give it back right away.</summary>
+    protected async Task<bool> SpendChakraCost(PlayerChoiceContext ctx)
+    {
+        var cost = ChakraCost;
+        if (!await ChakraCmd.Spend(ctx, Owner, cost)) return false;
+        if (Owner.Creature.GetPower<TailedBeastBombPower>() is { } bomb)
+            await bomb.AfterChakraCostPaid(ctx, Owner, cost);
+        return true;
+    }
 
     protected Task GainChakra(PlayerChoiceContext ctx, int amount) => ChakraCmd.Gain(ctx, Owner, amount);
 

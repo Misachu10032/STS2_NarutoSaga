@@ -14,7 +14,7 @@ using NarutoSaga.NarutoSagaCode.Genjutsu;
 using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Genjutsu;
-/// <summary>心转身之术（井野·第十班）：施加 4（6）幻术；若本回合触发过羁绊，抽 1 张牌。</summary>
+/// <summary>心转身之术（井野·第十班）：施加 4（7）幻术；若本回合触发过羁绊，抽 1 张牌。</summary>
 public class MindTransfer() : NarutoCard(1, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy)
 {
     public override Shinobi Shinobi => Shinobi.Ino;
@@ -29,5 +29,5 @@ public class MindTransfer() : NarutoCard(1, CardType.Skill, CardRarity.Common, T
         if (BondCombatState.Of(Owner).TriggersThisTurn > 0) await CommonActions.Draw(this, ctx);
     }
 
-    protected override void OnUpgrade() => DynamicVars["Genjutsu"].UpgradeValueBy(2m);
+    protected override void OnUpgrade() => DynamicVars["Genjutsu"].UpgradeValueBy(3m);
 }

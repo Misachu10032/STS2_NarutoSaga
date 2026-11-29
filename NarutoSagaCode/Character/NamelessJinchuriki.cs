@@ -36,7 +36,7 @@ public class NamelessJinchuriki : PlaceholderCharacterModel
         ModelDb.Card<Defend>(),
         ModelDb.Card<Defend>(),
         ModelDb.Card<ChakraRefine>(),
-        ModelDb.Card<TailedBeastClaw>(),
+        ModelDb.Card<TailedBeastResonance>(),
     ];
 
     public override IReadOnlyList<RelicModel> StartingRelics => [ModelDb.Relic<SealingFormula>()];

@@ -14,20 +14,25 @@ using NarutoSaga.NarutoSagaCode.Genjutsu;
 using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Genjutsu;
-/// <summary>魔笛·梦幻音锁（多由也·音隐）：对所有敌人施加 5（8）幻术 2 次。</summary>
-public class DemonFluteDreamSound() : NarutoCard(2, CardType.Skill, CardRarity.Rare, TargetType.AllEnemies)
+/// <summary>魔笛·梦幻音锁（多由也·音隐）：对指定敌人施加 5 幻术 X（X+1）次。</summary>
+public class DemonFluteDreamSound() : NarutoCard(0, CardType.Skill, CardRarity.Rare, TargetType.AnyEnemy)
 {
     public override Shinobi Shinobi => Shinobi.Tayuya;
     public override IReadOnlyList<Squad> Squads => [Squad.Sound];
+    protected override bool HasEnergyCostX => true;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Genjutsu", 5m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Genjutsu", 5m), new DynamicVar("ExtraTimes", 0m)];
     protected override IEnumerable<IHoverTip> CardHoverTips => [HoverTipFactory.FromPower<GenjutsuPower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
-        await ApplyGenjutsuToAll(ctx, DynamicVars["Genjutsu"].BaseValue);
-        await ApplyGenjutsuToAll(ctx, DynamicVars["Genjutsu"].BaseValue);
+        var times = XValue(play) + DynamicVars["ExtraTimes"].IntValue;
+        for (var i = 0; i < times; i++)
+        {
+            if (play.Target is not { IsAlive: true } target) return;
+            await ApplyGenjutsu(ctx, target, DynamicVars["Genjutsu"].BaseValue);
+        }
     }
 
-    protected override void OnUpgrade() => DynamicVars["Genjutsu"].UpgradeValueBy(3m);
+    protected override void OnUpgrade() => DynamicVars["ExtraTimes"].UpgradeValueBy(1m);
 }

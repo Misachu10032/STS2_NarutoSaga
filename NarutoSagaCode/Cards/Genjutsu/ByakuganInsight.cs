@@ -13,7 +13,7 @@ using NarutoSaga.NarutoSagaCode.Bonds;
 using NarutoSaga.NarutoSagaCode.Genjutsu;
 using NarutoSaga.NarutoSagaCode.Powers;
 
-namespace NarutoSaga.NarutoSagaCode.Cards.General;
+namespace NarutoSaga.NarutoSagaCode.Cards.Genjutsu;
 /// <summary>白眼·透视（雏田·第八班）：移除敌人身上的全部格挡和人工制品，并施加 2（3）易伤。消耗。</summary>
 public class ByakuganInsight() : NarutoCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
 {

@@ -11,13 +11,13 @@ using NarutoSaga.NarutoSagaCode.Bonds;
 using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Rampage;
-/// <summary>早蕨之舞（君麻吕·音隐）：失去 2 生命，对所有敌人造成 7（10）点伤害 2 次。5 尾：改为 3 次。</summary>
+/// <summary>早蕨之舞（君麻吕·音隐）：失去 3 生命，对所有敌人造成 4（7）点伤害 2 次。5 尾：改为 3 次。</summary>
 public class DanceOfTheBracken() : NarutoCard(2, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
 {
     public override Shinobi Shinobi => Shinobi.Kimimaro;
     public override IReadOnlyList<Squad> Squads => [Squad.Sound];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new HpLossVar(2m), new DamageVar(7m, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new HpLossVar(3m), new DamageVar(4m, ValueProp.Move)];
 
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {

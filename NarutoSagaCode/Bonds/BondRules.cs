@@ -1,5 +1,9 @@
 using MegaCrit.Sts2.Core.Entities.Players;
 using NarutoSaga.NarutoSagaCode.Cards;
+using NarutoSaga.NarutoSagaCode.Cards.Bond;
+using NarutoSaga.NarutoSagaCode.Cards.General;
+using NarutoSaga.NarutoSagaCode.Cards.Genjutsu;
+using NarutoSaga.NarutoSagaCode.Cards.Rampage;
 
 namespace NarutoSaga.NarutoSagaCode.Bonds;
 
@@ -65,7 +69,31 @@ public static class BondRules
 
     public static bool IsPairLike(BondKind kind) => kind is BondKind.Pair or BondKind.Mentor or BondKind.Partner or BondKind.JinchurikiPartner;
 
-    public static bool CanBond(NarutoCard card) => card.Shinobi != Shinobi.None && card.Squads.Count > 0;
+    /// <summary>
+    /// The only cards that can form bonds (the 「可结羁绊」 column of the card sheet). Other cards keep their
+    /// character and squad tags (for text and effects such as Dream of Rain) but never bond.
+    /// </summary>
+    public static readonly IReadOnlySet<Type> BondableCards = new HashSet<Type>
+    {
+        // Rampage
+        typeof(HiddenShadowSnakeHands), typeof(FirstGateOpening), typeof(WindReleaseRasenshuriken), typeof(HardWork),
+        typeof(BigBallRasengan), typeof(Samehada), typeof(DanceOfTheBracken), typeof(EightSwordsStyle),
+        // Genjutsu
+        typeof(CrowGenjutsu), typeof(SharinganGenjutsu), typeof(MindTransfer), typeof(DemonicIllusionHellViewing),
+        typeof(MindBodyDisturbance), typeof(TreeBindDeath), typeof(GenjutsuReversal), typeof(HiddenMist),
+        typeof(RinneganInsight), typeof(MangekyoSharingan), typeof(DemonicIceMirrors), typeof(SilentKilling),
+        // Bond
+        typeof(Shuriken), typeof(PaperDance), typeof(TelepathicLink), typeof(WillOfFire), typeof(ShogiFormation),
+        typeof(DreamOfRain),
+        // General
+        typeof(ExplosiveClayShaping), typeof(CherryBlossomImpact), typeof(LeafHurricane), typeof(MultiSizeTechnique),
+        typeof(ParasiticInsects), typeof(WindScythe), typeof(HydrificationTechnique), typeof(JiraiyaSpyNetwork),
+        typeof(SandArmor), typeof(CrowPuppet), typeof(LightningFlash), typeof(Chidori), typeof(EightTrigramsRotation),
+        typeof(WoodDragon), typeof(SandCoffin),
+    };
+
+    public static bool CanBond(NarutoCard card) =>
+        card.Shinobi != Shinobi.None && card.Squads.Count > 0 && BondableCards.Contains(card.GetType());
 
     public static IEnumerable<NarutoCard> DeckCards(Player player) => player.Deck.Cards.OfType<NarutoCard>();
 

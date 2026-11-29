@@ -15,7 +15,7 @@ namespace NarutoSaga.NarutoSagaCode.Chakra;
 ///  1 tail  (Shukaku)  - start of turn: gain 3 Block
 ///  2 tails (Matatabi) - +1 Dojutsu (ChakraCmd.SyncTailStats)
 ///  3 tails (Isobu)    - start of turn: gain 1 energy (first time reaching 3: heal 3, see ChakraCmd)
-///  4 tails (Son Goku) - first time reaching 4: add a Tailed Beast Rasengan (1 cost, 10 damage, Retain) to hand
+///  4 tails (Son Goku) - first time reaching 4: 搓 the Rasengan once (RasenganCmd)
 ///  5 tails (Kokuo)    - +1 Strength, +1 per extra tail (ChakraCmd.SyncTailStats)
 ///  6 tails (Saiken)   - +2 Dexterity (ChakraCmd.SyncTailStats)
 ///  7 tails (Chomei)   - draw 1 extra card at the start of turn

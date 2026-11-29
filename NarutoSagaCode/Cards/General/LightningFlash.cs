@@ -14,13 +14,13 @@ using NarutoSaga.NarutoSagaCode.Genjutsu;
 using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.General;
-/// <summary>雷遁·瞬身（四代雷影·云隐）：抽 2 张牌；本回合下一张攻击牌伤害 +6（+9）。</summary>
+/// <summary>雷遁·瞬身（四代雷影·云隐）：抽 2 张牌，获得 3（6）活力。</summary>
 public class LightningFlash() : NarutoCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     public override Shinobi Shinobi => Shinobi.Raikage;
     public override IReadOnlyList<Squad> Squads => [Squad.Cloud];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2), new PowerVar<VigorPower>(6m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2), new PowerVar<VigorPower>(3m)];
     protected override IEnumerable<IHoverTip> CardHoverTips => [HoverTipFactory.FromPower<VigorPower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)

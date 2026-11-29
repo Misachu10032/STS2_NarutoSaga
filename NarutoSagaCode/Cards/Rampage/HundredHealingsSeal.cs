@@ -12,19 +12,19 @@ using NarutoSaga.NarutoSagaCode.Bonds;
 using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Rampage;
-/// <summary>百豪之印（纲手·三忍）：回合结束时回复 3 生命，每场战斗最多 3（5）次。尾兽化结束时，额外回复 6 生命。</summary>
+/// <summary>百豪之印（纲手·三忍）：获得 5（6）层再生。</summary>
 public class HundredHealingsSeal() : NarutoCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
     public override Shinobi Shinobi => Shinobi.Tsunade;
     public override IReadOnlyList<Squad> Squads => [Squad.Sannin];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new PowerVar<HundredHealingsPower>(3m), new HealVar(HundredHealingsPower.HealPerTurn), new HealVar("ModeEndHeal", HundredHealingsPower.HealOnModeEnd)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<RegenPower>(5m)];
+    protected override IEnumerable<IHoverTip> CardHoverTips => [HoverTipFactory.FromPower<RegenPower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
-        await CommonActions.ApplySelf<HundredHealingsPower>(ctx, this);
+        await CommonActions.ApplySelf<RegenPower>(ctx, this);
     }
 
-    protected override void OnUpgrade() => DynamicVars.Power<HundredHealingsPower>().UpgradeValueBy(2m);
+    protected override void OnUpgrade() => DynamicVars.Power<RegenPower>().UpgradeValueBy(1m);
 }

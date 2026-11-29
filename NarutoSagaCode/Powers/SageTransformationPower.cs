@@ -7,7 +7,7 @@ using NarutoSaga.NarutoSagaCode.Chakra;
 
 namespace NarutoSaga.NarutoSagaCode.Powers;
 
-/// <summary>咒印·仙人化：回合开始时失去 2 生命，获得 Amount 力量和 1 查克拉。3 尾：改为获得 2 查克拉。</summary>
+/// <summary>咒印·仙人化：回合开始时失去 2 生命，获得 Amount 力量和 1 查克拉。</summary>
 public sealed class SageTransformationPower : NarutoPower
 {
     public const int HpLoss = 2;
@@ -20,9 +20,8 @@ public sealed class SageTransformationPower : NarutoPower
     {
         if (player.Creature != Owner || Owner.IsDead) return;
         Flash();
-        var chakra = ChakraCmd.HasTails(player, 3) ? 2 : 1;
         await ChakraCmd.LoseHp(choiceContext, player, HpLoss);
         await PowerCmd.Apply<StrengthPower>(choiceContext, Owner, Amount, Owner, null);
-        await ChakraCmd.Gain(choiceContext, player, chakra);
+        await ChakraCmd.Gain(choiceContext, player, 1);
     }
 }

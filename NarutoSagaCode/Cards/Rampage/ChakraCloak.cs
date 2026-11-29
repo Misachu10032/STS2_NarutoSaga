@@ -11,19 +11,20 @@ using NarutoSaga.NarutoSagaCode.Bonds;
 using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Rampage;
-/// <summary>查克拉外衣（九尾）：获得 1（2）查克拉，抽 1 张牌。尾兽化：改为获得 1 能量，抽 1 张牌。</summary>
+/// <summary>查克拉外衣（九尾）：获得 4（6）格挡和 2 查克拉。消耗。尾兽化：抽 1 张牌。</summary>
 public class ChakraCloak() : NarutoCard(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Chakra", 1m), new CardsVar(1), new EnergyVar(1)];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(4m, ValueProp.Move), new DynamicVar("Chakra", 2m), new CardsVar(1)];
 
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
-        if (InJinchurikiMode)
-            await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, Owner);
-        else
-            await GainChakra(ctx, DynamicVars["Chakra"].IntValue);
-        await CommonActions.Draw(this, ctx);
+        var jinchuriki = InJinchurikiMode;
+        await CommonActions.CardBlock(this, play);
+        await GainChakra(ctx, DynamicVars["Chakra"].IntValue);
+        if (jinchuriki) await CommonActions.Draw(this, ctx);
     }
 
-    protected override void OnUpgrade() => DynamicVars["Chakra"].UpgradeValueBy(1m);
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(2m);
 }
