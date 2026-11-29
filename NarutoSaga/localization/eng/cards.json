@@ -164,5 +164,7 @@
   "NARUTOSAGA-HUNDRED_PUPPETS.title": "Red Secret Technique: Hundred Puppets",
   "NARUTOSAGA-HUNDRED_PUPPETS.description": "Deal {Damage:diff()} damage to a random enemy {Repeat} times.",
   "NARUTOSAGA-SAGE_MODE.title": "Sage Mode",
-  "NARUTOSAGA-SAGE_MODE.description": "The first Attack you play each turn is played twice."
+  "NARUTOSAGA-SAGE_MODE.description": "The first Attack you play each turn is played twice.",
+  "NARUTOSAGA-TAILED_BEAST_RASENGAN.title": "Tailed Beast Rasengan",
+  "NARUTOSAGA-TAILED_BEAST_RASENGAN.description": "Deal {Damage:diff()} damage."
 }

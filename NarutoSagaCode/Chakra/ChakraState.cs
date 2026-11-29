@@ -6,14 +6,14 @@ using MegaCrit.Sts2.Core.Models;
 namespace NarutoSaga.NarutoSagaCode.Chakra;
 
 /// <summary>
-/// Per-player, per-combat Tailed Beast Chakra state. Chakra ranges 0-9; the number of tails equals the chakra.
+/// Per-player, per-combat Tailed Beast Chakra state. Chakra ranges 0-10; the number of tails equals the chakra.
 /// Tails lost by spending chakra keep their effects until the end of the turn (PeakTails).
 /// The state resets automatically when a new combat starts.
 /// </summary>
 public sealed class ChakraState
 {
-    public const int MaxChakra = 9;
-    public const int JinchurikiModeTails = 9;
+    public const int MaxChakra = 10;
+    public const int JinchurikiModeTails = 10;
 
     private static readonly ConditionalWeakTable<Player, ChakraState> Table = new();
 
@@ -43,19 +43,22 @@ public sealed class ChakraState
 
     public bool EnteredJinchurikiModeThisCombat { get; set; }
     public bool ReachedThreeTails { get; set; }
-    public bool ReachedSixTails { get; set; }
+    public bool ReachedFourTails { get; set; }
+    public bool ReachedEightTails { get; set; }
 
-    /// <summary>Strength/Dexterity currently granted by the 4th/5th tails (so it can be taken back).</summary>
+    /// <summary>Dojutsu/Strength/Dexterity currently granted by the 2nd/5th/6th tails (so it can be taken back).</summary>
+    public int DojutsuGranted { get; set; }
     public int StrengthGranted { get; set; }
     public int DexterityGranted { get; set; }
 
     // Per-turn flags.
     public bool GainedChakraThisTurn { get; set; }
+    /// <summary>Nine Tails: the first Attack played this turn, and whether it has finished.</summary>
     public CardModel? FirstAttackThisTurn { get; set; }
     public bool FirstAttackFinished { get; set; }
     public int CardsPlayedThisTurn { get; set; }
 
-    /// <summary>Tails whose passives are active: 9 in Jinchuriki Mode, otherwise max(current, peak this turn).</summary>
+    /// <summary>Tails whose passives are active: 10 in Jinchuriki Mode, otherwise max(current, peak this turn).</summary>
     public int EffectiveTails => InJinchurikiMode ? JinchurikiModeTails : Math.Max(Chakra, PeakTails);
 
     public void StartTurn()
@@ -76,7 +79,9 @@ public sealed class ChakraState
         JinchurikiModeEndsOnTurn = 0;
         EnteredJinchurikiModeThisCombat = false;
         ReachedThreeTails = false;
-        ReachedSixTails = false;
+        ReachedFourTails = false;
+        ReachedEightTails = false;
+        DojutsuGranted = 0;
         StrengthGranted = 0;
         DexterityGranted = 0;
         StartTurn();

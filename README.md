@@ -37,8 +37,9 @@ Extension points: powers and relics can implement `IChakraListener`, `IFirstChak
 ## How the mechanics are implemented
 
 - **Chakra / tails**: `ChakraState` is per player, per combat. `ChakraPower` only displays the number.
-  Tails lost by spending chakra keep their passives until next turn (`PeakTails`). The 4th and 5th tails
-  apply real Strength/Dexterity, which is taken back when the tails are lost. At 9 the player enters
+  Tails lost by spending chakra keep their passives until next turn (`PeakTails`). The 2nd, 5th and 6th
+  tails apply real Dojutsu/Strength/Dexterity, which is taken back when the tails are lost. The 4th tail
+  adds the token card Tailed Beast Rasengan (`Cards/Tokens`) to hand once per combat. At 10 the player enters
   Jinchuriki Mode, which ends at the end of next turn.
 - **Genjutsu**: `GenjutsuPower` (on the enemy) estimates the attack's total damage in `BeforeAttack`.
   If Genjutsu covers it, the hit count becomes 0 and the enemy takes the damage itself. Otherwise each hit

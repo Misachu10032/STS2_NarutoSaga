@@ -164,5 +164,7 @@
   "NARUTOSAGA-HUNDRED_PUPPETS.title": "赤秘技·百机操演",
   "NARUTOSAGA-HUNDRED_PUPPETS.description": "对随机敌人造成{Damage:diff()}点伤害{Repeat}次。",
   "NARUTOSAGA-SAGE_MODE.title": "仙人模式",
-  "NARUTOSAGA-SAGE_MODE.description": "每回合你打出的第一张攻击牌打出 2 次。"
+  "NARUTOSAGA-SAGE_MODE.description": "每回合你打出的第一张攻击牌打出 2 次。",
+  "NARUTOSAGA-TAILED_BEAST_RASENGAN.title": "尾兽螺旋丸",
+  "NARUTOSAGA-TAILED_BEAST_RASENGAN.description": "造成{Damage:diff()}点伤害。"
 }

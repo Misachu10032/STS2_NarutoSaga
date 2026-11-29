@@ -1,10 +1,13 @@
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
+using NarutoSaga.NarutoSagaCode.Cards.Tokens;
 using NarutoSaga.NarutoSagaCode.Core;
+using NarutoSaga.NarutoSagaCode.Genjutsu;
 using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Chakra;
@@ -14,7 +17,7 @@ public static class ChakraCmd
 {
     public static int Chakra(Player player) => ChakraState.Of(player).Chakra;
 
-    /// <summary>Tails counted for "N tails:" conditions and passives. Jinchuriki Mode counts as 9 tails.</summary>
+    /// <summary>Tails counted for "N tails:" conditions and passives. Jinchuriki Mode counts as 10 tails.</summary>
     public static int Tails(Player player) => ChakraState.Of(player).EffectiveTails;
 
     public static bool HasTails(Player player, int tails) => Tails(player) >= tails;
@@ -28,7 +31,7 @@ public static class ChakraCmd
         if (amount <= 0 || CombatManager.Instance.IsOverOrEnding || player.Creature.IsDead) return;
 
         var state = ChakraState.Of(player);
-        if (state.InJinchurikiMode) return; // Already at 9; chakra resets when the mode ends.
+        if (state.InJinchurikiMode) return; // Already at 10; chakra resets when the mode ends.
 
         state.Chakra = Math.Min(ChakraState.MaxChakra, state.Chakra + amount);
         state.PeakTails = Math.Max(state.PeakTails, state.Chakra);
@@ -87,21 +90,35 @@ public static class ChakraCmd
             state.ReachedThreeTails = true; // Three Tails: heal 3 the first time
             await CreatureCmd.Heal(creature, 3m);
         }
-        if (state.EffectiveTails >= 6 && !state.ReachedSixTails)
+        if (state.EffectiveTails >= 4 && !state.ReachedFourTails && creature.CombatState is { } combatState)
         {
-            state.ReachedSixTails = true; // Six Tails: heal 6 the first time
-            await CreatureCmd.Heal(creature, 6m);
+            state.ReachedFourTails = true; // Four Tails: add a Tailed Beast Rasengan to hand the first time
+            var rasengan = combatState.CreateCard<TailedBeastRasengan>(player);
+            await CardPileCmd.AddGeneratedCardToCombat(rasengan, PileType.Hand, player);
+        }
+        if (state.EffectiveTails >= 8 && !state.ReachedEightTails)
+        {
+            state.ReachedEightTails = true; // Eight Tails: heal 8 the first time
+            await CreatureCmd.Heal(creature, 8m);
         }
     }
 
-    /// <summary>Four Tails: +1 Strength, +1 more per extra tail. Five Tails: +2 Dexterity. Only while active.</summary>
+    /// <summary>Two Tails: +1 Dojutsu. Five Tails: +1 Strength, +1 more per extra tail. Six Tails: +2 Dexterity. Only while active.</summary>
     public static async Task SyncTailStats(PlayerChoiceContext ctx, Player player)
     {
         var state = ChakraState.Of(player);
         var creature = player.Creature;
         var tails = state.EffectiveTails;
 
-        var wantStrength = tails >= 4 ? tails - 3 : 0;
+        var wantDojutsu = tails >= 2 ? 1 : 0;
+        var dojutsuDelta = wantDojutsu - state.DojutsuGranted;
+        if (dojutsuDelta != 0)
+        {
+            state.DojutsuGranted = wantDojutsu;
+            await PowerCmd.Apply<DojutsuPower>(ctx, creature, dojutsuDelta, creature, null, silent: true);
+        }
+
+        var wantStrength = tails >= 5 ? tails - 4 : 0;
         var strengthDelta = wantStrength - state.StrengthGranted;
         if (strengthDelta != 0)
         {
@@ -109,7 +126,7 @@ public static class ChakraCmd
             await PowerCmd.Apply<StrengthPower>(ctx, creature, strengthDelta, creature, null, silent: true);
         }
 
-        var wantDexterity = tails >= 5 ? 2 : 0;
+        var wantDexterity = tails >= 6 ? 2 : 0;
         var dexterityDelta = wantDexterity - state.DexterityGranted;
         if (dexterityDelta != 0)
         {
@@ -138,7 +155,7 @@ public static class ChakraCmd
     }
 
     /// <summary>
-    /// Jinchuriki Mode: heal 9, draw 2, gain 2 energy, deal double damage and have every 1-8 tail passive.
+    /// Jinchuriki Mode: draw 2, gain 2 energy, deal double damage and have every 1-9 tail passive.
     /// Lasts until the end of next turn.
     /// </summary>
     public static async Task EnterJinchurikiMode(PlayerChoiceContext ctx, Player player)
@@ -155,7 +172,6 @@ public static class ChakraCmd
 
         await PowerCmd.Apply<JinchurikiModePower>(ctx, creature, 1m, creature, null);
         await AfterTailsChanged(ctx, player);
-        await CreatureCmd.Heal(creature, 9m);
         await CardPileCmd.Draw(ctx, 2m, player);
         await PlayerCmd.GainEnergy(2m, player);
 
@@ -165,7 +181,7 @@ public static class ChakraCmd
         }
     }
 
-    /// <summary>When Jinchuriki Mode ends: lose 12 HP and chakra drops to 0 (listeners may change this).</summary>
+    /// <summary>When Jinchuriki Mode ends: lose 15 HP and chakra drops to 0 (listeners may change this).</summary>
     public static async Task EndJinchurikiMode(PlayerChoiceContext ctx, Player player)
     {
         var state = ChakraState.Of(player);

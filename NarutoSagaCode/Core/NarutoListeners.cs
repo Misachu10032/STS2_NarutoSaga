@@ -31,7 +31,7 @@ public interface IFirstChakraGainListener
 /// <summary>What happens when Jinchuriki Mode ends. Listeners such as Full Tailed Beast Mode can change the values.</summary>
 public sealed class JinchurikiModeEndInfo
 {
-    public int HpLoss { get; set; } = 12;
+    public int HpLoss { get; set; } = 15;
     public int ChakraAfter { get; set; }
 }
 
