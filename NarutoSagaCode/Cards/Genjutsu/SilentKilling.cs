@@ -15,7 +15,7 @@ using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Genjutsu;
 /// <summary>无声杀人术（再不斩·雾隐叛忍）：造成 18（24）点伤害；若目标有幻术，伤害翻倍，幻术清零。</summary>
-public class SilentKilling() : NarutoCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+public class SilentKilling() : NarutoCard(2, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
     public override Shinobi Shinobi => Shinobi.Zabuza;
     public override IReadOnlyList<Squad> Squads => [Squad.MistRogue];

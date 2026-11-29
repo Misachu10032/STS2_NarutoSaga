@@ -24,3 +24,6 @@ Directory.Build.props
 bin/
 obj/
 *.user
+
+# Card sheet (design data, kept local)
+火影Mod卡牌表_v12.xlsx

@@ -14,16 +14,20 @@ using NarutoSaga.NarutoSagaCode.Genjutsu;
 using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.General;
-/// <summary>八卦掌回天（宁次·凯班）：获得 14（18）格挡；本回合受到攻击时对攻击者造成 3（4）点伤害。</summary>
+/// <summary>八卦掌回天（宁次·凯班）：消耗 1 查克拉。获得 16（20）格挡；本回合受到攻击时对攻击者造成 4（6）点伤害。</summary>
 public class EightTrigramsRotation() : NarutoCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     public override Shinobi Shinobi => Shinobi.Neji;
     public override IReadOnlyList<Squad> Squads => [Squad.TeamGuy];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(14m, ValueProp.Move), new PowerVar<FlameBarrierPower>(3m)];
+    protected override int ChakraCost => 1;
+
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new DynamicVar("ChakraCost", 1m), new BlockVar(16m, ValueProp.Move), new PowerVar<FlameBarrierPower>(4m)];
 
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
+        if (!await SpendChakraCost(ctx)) return;
         await CommonActions.CardBlock(this, play);
         await CommonActions.ApplySelf<FlameBarrierPower>(ctx, this);
     }
@@ -31,6 +35,6 @@ public class EightTrigramsRotation() : NarutoCard(2, CardType.Skill, CardRarity.
     protected override void OnUpgrade()
     {
         DynamicVars.Block.UpgradeValueBy(4m);
-        DynamicVars.Power<FlameBarrierPower>().UpgradeValueBy(1m);
+        DynamicVars.Power<FlameBarrierPower>().UpgradeValueBy(2m);
     }
 }

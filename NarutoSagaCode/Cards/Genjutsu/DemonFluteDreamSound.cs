@@ -15,7 +15,7 @@ using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Genjutsu;
 /// <summary>魔笛·梦幻音锁（多由也·音隐）：对指定敌人施加 5 幻术 X（X+1）次。</summary>
-public class DemonFluteDreamSound() : NarutoCard(0, CardType.Skill, CardRarity.Rare, TargetType.AnyEnemy)
+public class DemonFluteDreamSound() : NarutoCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     public override Shinobi Shinobi => Shinobi.Tayuya;
     public override IReadOnlyList<Squad> Squads => [Squad.Sound];

@@ -13,7 +13,7 @@ using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Bond;
 /// <summary>逆通灵之术（主角）：回合结束时，本回合你打出的第一张羁绊牌回到手牌（升级：固有）。</summary>
-public class ReverseSummoning() : NarutoCard(1, CardType.Power, CardRarity.Rare, TargetType.Self)
+public class ReverseSummoning() : NarutoCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
     public override Shinobi Shinobi => Shinobi.Protagonist;
 

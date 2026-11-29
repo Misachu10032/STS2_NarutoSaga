@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace NarutoSaga.NarutoSagaCode.Cards.Rampage;
 
 /// <summary>八尾·八爪横扫（八尾）：对所有敌人造成 8（11）点伤害。8 尾：打出 2 次。</summary>
-public class EightTailsSweep() : NarutoCard(2, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
+public class EightTailsSweep() : NarutoCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8m, ValueProp.Move)];
 

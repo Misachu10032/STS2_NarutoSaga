@@ -14,8 +14,8 @@ using NarutoSaga.NarutoSagaCode.Genjutsu;
 using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Genjutsu;
-/// <summary>幻术·反噬（鼬·晓）：造成目标幻术层数 ×2（×3）的伤害，幻术清零。</summary>
-public class GenjutsuReversal() : NarutoCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+/// <summary>幻术·反噬（鼬·晓）：造成目标幻术层数 ×2（×3）的伤害（不消耗幻术）。</summary>
+public class GenjutsuReversal() : NarutoCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
     public override Shinobi Shinobi => Shinobi.Itachi;
     public override IReadOnlyList<Squad> Squads => [Squad.Akatsuki];
@@ -26,7 +26,7 @@ public class GenjutsuReversal() : NarutoCard(1, CardType.Attack, CardRarity.Unco
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
         if (play.Target is not { IsAlive: true } target) return;
-        var stacks = await GenjutsuCmd.Clear(target);
+        var stacks = target.GetPower<GenjutsuPower>()?.Amount ?? 0m;
         if (stacks <= 0) return;
         await CommonActions.CardAttack(this, play, target, stacks * DynamicVars["Multiplier"].BaseValue, ValueProp.Move).Execute(ctx);
     }

@@ -9,7 +9,7 @@ using NarutoSaga.NarutoSagaCode.RasenganRub;
 namespace NarutoSaga.NarutoSagaCode.Cards.Rampage;
 
 /// <summary>搓搓搓（自来也·三忍）：搓螺旋丸 X（X+1）次。</summary>
-public class RubRubRub() : NarutoCard(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public class RubRubRub() : NarutoCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     public override Shinobi Shinobi => Shinobi.Jiraiya;
     public override IReadOnlyList<Squad> Squads => [Squad.Sannin];

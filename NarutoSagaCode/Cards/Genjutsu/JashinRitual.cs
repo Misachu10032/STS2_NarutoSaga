@@ -11,7 +11,7 @@ using NarutoSaga.NarutoSagaCode.Powers;
 namespace NarutoSaga.NarutoSagaCode.Cards.Genjutsu;
 
 /// <summary>死司凭血（飞段·晓）：所有人失去 1 生命。获得 3（5）格挡。你这回合拥有反伤。</summary>
-public class JashinRitual() : NarutoCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.AllEnemies)
+public class JashinRitual() : NarutoCard(0, CardType.Skill, CardRarity.Rare, TargetType.AllEnemies)
 {
     public override Shinobi Shinobi => Shinobi.Hidan;
     public override IReadOnlyList<Squad> Squads => [Squad.Akatsuki];

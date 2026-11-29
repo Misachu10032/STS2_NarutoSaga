@@ -15,7 +15,7 @@ using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.General;
 /// <summary>木遁·木龙之术（初代目·火影）：造成 12（16）点伤害；目标失去 2 力量。</summary>
-public class WoodDragon() : NarutoCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+public class WoodDragon() : NarutoCard(2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     public override Shinobi Shinobi => Shinobi.Hashirama;
     public override IReadOnlyList<Squad> Squads => [Squad.Hokage];

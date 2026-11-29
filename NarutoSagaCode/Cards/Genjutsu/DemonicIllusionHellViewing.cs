@@ -15,7 +15,7 @@ using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Genjutsu;
 /// <summary>魔幻·奈落见之术（卡卡西·第七班）：每当敌人陷入幻术，额外获得 1 查克拉并抽 1 张牌（升级：固有）。</summary>
-public class DemonicIllusionHellViewing() : NarutoCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public class DemonicIllusionHellViewing() : NarutoCard(1, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
     public override Shinobi Shinobi => Shinobi.Kakashi;
     public override IReadOnlyList<Squad> Squads => [Squad.Team7];

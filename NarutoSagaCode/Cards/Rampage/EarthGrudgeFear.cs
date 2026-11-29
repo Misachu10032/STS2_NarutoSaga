@@ -12,7 +12,7 @@ using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Rampage;
 /// <summary>地怨虞（角都·晓）：本场战斗第一次受到致命伤害时，改为回复到 15 生命。5 尾：改为回复到 25 生命。</summary>
-public class EarthGrudgeFear() : NarutoCard(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public class EarthGrudgeFear() : NarutoCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
     public override Shinobi Shinobi => Shinobi.Kakuzu;
     public override IReadOnlyList<Squad> Squads => [Squad.Akatsuki];

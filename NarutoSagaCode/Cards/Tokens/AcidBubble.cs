@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Tokens;
 
-/// <summary>酸泡（衍生牌）：对敌人施加 1 易伤和 1 虚弱，移除它的全部格挡，抽 1 张牌。消耗。</summary>
+/// <summary>酸泡（衍生牌）：对敌人施加 1（2）易伤和 1（2）虚弱，移除它的全部格挡，抽 1 张牌。消耗。</summary>
 public class AcidBubble() : NarutoCard(0, CardType.Skill, CardRarity.Token, TargetType.AnyEnemy)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
@@ -27,5 +27,9 @@ public class AcidBubble() : NarutoCard(0, CardType.Skill, CardRarity.Token, Targ
         await CommonActions.Draw(this, ctx);
     }
 
-    protected override void OnUpgrade() { }
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Vulnerable.UpgradeValueBy(1m);
+        DynamicVars.Weak.UpgradeValueBy(1m);
+    }
 }

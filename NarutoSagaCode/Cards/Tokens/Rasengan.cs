@@ -54,7 +54,7 @@ public class Rasengan() : NarutoCard(1, CardType.Attack, CardRarity.Token, Targe
         await attack.Execute(ctx);
     }
 
-    protected override void OnUpgrade() => AddDamage(3m);
+    protected override void OnUpgrade() => AddDamage(5m);
 
     protected override void AfterDowngraded()
     {

@@ -12,7 +12,7 @@ using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Rampage;
 /// <summary>熔遁·赤龙（四尾）：消耗 1 查克拉：造成 20（25）点伤害。4 尾：施加 2 易伤。</summary>
-public class LavaReleaseRedDragon() : NarutoCard(2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+public class LavaReleaseRedDragon() : NarutoCard(2, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
     protected override int ChakraCost => 1;
 

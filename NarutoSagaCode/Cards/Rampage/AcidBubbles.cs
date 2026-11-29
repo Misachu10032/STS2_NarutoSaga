@@ -7,9 +7,11 @@ using NarutoSaga.NarutoSagaCode.Cards.Tokens;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Rampage;
 
-/// <summary>泡遁·酸泡（六尾）：把 2（3）张「酸泡」洗入你的抽牌堆。6 尾：改为直接加入手牌。</summary>
+/// <summary>泡遁·酸泡（六尾）：把 2 张「酸泡」（升级：升级过的酸泡）洗入你的抽牌堆。6 尾：改为直接加入手牌。消耗。</summary>
 public class AcidBubbles() : NarutoCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2)];
     protected override IEnumerable<IHoverTip> CardHoverTips => [HoverTipFactory.FromCard<AcidBubble>()];
 
@@ -20,6 +22,7 @@ public class AcidBubbles() : NarutoCard(1, CardType.Skill, CardRarity.Uncommon, 
         for (var i = 0; i < DynamicVars.Cards.IntValue; i++)
         {
             var bubble = combatState.CreateCard<AcidBubble>(Owner);
+            if (IsUpgraded) CardCmd.Upgrade(bubble);
             if (toHand)
                 await CardPileCmd.AddGeneratedCardToCombat(bubble, PileType.Hand, Owner);
             else
@@ -27,5 +30,5 @@ public class AcidBubbles() : NarutoCard(1, CardType.Skill, CardRarity.Uncommon, 
         }
     }
 
-    protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(1m);
+    protected override void OnUpgrade() { }
 }

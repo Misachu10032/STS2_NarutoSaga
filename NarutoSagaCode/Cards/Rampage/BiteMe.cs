@@ -12,7 +12,7 @@ using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Rampage;
 /// <summary>咬我吧（香燐·鹰小队）：回复 6（9）生命，获得 1 查克拉。消耗。尾兽化：不消耗。</summary>
-public class BiteMe() : NarutoCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public class BiteMe() : NarutoCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
     public override Shinobi Shinobi => Shinobi.Karin;
     public override IReadOnlyList<Squad> Squads => [Squad.Taka];

@@ -13,7 +13,7 @@ using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Bond;
 /// <summary>影分身之术（鸣人·第七班）：本回合你打出的下一张攻击牌或技能牌打出 2 次。消耗（升级后不消耗）。</summary>
-public class ShadowCloneJutsu() : NarutoCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public class ShadowCloneJutsu() : NarutoCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
     public override Shinobi Shinobi => Shinobi.Naruto;
     public override IReadOnlyList<Squad> Squads => [Squad.Team7];

@@ -13,7 +13,7 @@ using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Bond;
 /// <summary>将棋布局（鹿丸·第十班）：本回合由羁绊加入手牌的牌获得「保留」；下回合多抽 1 张牌并获得 1（2）能量。</summary>
-public class ShogiFormation() : NarutoCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public class ShogiFormation() : NarutoCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     public override Shinobi Shinobi => Shinobi.Shikamaru;
     public override IReadOnlyList<Squad> Squads => [Squad.Team10];

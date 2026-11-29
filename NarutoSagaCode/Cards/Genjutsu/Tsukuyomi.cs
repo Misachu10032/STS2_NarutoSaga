@@ -15,7 +15,7 @@ using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Genjutsu;
 /// <summary>月读（鼬·晓）：消耗 3 查克拉：施加 14（18）幻术，获得 2 瞳力。每 2 点瞳力，费用 -1。消耗。</summary>
-public class Tsukuyomi() : NarutoCard(3, CardType.Skill, CardRarity.Rare, TargetType.AnyEnemy)
+public class Tsukuyomi() : NarutoCard(3, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     public override Shinobi Shinobi => Shinobi.Itachi;
     public override IReadOnlyList<Squad> Squads => [Squad.Akatsuki];

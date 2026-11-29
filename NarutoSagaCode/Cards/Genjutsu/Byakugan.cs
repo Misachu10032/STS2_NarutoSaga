@@ -15,7 +15,7 @@ using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Genjutsu;
 /// <summary>白眼（雏田·第八班，能力）：获得 3（4）瞳力。</summary>
-public class Byakugan() : NarutoCard(1, CardType.Power, CardRarity.Common, TargetType.Self)
+public class Byakugan() : NarutoCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
     public override Shinobi Shinobi => Shinobi.Hinata;
     public override IReadOnlyList<Squad> Squads => [Squad.Team8];

@@ -12,7 +12,7 @@ using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Rampage;
 /// <summary>仙人模式·白蛇（药师兜·音隐）：回合开始时获得 1 查克拉。</summary>
-public class WhiteSnakeSageMode() : NarutoCard(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public class WhiteSnakeSageMode() : NarutoCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
     public override Shinobi Shinobi => Shinobi.Kabuto;
     public override IReadOnlyList<Squad> Squads => [Squad.Sound];

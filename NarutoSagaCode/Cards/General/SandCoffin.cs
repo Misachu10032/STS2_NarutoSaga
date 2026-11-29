@@ -15,7 +15,7 @@ using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.General;
 /// <summary>砂缚柩（我爱罗·砂隐三姐弟）：消耗 1 查克拉，造成 14（18）点伤害，施加 2（3）虚弱。</summary>
-public class SandCoffin() : NarutoCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+public class SandCoffin() : NarutoCard(2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     public override Shinobi Shinobi => Shinobi.Gaara;
     public override IReadOnlyList<Squad> Squads => [Squad.SandSiblings];
