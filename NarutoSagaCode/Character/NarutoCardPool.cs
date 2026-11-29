@@ -1,5 +1,6 @@
 using BaseLib.Abstracts;
 using Godot;
+using NarutoSaga.NarutoSagaCode.Core;
 
 namespace NarutoSaga.NarutoSagaCode.Character;
 
@@ -7,8 +8,10 @@ public class NarutoCardPool : CustomCardPoolModel
 {
     public override string Title => NamelessJinchuriki.CharacterId; // Not a display name.
 
-    // Placeholder: reuse the Ironclad energy icon until the UI pass.
-    public override string EnergyColorName => "ironclad";
+    // NarutoSaga/images/character/energy_big.png + energy_text.png; the Ironclad energy if missing.
+    public override string EnergyColorName => Art.EnergyColorName(base.EnergyColorName);
+    public override string? BigEnergyIconPath => Art.BigEnergyIcon;
+    public override string? TextEnergyIconPath => Art.TextEnergyIcon;
 
     // Orange card frames (applied as an HSV shader over the base frame).
     public override float H => 0.08f;

@@ -28,11 +28,11 @@ namespace NarutoSaga.NarutoSagaCode.Cards;
 public abstract class NarutoCard(int cost, CardType type, CardRarity rarity, TargetType target)
     : CustomCardModel(cost, type, rarity, target)
 {
-    public override string PortraitPath => Placeholders.CardPortrait;
-    public override string BetaPortraitPath => Placeholders.CardPortrait;
+    public override string PortraitPath => Art.IfExists(Art.CardPortrait(GetType())) ?? Placeholders.CardPortrait;
+    public override string BetaPortraitPath => PortraitPath;
 
-    /// <summary>Placeholder art colored by card type until real portraits exist.</summary>
-    public override Godot.Texture2D? CustomPortrait => Placeholders.CardArt(Type);
+    /// <summary>NarutoSaga/images/card_portraits/&lt;school&gt;/&lt;card&gt;.png; a gradient colored by card type if missing.</summary>
+    public override Godot.Texture2D? CustomPortrait => Art.LoadTexture(Art.CardPortrait(GetType())) ?? Placeholders.CardArt(Type);
 
     /// <summary>人物. None for basic and tailed beast cards.</summary>
     public virtual Shinobi Shinobi => Shinobi.None;

@@ -12,6 +12,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 using NarutoSaga.NarutoSagaCode.Bonds;
 using NarutoSaga.NarutoSagaCode.Genjutsu;
 using NarutoSaga.NarutoSagaCode.Powers;
+using StretchPower = NarutoSaga.NarutoSagaCode.Powers.StretchPower; // The game also has a StretchPower.
 
 namespace NarutoSaga.NarutoSagaCode.Cards.General;
 /// <summary>倍化之术（丁次·第十班）：获得 7（9）格挡和 3（4）拉伸。</summary>

@@ -12,8 +12,10 @@ public sealed class ParasiticInsectsPower : TemporaryStrengthPower, ICustomPower
     public override AbstractModel OriginModel => ModelDb.Card<ParasiticInsects>();
     protected override bool IsPositive => false;
 
-    public string? CustomPackedIconPath => Placeholders.PowerIcon("piercing_wail_power");
-    public string? CustomBigIconPath => Placeholders.BigPowerIcon("piercing_wail_power");
+    public string? CustomPackedIconPath =>
+        Art.IfExists(Art.PowerIcon(GetType())) ?? Placeholders.PowerIcon("piercing_wail_power");
+    public string? CustomBigIconPath =>
+        Art.IfExists(Art.BigPowerIcon(GetType())) ?? Placeholders.BigPowerIcon("piercing_wail_power");
     public string? CustomBigBetaIconPath => null;
 }
 
@@ -23,7 +25,9 @@ public sealed class ShadowNeckBindPower : TemporaryStrengthPower, ICustomPower
     public override AbstractModel OriginModel => ModelDb.Card<ShadowNeckBind>();
     protected override bool IsPositive => false;
 
-    public string? CustomPackedIconPath => Placeholders.PowerIcon("piercing_wail_power");
-    public string? CustomBigIconPath => Placeholders.BigPowerIcon("piercing_wail_power");
+    public string? CustomPackedIconPath =>
+        Art.IfExists(Art.PowerIcon(GetType())) ?? Placeholders.PowerIcon("piercing_wail_power");
+    public string? CustomBigIconPath =>
+        Art.IfExists(Art.BigPowerIcon(GetType())) ?? Placeholders.BigPowerIcon("piercing_wail_power");
     public string? CustomBigBetaIconPath => null;
 }

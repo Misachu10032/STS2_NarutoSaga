@@ -10,12 +10,18 @@ the act 3 routes, UI and audio come later.
 
 1. Install BaseLib (3.4.8 or newer) into `Slay the Spire 2/mods` from its
    [releases page](https://github.com/Alchyr/BaseLib-StS2/releases) (the `.dll`, `.pck` and `.json`).
-2. Run `dotnet build` (.NET 9 SDK). The Steam install is found automatically. To point at another install,
-   set `Sts2Path` in a `Directory.Build.props` (git-ignored).
-3. The build copies `NarutoSaga.dll`, `.pdb`, `.json` and `NarutoSaga.pck` to `mods/NarutoSaga`.
-   The `.pck` only holds the localization files (English and Simplified Chinese). BSchneppe.StS2.PckPacker
-   packs it, so you don't need Godot yet. Once real art and scenes exist, export with MegaDot through
-   `dotnet publish` (see `NarutoSaga.csproj`).
+2. Install **Godot 4.5.1 .NET** (must be 4.5.x: the game runs 4.5.1 and refuses packs from newer engines) and
+   set its path in a `Directory.Build.props` (git-ignored):
+   ```xml
+   <Project><PropertyGroup>
+       <GodotPath>D:/Godot/Godot_v4.5.1-stable_mono_win64/Godot_v4.5.1-stable_mono_win64_console.exe</GodotPath>
+   </PropertyGroup></Project>
+   ```
+   The Steam install is found automatically; to point at another one, set `Sts2Path` there too.
+3. Run `dotnet build` (.NET 9 SDK) with the game closed (it locks the dll). The build copies `NarutoSaga.dll`,
+   `.pdb` and `.json` to `mods/NarutoSaga`, then Godot exports `NarutoSaga.pck` (text, images and `.tscn`
+   scenes) there. `export_presets.cfg` keeps `*.cs` and `tools/` out of the pack. Without `GodotPath` the build
+   falls back to BSchneppe.StS2.PckPacker, which cannot pack `.tscn` and skips the whole pck.
 
 The `Alchyr.Sts2.ModAnalyzers` package fails the build when a model is missing localization keys.
 
@@ -32,6 +38,12 @@ The `Alchyr.Sts2.ModAnalyzers` package fails the build when a model is missing l
 | `NarutoSagaCode/Powers`, `Relics` | Card powers and the 9 relics |
 | `NarutoSagaCode/Patches` | Harmony patches (relic collection grouping) |
 | `NarutoSaga/localization/{eng,zhs}` | All text |
+| `NarutoSaga/images` | Art (labeled placeholders for now). `ART_LIST.md` lists every file, its size and what it is for |
+| `tools/make_art_placeholders.py` | Makes placeholders for new cards / powers / relics; never overwrites existing images |
+
+**Art**: replace a PNG in `NarutoSaga/images` with one of the same name and size, then `dotnet build`
+(Godot imports the PNGs during the export). `Core/Art.cs` maps each class to its file
+(class name in snake_case) and falls back to the old placeholder when a file is missing.
 
 Extension points: powers and relics can implement `IChakraListener`, `IFirstChakraGainListener`,
 `IGenjutsuListener`, `IBondListener`, `IBondCardBroughtListener` or `IBondFormedListener`.
@@ -86,8 +98,9 @@ Extension points: powers and relics can implement `IChakraListener`, `IFirstChak
 ## Not in this version
 
 - UI and audio: tails behind the character, chain icon on bonded cards (for now a hover tip shows squad
-  and partners), the first-time faction warning popup, intent numbers that include Genjutsu, card art (for now a
-  generated color per type: Attack red, Skill blue, Power gold), relic art (base-game placeholders), character visuals.
+  and partners), the first-time faction warning popup, intent numbers that include Genjutsu, final art (every image is a labeled
+  placeholder), and the character visuals that still need Godot scenes (combat sprite,
+  rest site, merchant, energy counter), which still borrow the Ironclad's.
 - Act 3 routes and the new enemies, elites and bosses.
 - Multiplayer has not been considered beyond not crashing; the design targets single player.
 

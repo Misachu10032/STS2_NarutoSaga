@@ -3,6 +3,7 @@ using Godot;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Models;
 using NarutoSaga.NarutoSagaCode.Cards.Basic;
+using NarutoSaga.NarutoSagaCode.Core;
 using NarutoSaga.NarutoSagaCode.Relics;
 
 namespace NarutoSaga.NarutoSagaCode.Character;
@@ -40,6 +41,30 @@ public class NamelessJinchuriki : PlaceholderCharacterModel
     ];
 
     public override IReadOnlyList<RelicModel> StartingRelics => [ModelDb.Relic<SealingFormula>()];
+
+    // Art from NarutoSaga/images/character/ (see ART_LIST.md); the Ironclad's when a file is missing.
+    // The combat sprite, rest site and merchant are still the Ironclad's.
+
+    /// <summary>NarutoSaga/scenes/char_select_bg.tscn: a full-screen TextureRect showing images/character/select_bg.png.</summary>
+    public override string CustomCharacterSelectBg =>
+        Art.IfExists($"{MainFile.ResPath}/scenes/char_select_bg.tscn") ?? base.CustomCharacterSelectBg;
+    public override string? CustomCharacterSelectIconPath =>
+        Art.IfExists(Art.Character("char_select")) ?? base.CustomCharacterSelectIconPath;
+    public override string? CustomCharacterSelectLockedIconPath =>
+        Art.IfExists(Art.Character("char_select_locked")) ?? base.CustomCharacterSelectLockedIconPath;
+    public override string? CustomMapMarkerPath => Art.IfExists(Art.Character("map_marker")) ?? base.CustomMapMarkerPath;
+    public override string? CustomIconTexturePath =>
+        Art.IfExists(Art.Character("top_panel_icon")) ?? base.CustomIconTexturePath;
+    public override string? CustomIconOutlineTexturePath =>
+        Art.IfExists(Art.Character("top_panel_icon_outline")) ?? base.CustomIconOutlineTexturePath;
+    public override string CustomArmPointingTexturePath =>
+        Art.IfExists(Art.Character("multiplayer_hand_point")) ?? base.CustomArmPointingTexturePath;
+    public override string CustomArmRockTexturePath =>
+        Art.IfExists(Art.Character("multiplayer_hand_rock")) ?? base.CustomArmRockTexturePath;
+    public override string CustomArmPaperTexturePath =>
+        Art.IfExists(Art.Character("multiplayer_hand_paper")) ?? base.CustomArmPaperTexturePath;
+    public override string CustomArmScissorsTexturePath =>
+        Art.IfExists(Art.Character("multiplayer_hand_scissors")) ?? base.CustomArmScissorsTexturePath;
 
     public override CardPoolModel CardPool => ModelDb.CardPool<NarutoCardPool>();
     public override RelicPoolModel RelicPool => ModelDb.RelicPool<NarutoRelicPool>();

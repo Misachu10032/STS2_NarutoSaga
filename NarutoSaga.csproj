@@ -76,10 +76,23 @@
         <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFolder="$(ModsPath)$(MSBuildProjectName)/"/>
     </Target>
 
-    <Target Name="CopyQuickPck" AfterTargets="PackPck" Condition="Exists('$(PckPackerOutputPath)') And '$(PckPackerSkipped)' != 'true'">
+    <Target Name="CopyQuickPck" AfterTargets="PackPck" Condition="'$(PckPackerEnabled)' != 'false' And Exists('$(PckPackerOutputPath)') And '$(PckPackerSkipped)' != 'true'">
         <Message Text="Copying quick .pck to mods folder." Importance="high"/>
         <Copy SourceFiles="$(PckPackerOutputPath)"
               DestinationFolder="$(ModsPath)/$(MSBuildProjectName)"/>
+    </Target>
+
+    <!-- With Godot set up (GodotPath in Directory.Build.props), the pck comes from a Godot export on every build:
+         the PckPacker cannot pack .tscn scenes (it skips the whole pck when it sees one). -->
+    <PropertyGroup Condition="'$(GodotPath)' != '' and Exists('$(GodotPath)')">
+        <PckPackerEnabled>false</PckPackerEnabled>
+    </PropertyGroup>
+
+    <Target Name="GodotExportOnBuild" AfterTargets="CopyToModsFolderOnBuild;CopyQuickPck"
+            Condition="'$(GodotPath)' != '' and Exists('$(GodotPath)') and '$(IsInnerGodotExport)' != 'true'">
+        <Message Text="Exporting .pck with Godot to mods folder" Importance="high"/>
+        <Exec Command="&quot;$(GodotPath)&quot; --headless --path &quot;$(MSBuildProjectDirectory)&quot; --export-pack &quot;BasicExport&quot; &quot;$(ModsPath)$(MSBuildProjectName)/$(MSBuildProjectName).pck&quot;"
+              EnvironmentVariables="IsInnerGodotExport=true;MSBUILDDISABLENODEREUSE=1"/>
     </Target>
 
     <Target Name="NeedGodotForPublish" BeforeTargets="Publish">
