@@ -2,6 +2,11 @@
 
 [ext_resource type="Texture2D" path="res://NarutoSaga/images/character/select_bg.png" id="1_bg"]
 
+; The game puts this scene in its AnimatedBg container: 2560x1200, at (-388, -80) on a 1920x1080 screen,
+; scaled 1.1 around (1280, 600). Vanilla backgrounds are painted for that oversized box; ours is one
+; 16:9 picture, so "Background" is pinned to the part of the box the screen shows, (469.1, 127.3) to
+; (2214.5, 1109.1), and the whole picture is visible. "Fill" covers the rest of the box (seen on wider screens).
+
 [node name="NarutoSagaCharSelectBg" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -11,13 +16,25 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="Fill" type="TextureRect" parent="."]
+modulate = Color(0.6, 0.6, 0.6, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 469.1
+offset_top = 127.3
+offset_right = 2214.5
+offset_bottom = 1109.1
 mouse_filter = 2
 texture = ExtResource("1_bg")
 expand_mode = 1

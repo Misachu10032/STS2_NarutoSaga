@@ -20,7 +20,7 @@ public class NamelessJinchuriki : PlaceholderCharacterModel
 
     public override Color NameColor => Color;
     public override Color MapDrawingColor => Color;
-    public override CharacterGender Gender => CharacterGender.Masculine;
+    public override CharacterGender Gender => CharacterGender.Feminine;
 
     public override int StartingHp => 75;
     public override int StartingGold => 99;
