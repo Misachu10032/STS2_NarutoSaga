@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cewx1ftjkcagf"
-path="res://.godot/imported/33acf04c-3ff9-4650-a2f7-d95fccb26936-0.jpg-2287013b97da1d0a9931256dd6116912.ctex"
+uid="uid://c64dbihdilt2k"
+path="res://.godot/imported/combat_attack_7.png-dff1e03aa177304950f7945160d8d7e6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://33acf04c-3ff9-4650-a2f7-d95fccb26936-0.jpg"
-dest_files=["res://.godot/imported/33acf04c-3ff9-4650-a2f7-d95fccb26936-0.jpg-2287013b97da1d0a9931256dd6116912.ctex"]
+source_file="res://NarutoSaga/images/character/combat_attack_7.png"
+dest_files=["res://.godot/imported/combat_attack_7.png-dff1e03aa177304950f7945160d8d7e6.ctex"]
 
 [params]
 

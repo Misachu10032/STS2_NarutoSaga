@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_idle.png" id="1_f1"]
 [ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_idle_2.png" id="2_f2"]
@@ -7,13 +7,29 @@
 [ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_idle_5.png" id="5_f5"]
 [ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_idle_6.png" id="6_f6"]
 [ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_idle_7.png" id="7_f7"]
+[ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_attack_1.png" id="8_a1"]
+[ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_attack_2.png" id="9_a2"]
+[ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_attack_3.png" id="10_a3"]
+[ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_attack_4.png" id="11_a4"]
+[ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_attack_5.png" id="12_a5"]
+[ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_attack_6.png" id="13_a6"]
+[ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_attack_7.png" id="14_a7"]
 
 ; Combat visuals. BaseLib converts this Node2D root into NCreatureVisuals (CustomVisualPath).
 ; The root's origin is the character's feet. Frames are 800x800 with the feet at y = 790,
 ; shown at half size, so the sprite center sits 195 px above the origin.
 ; BaseLib plays the AnimationPlayer's animations on triggers: "idle" autoplays and ping-pongs the
 ; seven breathing frames, 1-2-3-4-5-6-7-6-5-4-3-2, 0.15 s each (1.8 s per breath).
-; Add "attack", "cast", "hurt" and "die" animations here when those poses exist; until then the
+; "attack" (Attack trigger) starts and ends on idle frame 1, with combat_attack_1..7 between
+; (anticipation, strike, strike-to-follow, follow-through, recover, ready, settle). The attack
+; frames are 1200x800 so the sword fits;
+; their feet sit at the same spot relative to the center as in the idle frames, so the centered
+; sprite needs no offset. The slash frame shows at 0.20 s, matching AttackAnimDelay (0.2 s) in
+; NamelessJinchuriki. A position track eases her back 14 px during the anticipation, snaps her
+; 44 px forward on the strike and glides her home during the recovery, so she keeps moving
+; between frame changes.
+; "next/attack" sends the player back to idle when the attack ends.
+; Add "cast", "hurt" and "die" animations here when those poses exist; until then the
 ; triggers find nothing and idle keeps playing.
 
 [sub_resource type="Animation" id="Anim_reset"]
@@ -46,10 +62,50 @@ tracks/0/keys = {
 "update": 1,
 "values": [ExtResource("1_f1"), ExtResource("2_f2"), ExtResource("3_f3"), ExtResource("4_f4"), ExtResource("5_f5"), ExtResource("6_f6"), ExtResource("7_f7"), ExtResource("6_f6"), ExtResource("5_f5"), ExtResource("4_f4"), ExtResource("3_f3"), ExtResource("2_f2")]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -195)]
+}
+
+[sub_resource type="Animation" id="Anim_attack"]
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.2, 0.26, 0.33, 0.46, 0.58, 0.68, 0.76),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_f1"), ExtResource("8_a1"), ExtResource("9_a2"), ExtResource("10_a3"), ExtResource("11_a4"), ExtResource("12_a5"), ExtResource("13_a6"), ExtResource("14_a7"), ExtResource("1_f1")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.24, 0.4, 0.8),
+"transitions": PackedFloat32Array(0.5, 2, 0.4, -2, 1),
+"update": 0,
+"values": [Vector2(0, -195), Vector2(-14, -195), Vector2(44, -195), Vector2(36, -195), Vector2(0, -195)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimLib"]
 _data = {
 &"RESET": SubResource("Anim_reset"),
+&"attack": SubResource("Anim_attack"),
 &"idle": SubResource("Anim_idle")
 }
 
@@ -66,6 +122,7 @@ libraries = {
 &"": SubResource("AnimLib")
 }
 autoplay = "idle"
+next/attack = &"idle"
 
 [node name="Bounds" type="Control" parent="."]
 layout_mode = 3

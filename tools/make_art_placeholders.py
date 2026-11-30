@@ -275,6 +275,9 @@ character = [
      "scenes/combat.tscn 按 1→7→1 来回播放，每帧 0.15 秒", combat_pose("战斗站姿 1", "combat idle 1")),
     *[(f"combat_idle_{i}.png", (800, 800), f"战斗待机（呼吸）第 {i} 帧（同上，脚的位置不变）",
        combat_pose(f"战斗站姿 {i}", f"combat idle {i}")) for i in range(2, 8)],
+    *[(f"combat_attack_{i}.png", (1200, 800), f"攻击第 {i} 帧（{name}；1200×800 透明，脚和待机帧同一位置：画布中心下方 390）。"
+       "攻击动画从待机第 1 帧开始、回到待机第 1 帧结束", combat_pose(f"攻击 {i}", f"attack {i}"))
+      for i, name in enumerate(["蓄力", "斩击", "斩击过渡", "随势", "收刀", "回到架势", "站稳"], 1)],
     ("select_bg.png", (1920, 1080), "角色选择界面的背景（人物画在背景里；由 scenes/char_select_bg.tscn 铺满全屏）",
      labeled((1920, 1080), (40, 40, 60), [("角色选择背景", 120), ("1920×1080", 60)])),
     ("char_select.png", (132, 195), "角色选择按钮", labeled((132, 195), ORANGE, [("无名", 34), ("人柱力", 30), ("132×195", 14)], radius=10)),

@@ -26,6 +26,9 @@ public class NamelessJinchuriki : PlaceholderCharacterModel
     public override int StartingGold => 99;
     public override int MaxEnergy => 3;
 
+    /// <summary>Damage lands when the slash frame of scenes/combat.tscn's "attack" shows (0.2 s in).</summary>
+    public override float AttackAnimDelay => 0.2f;
+
     public override IEnumerable<CardModel> StartingDeck =>
     [
         ModelDb.Card<Strike>(),
