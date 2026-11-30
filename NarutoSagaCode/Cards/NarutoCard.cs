@@ -113,6 +113,18 @@ public abstract class NarutoCard(int cost, CardType type, CardRarity rarity, Tar
     // ---- Tailed Beast Chakra helpers ----
 
     /// <summary>Current tails (Jinchuriki Mode counts as 10).</summary>
+    /// <summary>
+    /// Skills play the character's cast animation, as the base game's cards do at the start of
+    /// OnPlay (attacks get theirs from the attack command; powers have no animation for now).
+    /// Every card in a combat pile hears this hook, so only the card being played reacts.
+    /// </summary>
+    public override async Task BeforeCardPlayed(CardPlay cardPlay)
+    {
+        await base.BeforeCardPlayed(cardPlay);
+        if (cardPlay.Card != this || Type != CardType.Skill) return;
+        await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
+    }
+
     protected int Tails => IsInCombat ? ChakraCmd.Tails(Owner) : 0;
     protected bool HasTails(int tails) => Tails >= tails;
     protected bool InJinchurikiMode => IsInCombat && ChakraCmd.InJinchurikiMode(Owner);

@@ -18,7 +18,7 @@
 | 能力图标 | 27 | 256×256（小图 64×64 自动缩） | `images/powers/big/` | 占位 |
 | 遗物图标 | 9 | 256×256（85×85 小图和描边自动生成） | `images/relics/big/` | 占位 |
 | 角色选择背景 | 1 | 1920×1080 | `images/character/select_bg.png` | **完成** |
-| 战斗人物立绘 | 1 张站姿，可选再加攻击、施法、受击姿势 | 800×800 画布，透明背景，人物高约 650、脚踩底边居中、面朝右（游戏里缩到一半） | `images/character/combat_idle.png`、`combat_idle_2.png` … `combat_idle_7.png`（呼吸待机，1→7→1 来回循环，`scenes/combat.tscn`）；攻击 `combat_attack_1.png` … `_7.png`（1200×800，从待机第 1 帧开始和结束）。姿势图脚同位置 | **待机、攻击完成**，施法/受击/死亡未做 |
+| 战斗人物立绘 | 1 张站姿，可选再加攻击、施法、受击姿势 | 800×800 画布，透明背景，人物高约 650、脚踩底边居中、面朝右（游戏里缩到一半） | `images/character/combat_idle.png`、`combat_idle_2.png` … `combat_idle_7.png`（呼吸待机，1→7→1 来回循环，`scenes/combat.tscn`）；攻击 `combat_attack_1.png` … `_7.png`（1200×800，从待机第 1 帧开始和结束）；施法 `combat_cast_1.png` … `_5.png`（800×800，技能牌用；能力牌暂时没有动画）；死亡 `combat_die_1.png` … `_6.png`（1200×800，停在倒地帧）。姿势图脚同位置 | **待机、攻击、施法、死亡完成**，受击未做 |
 | 篝火人物 | 1 | 约 400×300，透明背景 | `images/character/` | 未做 |
 | 商店人物 | 1 | 约 300×450，透明背景 | `images/character/` | 未做 |
 | 角色选择按钮 | 2（正常、锁定） | 132×195 | `images/character/` | 占位 |

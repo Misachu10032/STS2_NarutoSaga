@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=32 format=3]
 
 [ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_idle.png" id="1_f1"]
 [ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_idle_2.png" id="2_f2"]
@@ -14,6 +14,17 @@
 [ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_attack_5.png" id="12_a5"]
 [ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_attack_6.png" id="13_a6"]
 [ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_attack_7.png" id="14_a7"]
+[ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_cast_1.png" id="15_c1"]
+[ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_cast_2.png" id="16_c2"]
+[ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_cast_3.png" id="17_c3"]
+[ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_cast_4.png" id="18_c4"]
+[ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_cast_5.png" id="19_c5"]
+[ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_die_1.png" id="20_d1"]
+[ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_die_2.png" id="21_d2"]
+[ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_die_3.png" id="22_d3"]
+[ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_die_4.png" id="23_d4"]
+[ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_die_5.png" id="24_d5"]
+[ext_resource type="Texture2D" path="res://NarutoSaga/images/character/combat_die_6.png" id="25_d6"]
 
 ; Combat visuals. BaseLib converts this Node2D root into NCreatureVisuals (CustomVisualPath).
 ; The root's origin is the character's feet. Frames are 800x800 with the feet at y = 790,
@@ -29,8 +40,19 @@
 ; 44 px forward on the strike and glides her home during the recovery, so she keeps moving
 ; between frame changes.
 ; "next/attack" sends the player back to idle when the attack ends.
-; Add "cast", "hurt" and "die" animations here when those poses exist; until then the
-; triggers find nothing and idle keeps playing.
+; "cast" (Cast trigger, skills): idle 1, raise, blade to face with eyes closed, red eyes (at
+; 0.25 s = CastAnimDelay, when the card's effect resolves), red eyes with the scarf lifting,
+; raise, ready, idle 1. She rises 8 px with the raise and swells to 0.52 scale on the red eyes,
+; scaled about her feet (center y = -390 * scale - rise), then eases back down.
+; NarutoCard.BeforeCardPlayed fires it for skills. Powers have no
+; animation for now (no "powerup" here, so a PowerUp trigger does nothing). Frames are 800x800.
+; "die" (Dead trigger; BaseLib tries Dead/Die/dead/die): idle 1, hit, reel, tip forward, kneel,
+; sink, knocked out. The hit knocks her back 20 px (easing out), and she drifts to a stop as
+; she falls. It does not loop and has no "next", so she stays down on the last frame.
+; Every animation keys scale 0.5 so an interrupted cast cannot leave her enlarged.
+; BaseLib waits DeathAnimTime (1.5 s) for it. Frames are 1200x800 like attack.
+; Add a "hurt" animation here when those poses exist; until then the Hit trigger finds nothing
+; and idle keeps playing.
 
 [sub_resource type="Animation" id="Anim_reset"]
 length = 0.001
@@ -74,6 +96,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(0, -195)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5, 0.5)]
+}
 
 [sub_resource type="Animation" id="Anim_attack"]
 length = 0.8
@@ -101,11 +135,103 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(0, -195), Vector2(-14, -195), Vector2(44, -195), Vector2(36, -195), Vector2(0, -195)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5, 0.5)]
+}
+
+[sub_resource type="Animation" id="Anim_cast"]
+length = 0.86
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.12, 0.25, 0.4, 0.62, 0.72, 0.82),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_f1"), ExtResource("15_c1"), ExtResource("16_c2"), ExtResource("17_c3"), ExtResource("18_c4"), ExtResource("15_c1"), ExtResource("19_c5"), ExtResource("1_f1")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.22, 0.25, 0.4, 0.62, 0.86),
+"transitions": PackedFloat32Array(0.5, 0.5, -2, 1, -2, 1),
+"update": 0,
+"values": [Vector2(0, -195), Vector2(0, -203), Vector2(0, -210.8), Vector2(0, -203), Vector2(0, -200), Vector2(0, -195)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.22, 0.25, 0.4, 0.86),
+"transitions": PackedFloat32Array(1, 0.5, -2, 1, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(0.5, 0.5), Vector2(0.52, 0.52), Vector2(0.5, 0.5), Vector2(0.5, 0.5)]
+}
+
+[sub_resource type="Animation" id="Anim_die"]
+length = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.2, 0.36, 0.54, 0.74, 0.96),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_f1"), ExtResource("20_d1"), ExtResource("21_d2"), ExtResource("22_d3"), ExtResource("23_d4"), ExtResource("24_d5"), ExtResource("25_d6")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.24, 0.54, 0.96),
+"transitions": PackedFloat32Array(1, 0.35, -2, -2, 1),
+"update": 0,
+"values": [Vector2(0, -195), Vector2(0, -195), Vector2(-20, -195), Vector2(-11, -195), Vector2(-7, -195)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5, 0.5)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimLib"]
 _data = {
 &"RESET": SubResource("Anim_reset"),
 &"attack": SubResource("Anim_attack"),
+&"cast": SubResource("Anim_cast"),
+&"die": SubResource("Anim_die"),
 &"idle": SubResource("Anim_idle")
 }
 
@@ -123,6 +249,7 @@ libraries = {
 }
 autoplay = "idle"
 next/attack = &"idle"
+next/cast = &"idle"
 
 [node name="Bounds" type="Control" parent="."]
 layout_mode = 3
