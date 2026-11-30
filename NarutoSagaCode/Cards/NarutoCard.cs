@@ -116,12 +116,14 @@ public abstract class NarutoCard(int cost, CardType type, CardRarity rarity, Tar
     /// <summary>
     /// Skills play the character's cast animation, as the base game's cards do at the start of
     /// OnPlay (attacks get theirs from the attack command; powers have no animation for now).
+    /// Block skills (any card with a Block variable, see <see cref="CustomCardModel.GainsBlock"/>)
+    /// skip it: the blade-to-face cast pose does not fit guarding.
     /// Every card in a combat pile hears this hook, so only the card being played reacts.
     /// </summary>
     public override async Task BeforeCardPlayed(CardPlay cardPlay)
     {
         await base.BeforeCardPlayed(cardPlay);
-        if (cardPlay.Card != this || Type != CardType.Skill) return;
+        if (cardPlay.Card != this || Type != CardType.Skill || GainsBlock) return;
         await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
     }
 
