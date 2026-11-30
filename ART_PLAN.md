@@ -18,7 +18,7 @@
 | 能力图标 | 27 | 256×256（小图 64×64 自动缩） | `images/powers/big/` | 占位 |
 | 遗物图标 | 9 | 256×256（85×85 小图和描边自动生成） | `images/relics/big/` | 占位 |
 | 角色选择背景 | 1 | 1920×1080 | `images/character/select_bg.png` | **完成** |
-| 战斗人物立绘 | 1 张站姿，可选再加攻击、施法、受击姿势 | 800×800 画布，透明背景，人物高约 650、脚踩底边居中、面朝右（游戏里缩到一半） | `images/character/combat_idle.png`，姿势图同尺寸、脚同位置 | 占位 |
+| 战斗人物立绘 | 1 张站姿，可选再加攻击、施法、受击姿势 | 800×800 画布，透明背景，人物高约 650、脚踩底边居中、面朝右（游戏里缩到一半） | `images/character/combat_idle.png`、`combat_idle_2.png` … `combat_idle_7.png`（呼吸待机，1→7→1 来回循环，`scenes/combat.tscn`），姿势图同尺寸、脚同位置 | **待机完成**，攻击/施法/受击/死亡未做 |
 | 篝火人物 | 1 | 约 400×300，透明背景 | `images/character/` | 未做 |
 | 商店人物 | 1 | 约 300×450，透明背景 | `images/character/` | 未做 |
 | 角色选择按钮 | 2（正常、锁定） | 132×195 | `images/character/` | 占位 |

@@ -99,8 +99,9 @@ Extension points: powers and relics can implement `IChakraListener`, `IFirstChak
 
 - UI and audio: tails behind the character, chain icon on bonded cards (for now a hover tip shows squad
   and partners), the first-time faction warning popup, intent numbers that include Genjutsu, final art (every image is a labeled
-  placeholder), and the character visuals that still need Godot scenes (combat sprite,
-  rest site, merchant, energy counter), which still borrow the Ironclad's.
+  placeholder), and the character visuals that still need Godot scenes (rest site, merchant,
+  energy counter), which still borrow the Ironclad's. The combat sprite (`scenes/combat.tscn`) has
+  only an idle loop so far.
 - Act 3 routes and the new enemies, elites and bosses.
 - Multiplayer has not been considered beyond not crashing; the design targets single player.
 

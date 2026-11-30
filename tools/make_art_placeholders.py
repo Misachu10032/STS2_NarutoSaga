@@ -271,8 +271,10 @@ def energy_icon(size, swirl=True):
 
 GREY = (90, 90, 90)
 character = [
-    ("combat_idle.png", (800, 800), "战斗中的站姿立绘（透明背景，人物高约 650、脚踩底边居中、面朝右；游戏里缩到一半显示）。"
-     "战斗场景做好后生效，现在仍是铁甲战士", combat_pose("战斗站姿", "combat idle")),
+    ("combat_idle.png", (800, 800), "战斗待机（呼吸）第 1 帧（透明背景，人物高约 650、脚在 y=790 居中；游戏里缩到一半显示）。"
+     "scenes/combat.tscn 按 1→7→1 来回播放，每帧 0.15 秒", combat_pose("战斗站姿 1", "combat idle 1")),
+    *[(f"combat_idle_{i}.png", (800, 800), f"战斗待机（呼吸）第 {i} 帧（同上，脚的位置不变）",
+       combat_pose(f"战斗站姿 {i}", f"combat idle {i}")) for i in range(2, 8)],
     ("select_bg.png", (1920, 1080), "角色选择界面的背景（人物画在背景里；由 scenes/char_select_bg.tscn 铺满全屏）",
      labeled((1920, 1080), (40, 40, 60), [("角色选择背景", 120), ("1920×1080", 60)])),
     ("char_select.png", (132, 195), "角色选择按钮", labeled((132, 195), ORANGE, [("无名", 34), ("人柱力", 30), ("132×195", 14)], radius=10)),
