@@ -46,7 +46,12 @@ public class NamelessJinchuriki : PlaceholderCharacterModel
     public override IReadOnlyList<RelicModel> StartingRelics => [ModelDb.Relic<SealingFormula>()];
 
     // Art from NarutoSaga/images/character/ (see ART_LIST.md); the Ironclad's when a file is missing.
-    // The rest site and merchant are still the Ironclad's.
+    /// <summary>NarutoSaga/scenes/rest_site.tscn: sitting pose (images/character/rest_site.png) with a slow breath.</summary>
+    public override string CustomRestSiteAnimPath =>
+        Art.IfExists($"{MainFile.ResPath}/scenes/rest_site.tscn") ?? base.CustomRestSiteAnimPath;
+    /// <summary>NarutoSaga/scenes/merchant.tscn: standing pose (images/character/merchant.png) with a slow breath.</summary>
+    public override string CustomMerchantAnimPath =>
+        Art.IfExists($"{MainFile.ResPath}/scenes/merchant.tscn") ?? base.CustomMerchantAnimPath;
 
     /// <summary>NarutoSaga/scenes/combat.tscn: the combat sprite, breathing idle loop of combat_idle{,_2.._7}.png.</summary>
     public override string CustomVisualPath =>

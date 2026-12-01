@@ -1,0 +1,55 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://NarutoSaga/images/character/merchant.png" id="1_tex"]
+
+; Shop character. BaseLib converts this Node2D root into NMerchantCharacter
+; (CustomMerchantAnimPath). The origin is her feet; "Visuals" (574x1024) is shown at 0.33,
+; about 340 px tall, close to her combat sprite. The shop asks for "relaxed_loop", which BaseLib
+; maps to "idle" here: a slow breath anchored at her feet (scale:y and position:y only).
+
+[sub_resource type="Animation" id="Anim_idle"]
+length = 2.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals:scale:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [0.33, 0.33495]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [-168.96, -171.494]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimLib"]
+_data = {
+&"idle": SubResource("Anim_idle")
+}
+
+[node name="NarutoSagaMerchant" type="Node2D"]
+
+[node name="Visuals" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -168.96)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("1_tex")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimLib")
+}
+autoplay = "idle"

@@ -1,0 +1,101 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://NarutoSaga/images/character/rest_site.png" id="1_tex"]
+
+; Rest site character. BaseLib converts this Node2D root into NRestSiteCharacter
+; (CustomRestSiteAnimPath); it needs ControlRoot with %Hitbox, %SelectionReticle and the two
+; thought bubble points, laid out like the base game's ironclad_rest_site.tscn. SelectionReticle is a
+; plain Control here (the game scene is not available when the mod is exported); BaseLib swaps it
+; for the game's selection reticle at runtime and keeps its rect.
+; "Visuals" (481x983, shown at half size, about 490 px tall) must stay a direct child of the root:
+; NRestSiteCharacter.FlipX mirrors the root's Sprite2D children in multiplayer.
+; "idle" is a slow breath anchored at her feet. It only keys scale:y and position:y so a flip
+; (negative scale:x) survives it.
+
+[sub_resource type="Animation" id="Anim_idle"]
+length = 2.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals:scale:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [0.5, 0.5075]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [-20.0, -23.686]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimLib"]
+_data = {
+&"idle": SubResource("Anim_idle")
+}
+
+[node name="NarutoSagaRestSite" type="Node2D"]
+
+[node name="Visuals" type="Sprite2D" parent="."]
+position = Vector2(0, -20)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_tex")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimLib")
+}
+autoplay = "idle"
+
+[node name="ControlRoot" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="SelectionReticle" type="Control" parent="ControlRoot"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+offset_left = -135.0
+offset_top = -280.0
+offset_right = 135.0
+offset_bottom = 240.0
+
+[node name="Hitbox" type="Control" parent="ControlRoot"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = -130.0
+offset_top = -275.0
+offset_right = 130.0
+offset_bottom = 235.0
+
+[node name="ThoughtBubbleRight" type="Control" parent="ControlRoot"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 110.0
+offset_top = -235.0
+offset_right = 110.0
+offset_bottom = -235.0
+
+[node name="ThoughtBubbleLeft" type="Control" parent="ControlRoot"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = -60.0
+offset_top = -240.0
+offset_right = -60.0
+offset_bottom = -240.0

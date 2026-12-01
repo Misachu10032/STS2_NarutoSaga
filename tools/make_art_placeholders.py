@@ -286,6 +286,10 @@ character = [
       for i, name in enumerate(["中招", "下沉", "倒地"], 1)],
     ("combat_hurt_1.png", (800, 800), "受击（后仰龇牙；800×800 透明，脚和待机帧同一位置）。"
      "只有这一张，场景里加了击退、抖动和红闪让它顺", combat_pose("受击", "hurt")),
+    ("rest_site.png", (481, 983), "篝火人物（坐着休息，透明底；scenes/rest_site.tscn 显示为一半大小，带呼吸动画）",
+     combat_pose("篝火", "rest site")),
+    ("merchant.png", (574, 1024), "商店人物（站姿，透明底，脚在底边；scenes/merchant.tscn 显示为 0.33 倍，带呼吸动画）",
+     combat_pose("商店", "merchant")),
     ("select_bg.png", (1920, 1080), "角色选择界面的背景（人物画在背景里；由 scenes/char_select_bg.tscn 铺满全屏）",
      labeled((1920, 1080), (40, 40, 60), [("角色选择背景", 120), ("1920×1080", 60)])),
     ("char_select.png", (132, 196), "角色选择按钮（已做好：战斗待机第 1 帧的头部特写，橙色底、立体边框）", labeled((132, 196), ORANGE, [("无名", 34), ("人柱力", 30), ("132×196", 14)], radius=10)),
