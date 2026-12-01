@@ -80,7 +80,7 @@
   "NARUTOSAGA-INFINITE_TSUKUYOMI.title": "Infinite Tsukuyomi",
   "NARUTOSAGA-INFINITE_TSUKUYOMI.description": "Spend {ChakraCost:diff()} [gold]Chakra[/gold]: Gain {DojutsuPower:diff()} [gold]Dojutsu[/gold]. From now on, [gold]Genjutsu[/gold] is not cleared after negating an attack; it only loses [blue]3[/blue] each round.",
   "NARUTOSAGA-TSUKUYOMI.title": "Tsukuyomi",
-  "NARUTOSAGA-TSUKUYOMI.description": "Spend {ChakraCost} [gold]Chakra[/gold]: Apply {Genjutsu:diff()} [gold]Genjutsu[/gold]. Gain {DojutsuPower:diff()} [gold]Dojutsu[/gold].\nCosts 1 less for every 2 [gold]Dojutsu[/gold] you have.",
+  "NARUTOSAGA-TSUKUYOMI.description": "Spend {ChakraCost} [gold]Chakra[/gold]: Gain {DojutsuPower:diff()} [gold]Dojutsu[/gold], then apply {Genjutsu:diff()} [gold]Genjutsu[/gold].\nCosts 1 less for every 2 [gold]Dojutsu[/gold] you have.",
   "NARUTOSAGA-IZANAMI.title": "Izanami",
   "NARUTOSAGA-IZANAMI.description": "Apply [gold]Genjutsu[/gold] to each enemy equal to the total damage it intends to deal this turn.",
   "NARUTOSAGA-ALMIGHTY_PUSH.title": "Almighty Push",

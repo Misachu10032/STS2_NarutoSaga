@@ -80,7 +80,7 @@
   "NARUTOSAGA-INFINITE_TSUKUYOMI.title": "无限月读",
   "NARUTOSAGA-INFINITE_TSUKUYOMI.description": "消耗{ChakraCost:diff()}点[gold]查克拉[/gold]：获得{DojutsuPower:diff()}点[gold]瞳力[/gold]；此后[gold]幻术[/gold]完全抵消攻击后不再清零，只在每回合结束时 -[blue]3[/blue]。",
   "NARUTOSAGA-TSUKUYOMI.title": "月读",
-  "NARUTOSAGA-TSUKUYOMI.description": "消耗{ChakraCost}点[gold]查克拉[/gold]：施加{Genjutsu:diff()}层[gold]幻术[/gold]，获得{DojutsuPower:diff()}点[gold]瞳力[/gold]。\n每 2 点[gold]瞳力[/gold]，费用 -1。",
+  "NARUTOSAGA-TSUKUYOMI.description": "消耗{ChakraCost}点[gold]查克拉[/gold]：先获得{DojutsuPower:diff()}点[gold]瞳力[/gold]，然后施加{Genjutsu:diff()}层[gold]幻术[/gold]。\n每 2 点[gold]瞳力[/gold]，费用 -1。",
   "NARUTOSAGA-IZANAMI.title": "伊邪那美",
   "NARUTOSAGA-IZANAMI.description": "对每名敌人施加等同于其本回合意图攻击总伤害的[gold]幻术[/gold]。",
   "NARUTOSAGA-ALMIGHTY_PUSH.title": "神罗天征",

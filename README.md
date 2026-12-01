@@ -91,7 +91,7 @@ Extension points: powers and relics can implement `IChakraListener`, `IFirstChak
 - Tailed Beast Bomb refunds the chakra of the first "spend chakra" card each turn (once per copy).
 - Isobu Shell gains its retain bonus at the end of each of your turns it stays in hand, using the tail
   count at that moment.
-- The Rasengan token can be upgraded (e.g. by upgrade effects in combat): 10 -> 15 damage.
+- The Rasengan token can be upgraded (e.g. by upgrade effects in combat): 7 -> 12 damage.
 - Jashin Ritual's reflect lasts until the start of your next turn and returns the full damage of each
   enemy attack you take (blocked damage included).
 - Every card and relic of the character shows in the card library and relic collection without being
