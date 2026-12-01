@@ -152,8 +152,20 @@ def power_big(zh, en, rel):
 
 powers_loc = load_loc("powers.json")
 powers = []
+# Powers that show a base-game icon (same effect as a vanilla power); no placeholder, nothing to draw.
+VANILLA_ICON = {
+    "ParasiticInsectsPower": "piercing_wail_power", "ShadowNeckBindPower": "piercing_wail_power",
+    "FirstGateOpeningPower": "flex_potion_power", "ShadowClonePower": "duplication_power",
+    "SageModePower": "echo_form_power",
+    "ReverseSummoningPower": "retain_hand_power", "ShogiFormationPower": "retain_hand_power",
+    "StretchPower": "beta/stretch_power",
+}
+vanilla_powers = []
 for cls, text, path in find_classes(r"\bNarutoPower\b|ICustomPower", ["Powers", "Genjutsu", "Chakra", "Bonds", "RasenganRub"]):
     zh, en = title(powers_loc, cls)
+    if cls in VANILLA_ICON:
+        vanilla_powers.append((zh, en, VANILLA_ICON[cls]))
+        continue
     small, big = f"powers/{snake(cls)}.png", f"powers/big/{snake(cls)}.png"
     save(power_small(zh), small)
     save(power_big(zh, en, big), big)
@@ -346,6 +358,12 @@ md = f"""# 美术清单
 | 文件 | 能力 | English |
 | --- | --- | --- |
 """ + "\n".join(f"| `{small.split('/')[-1]}` | {zh} | {en} |" for zh, en, small, big in sorted(powers, key=lambda p: p[2])) + f"""
+
+这些能力和原版能力效果相同，直接用原版图标，不用画：
+
+| 能力 | English | 原版图标 |
+| --- | --- | --- |
+""" + "\n".join(f"| {zh} | {en} | `{icon}` |" for zh, en, icon in sorted(vanilla_powers, key=lambda p: p[2])) + f"""
 
 ## 遗物图标 `relics/` — 85×85，描边 `relics/outline/` — 85×85，大图 `relics/big/` — 256×256
 

@@ -1,3 +1,4 @@
+using NarutoSaga.NarutoSagaCode.Cards.Rampage;
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
@@ -16,6 +17,18 @@ public sealed class ParasiticInsectsPower : TemporaryStrengthPower, ICustomPower
         Art.IfExists(Art.PowerIcon(GetType())) ?? Placeholders.PowerIcon("piercing_wail_power");
     public string? CustomBigIconPath =>
         Art.IfExists(Art.BigPowerIcon(GetType())) ?? Placeholders.BigPowerIcon("piercing_wail_power");
+    public string? CustomBigBetaIconPath => null;
+}
+
+/// <summary>八门遁甲·开门：本回合获得力量 (base game temporary Strength, removed at the end of turn).</summary>
+public sealed class FirstGateOpeningPower : TemporaryStrengthPower, ICustomPower
+{
+    public override AbstractModel OriginModel => ModelDb.Card<FirstGateOpening>();
+
+    public string? CustomPackedIconPath =>
+        Art.IfExists(Art.PowerIcon(GetType())) ?? Placeholders.PowerIcon("flex_potion_power");
+    public string? CustomBigIconPath =>
+        Art.IfExists(Art.BigPowerIcon(GetType())) ?? Placeholders.BigPowerIcon("flex_potion_power");
     public string? CustomBigBetaIconPath => null;
 }
 

@@ -78,7 +78,9 @@ Extension points: powers and relics can implement `IChakraListener`, `IFirstChak
   With no lock they prefer Sannin (neutral).
 - The elite-reward bond replaces the card reward and cannot be cancelled once chosen. The rest site and
   Ichiraku Ramen flows can be cancelled.
-- Jinchuriki Mode doubles attack damage only, so Reaper Death Seal's percentage damage is not doubled.
+- Jinchuriki Mode (and the Nine Tails first-attack bonus) multiplies attack damage by 1.5 only, so Reaper
+  Death Seal's percentage damage is not multiplied. When the mode ends, chakra and tails drop to 0 at once and
+  the Dojutsu/Strength/Dexterity granted by the tails is taken back immediately (not at the next turn).
 - Genjutsu decays by 3 at the end of each enemy turn. A negated move's debuffs are blocked until the next
   turn starts; status cards that move adds are not blocked.
 - Mind Body Disturbance's "cannot play other Attacks this turn" is a debuff on you (`MindDisturbedPower`,

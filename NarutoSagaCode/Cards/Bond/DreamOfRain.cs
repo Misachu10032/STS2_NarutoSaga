@@ -12,7 +12,7 @@ using NarutoSaga.NarutoSagaCode.Chakra;
 using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Bond;
-/// <summary>雨隐之梦（弥彦·晓）：每当一个叛忍系羁绊触发，获得 1 力量和 1 瞳力（升级：固有）。</summary>
+/// <summary>雨隐之梦（弥彦·晓）：每当一个叛忍系羁绊触发，获得 1 查克拉和 1 瞳力（升级：固有）。</summary>
 public class DreamOfRain() : NarutoCard(1, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
     public override Shinobi Shinobi => Shinobi.Yahiko;

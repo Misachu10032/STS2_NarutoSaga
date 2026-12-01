@@ -154,7 +154,7 @@ public static class ChakraCmd
     }
 
     /// <summary>
-    /// Jinchuriki Mode: draw 2, gain 2 energy, deal double damage and have every 1-9 tail passive.
+    /// Jinchuriki Mode: draw 2, gain 2 energy, deal 1.5x attack damage and have every 1-9 tail passive.
     /// Lasts until the end of next turn.
     /// </summary>
     public static async Task EnterJinchurikiMode(PlayerChoiceContext ctx, Player player)
@@ -180,7 +180,10 @@ public static class ChakraCmd
         }
     }
 
-    /// <summary>When Jinchuriki Mode ends: lose 15 HP and chakra drops to 0 (listeners may change this).</summary>
+    /// <summary>
+    /// When Jinchuriki Mode ends: lose 15 HP, chakra and tails drop to 0 at once (listeners may change the
+    /// chakra left), and the Dojutsu/Strength/Dexterity granted by the tails is taken back immediately.
+    /// </summary>
     public static async Task EndJinchurikiMode(PlayerChoiceContext ctx, Player player)
     {
         var state = ChakraState.Of(player);
@@ -195,11 +198,12 @@ public static class ChakraCmd
         var creature = player.Creature;
         state.InJinchurikiMode = false;
         state.Chakra = Math.Clamp(info.ChakraAfter, 0, ChakraState.MaxChakra - 1);
-        // PeakTails stays at 9 for the rest of this turn; it resets at the start of next turn.
+        state.PeakTails = state.Chakra; // no lingering tails after the mode
 
         var power = creature.GetPower<JinchurikiModePower>();
         if (power != null) await PowerCmd.Remove(power);
         await SyncDisplay(ctx, player);
+        await SyncTailStats(ctx, player); // take back the tails' Dojutsu/Strength/Dexterity now
 
         if (info.HpLoss > 0)
         {

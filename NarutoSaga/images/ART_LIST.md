@@ -7,7 +7,7 @@
 - 删掉某张图也没关系，游戏会退回原来的占位（卡图是按类型上色的渐变，能力和遗物借用原版图标）。
 - 加了新卡、新能力或新遗物后，运行 `python tools/make_art_placeholders.py`，只会给新的补占位图，不会覆盖你画好的。
 
-总计：卡图 85 张，能力 28 个（每个 2 张），遗物 9 个（每个 3 张），角色 37 张。
+总计：卡图 85 张，能力 21 个（每个 2 张），遗物 9 个（每个 3 张），角色 37 张。
 
 ## 卡图 `card_portraits/` — 1000×760
 
@@ -148,20 +148,26 @@
 | `jinchuriki_mode_power.png` | 尾兽化 | Jinchuriki Mode |
 | `kamui_power.png` | 神威 | Kamui |
 | `mind_disturbed_power.png` | 心乱 | Mind Disturbed |
-| `parasitic_insects_power.png` | 寄坏虫 | Parasitic Insects |
 | `power_of_bonds_power.png` | 羁绊之力 | Power of Bonds |
-| `reverse_summoning_power.png` | 逆通灵之术 | Reverse Summoning |
-| `sage_mode_power.png` | 仙人模式 | Sage Mode |
 | `sage_transformation_power.png` | 咒印·仙人化 | Sage Transformation |
-| `shadow_clone_power.png` | 影分身 | Shadow Clone |
-| `shadow_neck_bind_power.png` | 影首缚之术 | Shadow Neck Bind |
-| `shogi_formation_power.png` | 将棋布局 | Shogi Formation |
 | `steam_armor_power.png` | 蒸汽铠 | Steam Armor |
-| `stretch_power.png` | 拉伸 | Stretch |
 | `tailed_beast_bomb_power.png` | 尾兽玉 | Tailed Beast Bomb |
 | `telepathic_link_power.png` | 感知传心术 | Mind Transmission |
 | `white_snake_sage_power.png` | 仙人模式·白蛇 | Sage Mode: White Snake |
 | `will_of_fire_power.png` | 火之意志 | Will of Fire |
+
+这些能力和原版能力效果相同，直接用原版图标，不用画：
+
+| 能力 | English | 原版图标 |
+| --- | --- | --- |
+| 拉伸 | Stretch | `beta/stretch_power` |
+| 影分身 | Shadow Clone | `duplication_power` |
+| 仙人模式 | Sage Mode | `echo_form_power` |
+| 八门遁甲·开门 | Eight Gates: Gate of Opening | `flex_potion_power` |
+| 寄坏虫 | Parasitic Insects | `piercing_wail_power` |
+| 影首缚之术 | Shadow Neck Bind | `piercing_wail_power` |
+| 逆通灵之术 | Reverse Summoning | `retain_hand_power` |
+| 将棋布局 | Shogi Formation | `retain_hand_power` |
 
 ## 遗物图标 `relics/` — 85×85，描边 `relics/outline/` — 85×85，大图 `relics/big/` — 256×256
 

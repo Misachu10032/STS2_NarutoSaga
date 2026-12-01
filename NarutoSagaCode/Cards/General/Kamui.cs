@@ -14,12 +14,12 @@ using NarutoSaga.NarutoSagaCode.Genjutsu;
 using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.General;
-/// <summary>神威（带土·晓）：获得 1 层无实体，本回合造成的伤害 +50%。消耗。</summary>
+/// <summary>神威（带土·晓）：虚无。获得 1 层无实体，本回合造成的伤害 +50%。消耗。</summary>
 public class Kamui() : NarutoCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
     public override Shinobi Shinobi => Shinobi.Obito;
     public override IReadOnlyList<Squad> Squads => [Squad.Akatsuki];
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Ethereal, CardKeyword.Exhaust];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<IntangiblePower>(1m), new PowerVar<KamuiPower>(50m)];
     protected override IEnumerable<IHoverTip> CardHoverTips => [HoverTipFactory.FromPower<IntangiblePower>()];

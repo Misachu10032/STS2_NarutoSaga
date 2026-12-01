@@ -63,6 +63,10 @@ public static class Placeholders
     public static string BigPowerIcon(string vanillaPowerEntry) =>
         ImageHelper.GetImagePath($"powers/{vanillaPowerEntry}.png");
 
+    /// <summary>A beta-only base game power icon (images/powers/beta/), used for both the small and big icon.</summary>
+    public static string BetaPowerIcon(string vanillaPowerEntry) =>
+        ImageHelper.GetImagePath($"powers/beta/{vanillaPowerEntry}.png");
+
     public static string RelicIcon(string vanillaRelicEntry) =>
         ImageHelper.GetImagePath($"atlases/relic_atlas.sprites/{vanillaRelicEntry}.tres");
 

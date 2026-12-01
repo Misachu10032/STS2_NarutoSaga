@@ -20,8 +20,8 @@ namespace NarutoSaga.NarutoSagaCode.Chakra;
 ///  6 tails (Saiken)   - +2 Dexterity (ChakraCmd.SyncTailStats)
 ///  7 tails (Chomei)   - draw 1 extra card at the start of turn
 ///  8 tails (Gyuki)    - start of turn: gain 1 energy (first time reaching 8: heal 8)
-///  9 tails (Kurama)   - your first Attack each turn deals double damage
-/// 10 tails            - Jinchuriki Mode: double damage, ends at the end of next turn
+///  9 tails (Kurama)   - your first Attack each turn deals 1.5x damage
+/// 10 tails            - Jinchuriki Mode: 1.5x attack damage, ends at the end of next turn
 /// </summary>
 public sealed class TailedBeastHooks() : CustomSingletonModel(HookType.Combat)
 {
@@ -86,9 +86,9 @@ public sealed class TailedBeastHooks() : CustomSingletonModel(HookType.Combat)
     }
 
     /// <summary>
-    /// Nine Tails: your first Attack each turn deals double damage (also shown on the card before it is played).
-    /// Jinchuriki Mode: attack damage you deal to enemies is doubled (percent-based damage is not).
-    /// The two do not stack: in Jinchuriki Mode every attack is x2, the first one included.
+    /// Nine Tails: your first Attack each turn deals 1.5x damage (also shown on the card before it is played).
+    /// Jinchuriki Mode: attack damage you deal to enemies is x1.5 (percent-based damage is not).
+    /// The two do not stack: in Jinchuriki Mode every attack is x1.5, the first one included.
     /// </summary>
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
@@ -96,14 +96,14 @@ public sealed class TailedBeastHooks() : CustomSingletonModel(HookType.Combat)
         if (!props.IsPoweredAttack()) return 1m;
 
         var state = ChakraState.Of(player);
-        if (state.InJinchurikiMode) return 2m; // Jinchuriki Mode replaces the Nine Tails bonus (no x4).
+        if (state.InJinchurikiMode) return 1.5m; // Jinchuriki Mode replaces the Nine Tails bonus (no stacking).
 
         var multiplier = 1m;
         if (state.EffectiveTails >= 9 && !state.FirstAttackFinished
             && cardSource is { Type: CardType.Attack, IsMutable: true } && cardSource.Owner == player
             && (state.FirstAttackThisTurn == null || state.FirstAttackThisTurn == cardSource))
         {
-            multiplier *= 2m;
+            multiplier *= 1.5m;
         }
         return multiplier;
     }

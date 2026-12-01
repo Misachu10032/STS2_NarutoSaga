@@ -16,7 +16,7 @@
 | --- | --- | --- | --- | --- |
 | 卡图 | 85（82 张卡 + 螺旋丸、手里剑、酸泡 3 张衍生牌） | 1000×760 | `images/card_portraits/<流派>/` | 占位 |
 | 能力图标 | 27 | 256×256（小图 64×64 自动缩） | `images/powers/big/` | 占位 |
-| 遗物图标 | 9 | 256×256（85×85 小图和描边自动生成） | `images/relics/big/` | 占位 |
+| 遗物图标 | 9 | 256×256（85×85 小图和描边自动生成） | `images/relics/big/` | **完成**（脚本按原版风格绘制：粗黑描边、平涂加明暗） |
 | 角色选择背景 | 1 | 1920×1080 | `images/character/select_bg.png` | **完成** |
 | 战斗人物立绘 | 1 张站姿，可选再加攻击、施法、受击姿势 | 800×800 画布，透明背景，人物高约 650、脚踩底边居中、面朝右（游戏里缩到一半） | `images/character/combat_idle.png`、`combat_idle_2.png` … `combat_idle_7.png`（呼吸待机，1→7→1 来回循环，`scenes/combat.tscn`）；攻击 `combat_attack_1.png` … `_7.png`（1200×800，从待机第 1 帧开始和结束）；施法 `combat_cast_1.png` … `_5.png`（800×800，技能牌用；能力牌暂时没有动画）；死亡 `combat_die_1.png` … `_3.png`（1200×800，停在倒地帧）；受击 `combat_hurt_1.png`（1 张，加击退、抖动、红闪）。姿势图脚同位置 | **待机、攻击、施法、受击、死亡完成** |
 | 篝火人物 | 1 | 透明背景，现用 481×983（游戏里显示约 490 高） | `images/character/rest_site.png`（`scenes/rest_site.tscn`，带呼吸） | **完成** |

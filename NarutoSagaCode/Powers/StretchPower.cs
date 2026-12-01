@@ -1,3 +1,4 @@
+using NarutoSaga.NarutoSagaCode.Core;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -16,6 +17,10 @@ public sealed class StretchPower : NarutoPower
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
     protected override string PlaceholderIcon => "plating_power";
+
+    /// <summary>The base game has the same Stretch power, with only a beta icon; use it for both sizes.</summary>
+    public override string CustomPackedIconPath => Art.IfExists(Art.PowerIcon(GetType())) ?? Placeholders.BetaPowerIcon("stretch_power");
+    public override string CustomBigIconPath => Art.IfExists(Art.BigPowerIcon(GetType())) ?? Placeholders.BetaPowerIcon("stretch_power");
 
     private bool IsOwnCardBlock(Creature target, ValueProp props, CardModel? cardSource) =>
         target == Owner && cardSource != null && cardSource.Owner.Creature == Owner && props.IsPoweredCardOrMonsterMoveBlock();

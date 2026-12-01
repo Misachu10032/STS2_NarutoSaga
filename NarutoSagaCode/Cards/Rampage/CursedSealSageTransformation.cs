@@ -13,7 +13,7 @@ using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Rampage;
 /// <summary>咒印·仙人化（重吾·鹰小队）：回合开始时失去 2 生命，获得 1（2）力量和 1 查克拉。</summary>
-public class CursedSealSageTransformation() : NarutoCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
+public class CursedSealSageTransformation() : NarutoCard(3, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
     public override Shinobi Shinobi => Shinobi.Jugo;
     public override IReadOnlyList<Squad> Squads => [Squad.Taka];

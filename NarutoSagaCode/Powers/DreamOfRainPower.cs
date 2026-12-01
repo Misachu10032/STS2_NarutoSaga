@@ -1,3 +1,4 @@
+using NarutoSaga.NarutoSagaCode.Chakra;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -8,7 +9,7 @@ using NarutoSaga.NarutoSagaCode.Genjutsu;
 
 namespace NarutoSaga.NarutoSagaCode.Powers;
 
-/// <summary>雨隐之梦：每当一个叛忍系羁绊触发，获得 1 力量和 1 瞳力。</summary>
+/// <summary>雨隐之梦：每当一个叛忍系羁绊触发，获得 1 查克拉和 1 瞳力。</summary>
 public sealed class DreamOfRainPower : NarutoPower, IBondListener
 {
     public override PowerType Type => PowerType.Buff;
@@ -19,7 +20,7 @@ public sealed class DreamOfRainPower : NarutoPower, IBondListener
     {
         if (player.Creature != Owner || trigger.Faction != Faction.Rogue) return;
         Flash();
-        await PowerCmd.Apply<StrengthPower>(ctx, Owner, Amount, Owner, null);
+        await ChakraCmd.Gain(ctx, player, (int)Amount);
         await PowerCmd.Apply<DojutsuPower>(ctx, Owner, Amount, Owner, null);
     }
 }
