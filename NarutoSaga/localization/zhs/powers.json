@@ -76,5 +76,8 @@
   "NARUTOSAGA-TAILED_BEAST_BOMB_POWER.smartDescription": "每回合[blue]{Amount}[/blue]次：打出「消耗[gold]查克拉[/gold]」的牌后，返还它消耗的[gold]查克拉[/gold]。",
   "NARUTOSAGA-MIND_DISTURBED_POWER.title": "心乱",
   "NARUTOSAGA-MIND_DISTURBED_POWER.description": "本回合你不能打出攻击牌。",
-  "NARUTOSAGA-MIND_DISTURBED_POWER.smartDescription": "本回合你不能打出攻击牌。"
+  "NARUTOSAGA-MIND_DISTURBED_POWER.smartDescription": "本回合你不能打出攻击牌。",
+  "NARUTOSAGA-SPY_NETWORK_POWER.title": "情报网",
+  "NARUTOSAGA-SPY_NETWORK_POWER.description": "本回合结束时，从手牌中选择至多几张牌[gold]保留[/gold]。",
+  "NARUTOSAGA-SPY_NETWORK_POWER.smartDescription": "本回合结束时，从手牌中选择至多[blue]{Amount}[/blue]张牌[gold]保留[/gold]。"
 }

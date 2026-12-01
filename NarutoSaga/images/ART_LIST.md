@@ -168,6 +168,7 @@
 | 影首缚之术 | Shadow Neck Bind | `piercing_wail_power` |
 | 逆通灵之术 | Reverse Summoning | `retain_hand_power` |
 | 将棋布局 | Shogi Formation | `retain_hand_power` |
+| 情报网 | Spy Network | `retain_hand_power` |
 
 ## 遗物图标 `relics/` — 85×85，描边 `relics/outline/` — 85×85，大图 `relics/big/` — 256×256
 

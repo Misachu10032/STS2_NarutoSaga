@@ -158,6 +158,7 @@ VANILLA_ICON = {
     "FirstGateOpeningPower": "flex_potion_power", "ShadowClonePower": "duplication_power",
     "SageModePower": "echo_form_power",
     "ReverseSummoningPower": "retain_hand_power", "ShogiFormationPower": "retain_hand_power",
+    "SpyNetworkPower": "retain_hand_power",
     "StretchPower": "beta/stretch_power",
 }
 vanilla_powers = []

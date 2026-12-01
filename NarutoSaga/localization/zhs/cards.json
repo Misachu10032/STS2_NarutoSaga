@@ -122,7 +122,7 @@
   "NARUTOSAGA-RINNEGAN_INSIGHT.title": "轮回眼·洞察",
   "NARUTOSAGA-RINNEGAN_INSIGHT.description": "抽{Cards:diff()}张牌，获得{DojutsuPower:diff()}点[gold]瞳力[/gold]。\n若你的[gold]查克拉[/gold]大于{ChakraOver}，多抽 1 张牌。",
   "NARUTOSAGA-JIRAIYA_SPY_NETWORK.title": "自来也的情报网",
-  "NARUTOSAGA-JIRAIYA_SPY_NETWORK.description": "抽{Cards:diff()}张牌；下回合抽牌 +{NextTurnCards:diff()}。",
+  "NARUTOSAGA-JIRAIYA_SPY_NETWORK.description": "抽{Cards:diff()}张牌。本回合结束时，从手牌中选择至多{SpyNetworkPower:diff()}张牌[gold]保留[/gold]。",
   "NARUTOSAGA-SAND_ARMOR.title": "砂之铠",
   "NARUTOSAGA-SAND_ARMOR.description": "获得{Block:diff()}点[gold]格挡[/gold]；你本回合的[gold]格挡[/gold]获得保留。",
   "NARUTOSAGA-CROW_PUPPET.title": "傀儡术·乌鸦",

@@ -68,7 +68,7 @@ Extension points: powers and relics can implement `IChakraListener`, `IFirstChak
 
 ## Choices made where the design was open
 
-- A bond triggers (1 chakra) at most once per turn: when A triggers, A and its partner(s) all count as
+- A bond triggers at most once per turn (it gives no chakra; only a Jinchuriki partner pulled into hand gives 1): when A triggers, A and its partner(s) all count as
   triggered, so playing B afterwards does not trigger again. For a pair, the partner is pulled into hand, or, if it is already in
   hand, it just counts as triggered; with a full hand nothing happens. Every pair-type bond (same-squad,
   mentor, partner) makes the partner cost 1 less this turn (once per card per turn). For a trio, at least

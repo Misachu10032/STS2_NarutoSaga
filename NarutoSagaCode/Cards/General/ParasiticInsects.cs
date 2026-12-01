@@ -14,13 +14,15 @@ using NarutoSaga.NarutoSagaCode.Genjutsu;
 using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.General;
-/// <summary>寄坏虫（志乃·第八班）：使一名敌人本回合失去 3（4）力量，你获得 1 查克拉。</summary>
+/// <summary>寄坏虫（志乃·第八班）：使一名敌人本回合失去 4（6）力量，你获得 1 查克拉。消耗。</summary>
 public class ParasiticInsects() : NarutoCard(1, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy)
 {
     public override Shinobi Shinobi => Shinobi.Shino;
     public override IReadOnlyList<Squad> Squads => [Squad.Team8];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("StrengthLoss", 3m), new DynamicVar("Chakra", 1m)];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("StrengthLoss", 4m), new DynamicVar("Chakra", 1m)];
     protected override IEnumerable<IHoverTip> CardHoverTips => [HoverTipFactory.FromPower<StrengthPower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
@@ -30,5 +32,5 @@ public class ParasiticInsects() : NarutoCard(1, CardType.Skill, CardRarity.Commo
         await GainChakra(ctx, DynamicVars["Chakra"].IntValue);
     }
 
-    protected override void OnUpgrade() => DynamicVars["StrengthLoss"].UpgradeValueBy(1m);
+    protected override void OnUpgrade() => DynamicVars["StrengthLoss"].UpgradeValueBy(2m);
 }

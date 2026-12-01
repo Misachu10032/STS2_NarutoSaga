@@ -76,5 +76,8 @@
   "NARUTOSAGA-TAILED_BEAST_BOMB_POWER.smartDescription": "[blue]{Amount}[/blue] {Amount:plural:time|times} per turn, after you play a card that spends [gold]Chakra[/gold], get that [gold]Chakra[/gold] back.",
   "NARUTOSAGA-MIND_DISTURBED_POWER.title": "Mind Disturbed",
   "NARUTOSAGA-MIND_DISTURBED_POWER.description": "You cannot play Attacks this turn.",
-  "NARUTOSAGA-MIND_DISTURBED_POWER.smartDescription": "You cannot play Attacks this turn."
+  "NARUTOSAGA-MIND_DISTURBED_POWER.smartDescription": "You cannot play Attacks this turn.",
+  "NARUTOSAGA-SPY_NETWORK_POWER.title": "Spy Network",
+  "NARUTOSAGA-SPY_NETWORK_POWER.description": "At the end of this turn, choose cards in your hand to [gold]Retain[/gold].",
+  "NARUTOSAGA-SPY_NETWORK_POWER.smartDescription": "At the end of this turn, choose up to [blue]{Amount}[/blue] cards in your hand to [gold]Retain[/gold]."
 }

@@ -66,7 +66,7 @@ public sealed class BondHooks() : CustomSingletonModel(HookType.Combat)
         state.TriggeredThisTurn.Add(played);
         foreach (var partner in partners) state.TriggeredThisTurn.Add(partner);
         state.TriggersThisTurn++;
-        await ChakraCmd.Gain(ctx, player, 1);
+        // Bond triggers no longer give chakra (too strong); only a Jinchuriki partner pulled into hand does.
 
         var trigger = new BondTrigger(holder.Bond, holder.BondFaction, played, brought);
         foreach (var listener in NarutoListeners.Of<IBondListener>(player))

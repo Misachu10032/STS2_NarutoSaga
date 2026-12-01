@@ -122,7 +122,7 @@
   "NARUTOSAGA-RINNEGAN_INSIGHT.title": "Rinnegan: Insight",
   "NARUTOSAGA-RINNEGAN_INSIGHT.description": "Draw {Cards:diff()} card. Gain {DojutsuPower:diff()} [gold]Dojutsu[/gold].\nIf you have more than {ChakraOver} [gold]Chakra[/gold], draw 1 more.",
   "NARUTOSAGA-JIRAIYA_SPY_NETWORK.title": "Jiraiya's Spy Network",
-  "NARUTOSAGA-JIRAIYA_SPY_NETWORK.description": "Draw {Cards:diff()} cards. Next turn, draw {NextTurnCards:diff()} more card.",
+  "NARUTOSAGA-JIRAIYA_SPY_NETWORK.description": "Draw {Cards:diff()} {Cards:plural:card|cards}. At the end of this turn, choose up to {SpyNetworkPower:diff()} cards in your hand to [gold]Retain[/gold].",
   "NARUTOSAGA-SAND_ARMOR.title": "Armor of Sand",
   "NARUTOSAGA-SAND_ARMOR.description": "Gain {Block:diff()} [gold]Block[/gold]. Your [gold]Block[/gold] is not removed at the start of your next turn.",
   "NARUTOSAGA-CROW_PUPPET.title": "Puppet Technique: Crow",
