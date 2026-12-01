@@ -7,7 +7,7 @@
 - 删掉某张图也没关系，游戏会退回原来的占位（卡图是按类型上色的渐变，能力和遗物借用原版图标）。
 - 加了新卡、新能力或新遗物后，运行 `python tools/make_art_placeholders.py`，只会给新的补占位图，不会覆盖你画好的。
 
-总计：卡图 86 张，能力 27 个（每个 2 张），遗物 9 个（每个 3 张），角色 35 张。
+总计：卡图 85 张，能力 28 个（每个 2 张），遗物 9 个（每个 3 张），角色 35 张。
 
 ## 卡图 `card_portraits/` — 1000×760
 
@@ -55,7 +55,7 @@
 | `white_snake_sage_mode.png` | 仙人模式·白蛇 | Sage Mode: White Snake | 能力 | Rare |
 | `wind_release_rasenshuriken.png` | 风遁·螺旋手里剑 | Wind Release: Rasenshuriken | 攻击 | Uncommon |
 
-### 幻术（`card_portraits/genjutsu/`，23 张）
+### 幻术（`card_portraits/genjutsu/`，22 张）
 
 | 文件 | 卡牌 | English | 类型 | 稀有度 |
 | --- | --- | --- | --- | --- |
@@ -68,19 +68,18 @@
 | `demonic_ice_mirrors.png` | 魔镜冰晶 | Demonic Ice Mirrors | 技能 | Uncommon |
 | `demonic_illusion_hell_viewing.png` | 魔幻·奈落见之术 | Demonic Illusion: Hell Viewing | 能力 | Rare |
 | `eternal_mangekyo_sharingan.png` | 永恒万花筒写轮眼 | Eternal Mangekyo Sharingan | 能力 | Rare |
-| `genjutsu_reversal.png` | 幻术·反噬 | Genjutsu Reversal | 攻击 | Common |
+| `genjutsu_reversal.png` | 幻术·反噬 | Genjutsu Reversal | 攻击 | Uncommon |
 | `hidden_mist.png` | 雾隐之术 | Hidden Mist | 技能 | Uncommon |
 | `infinite_tsukuyomi.png` | 无限月读 | Infinite Tsukuyomi | 能力 | Rare |
 | `izanami.png` | 伊邪那美 | Izanami | 技能 | Rare |
 | `jashin_ritual.png` | 死司凭血 | Jashin Ritual | 技能 | Rare |
 | `mangekyo_sharingan.png` | 万花筒写轮眼 | Mangekyo Sharingan | 技能 | Uncommon |
 | `mind_body_disturbance.png` | 心乱身之术 | Mind Body Disturbance | 技能 | Uncommon |
-| `mind_transfer.png` | 心转身之术 | Mind Transfer | 技能 | Common |
 | `rinnegan_insight.png` | 轮回眼·洞察 | Rinnegan: Insight | 技能 | Uncommon |
 | `shadow_imitation.png` | 影子模仿术 | Shadow Imitation | 技能 | Common |
 | `sharingan_genjutsu.png` | 写轮眼·幻术 | Sharingan Genjutsu | 技能 | Common |
 | `silent_killing.png` | 无声杀人术 | Silent Killing | 攻击 | Common |
-| `tree_bind_death.png` | 魔幻·树缚杀 | Demonic Illusion: Tree Bind Death | 攻击 | Uncommon |
+| `tree_bind_death.png` | 魔幻·树缚杀 | Demonic Illusion: Tree Bind Death | 攻击 | Common |
 | `tsukuyomi.png` | 月读 | Tsukuyomi | 技能 | Uncommon |
 
 ### 羁绊（`card_portraits/bond/`，9 张）
@@ -148,6 +147,7 @@
 | `jashin_curse_power.png` | 死司凭血 | Jashin Ritual |
 | `jinchuriki_mode_power.png` | 尾兽化 | Jinchuriki Mode |
 | `kamui_power.png` | 神威 | Kamui |
+| `mind_disturbed_power.png` | 心乱 | Mind Disturbed |
 | `parasitic_insects_power.png` | 寄坏虫 | Parasitic Insects |
 | `power_of_bonds_power.png` | 羁绊之力 | Power of Bonds |
 | `reverse_summoning_power.png` | 逆通灵之术 | Reverse Summoning |

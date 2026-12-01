@@ -11,7 +11,7 @@ using NarutoSaga.NarutoSagaCode.Bonds;
 using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Rampage;
-/// <summary>八门遁甲·死门（凯·凯班）：失去 10 生命，造成 X×15（X×20）点伤害。尾兽化：X 视为 +1。消耗。</summary>
+/// <summary>八门遁甲·死门（凯·凯班）：失去 10 生命，造成 15（20）点伤害 X 次。尾兽化：X 视为 +1。消耗。</summary>
 public class EightGatesDeathGate() : NarutoCard(0, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
 {
     public override Shinobi Shinobi => Shinobi.Guy;
@@ -26,7 +26,7 @@ public class EightGatesDeathGate() : NarutoCard(0, CardType.Attack, CardRarity.R
         var x = XValue(play) + (InJinchurikiMode ? 1 : 0);
         await LoseHp(ctx, DynamicVars.HpLoss.BaseValue, play);
         if (x <= 0 || play.Target is not { IsAlive: true } target) return;
-        await CommonActions.CardAttack(this, play, target, DynamicVars.Damage.BaseValue * x, ValueProp.Move).Execute(ctx);
+        await CommonActions.CardAttack(this, play, target, DynamicVars.Damage.BaseValue, ValueProp.Move, x).Execute(ctx);
     }
 
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(5m);

@@ -14,13 +14,13 @@ using NarutoSaga.NarutoSagaCode.Genjutsu;
 using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Genjutsu;
-/// <summary>万花筒写轮眼（佐助·第七班）：失去 3 生命，获得 1（2）瞳力，施加 6（9）幻术 2 次。</summary>
+/// <summary>万花筒写轮眼（佐助·第七班）：失去 3 生命，获得 1（2）瞳力，施加 5（7）幻术 2 次。</summary>
 public class MangekyoSharingan() : NarutoCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     public override Shinobi Shinobi => Shinobi.Sasuke;
     public override IReadOnlyList<Squad> Squads => [Squad.Team7];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new HpLossVar(3m), new PowerVar<DojutsuPower>(1m), new DynamicVar("Genjutsu", 6m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new HpLossVar(3m), new PowerVar<DojutsuPower>(1m), new DynamicVar("Genjutsu", 5m)];
     protected override IEnumerable<IHoverTip> CardHoverTips => [HoverTipFactory.FromPower<GenjutsuPower>(), HoverTipFactory.FromPower<DojutsuPower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
@@ -36,6 +36,6 @@ public class MangekyoSharingan() : NarutoCard(2, CardType.Skill, CardRarity.Unco
     protected override void OnUpgrade()
     {
         DynamicVars.Power<DojutsuPower>().UpgradeValueBy(1m);
-        DynamicVars["Genjutsu"].UpgradeValueBy(3m);
+        DynamicVars["Genjutsu"].UpgradeValueBy(2m);
     }
 }

@@ -15,7 +15,7 @@ using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Genjutsu;
 /// <summary>魔幻·树缚杀（夕日红·第八班）：造成 6（9）点伤害；目标每有 1 层幻术，伤害 +1（不消耗幻术）。</summary>
-public class TreeBindDeath() : NarutoCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+public class TreeBindDeath() : NarutoCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
     public override Shinobi Shinobi => Shinobi.Kurenai;
     public override IReadOnlyList<Squad> Squads => [Squad.Team8];

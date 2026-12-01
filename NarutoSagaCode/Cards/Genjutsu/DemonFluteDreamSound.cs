@@ -14,14 +14,14 @@ using NarutoSaga.NarutoSagaCode.Genjutsu;
 using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Genjutsu;
-/// <summary>魔笛·梦幻音锁（多由也·音隐）：对指定敌人施加 5 幻术 X（X+1）次。</summary>
+/// <summary>魔笛·梦幻音锁（多由也·音隐）：对指定敌人施加 4 幻术 X（X+1）次。</summary>
 public class DemonFluteDreamSound() : NarutoCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     public override Shinobi Shinobi => Shinobi.Tayuya;
     public override IReadOnlyList<Squad> Squads => [Squad.Sound];
     protected override bool HasEnergyCostX => true;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Genjutsu", 5m), new DynamicVar("ExtraTimes", 0m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Genjutsu", 4m), new DynamicVar("ExtraTimes", 0m)];
     protected override IEnumerable<IHoverTip> CardHoverTips => [HoverTipFactory.FromPower<GenjutsuPower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)

@@ -73,5 +73,8 @@
   "NARUTOSAGA-HARD_WORK_POWER.smartDescription": "回合开始时，[gold]搓[/gold] [blue]{Amount}[/blue] 次[gold]螺旋丸[/gold]。",
   "NARUTOSAGA-TAILED_BEAST_BOMB_POWER.title": "尾兽玉",
   "NARUTOSAGA-TAILED_BEAST_BOMB_POWER.description": "每回合有限次数：打出「消耗[gold]查克拉[/gold]」的牌后，返还它消耗的[gold]查克拉[/gold]。",
-  "NARUTOSAGA-TAILED_BEAST_BOMB_POWER.smartDescription": "每回合[blue]{Amount}[/blue]次：打出「消耗[gold]查克拉[/gold]」的牌后，返还它消耗的[gold]查克拉[/gold]。"
+  "NARUTOSAGA-TAILED_BEAST_BOMB_POWER.smartDescription": "每回合[blue]{Amount}[/blue]次：打出「消耗[gold]查克拉[/gold]」的牌后，返还它消耗的[gold]查克拉[/gold]。",
+  "NARUTOSAGA-MIND_DISTURBED_POWER.title": "心乱",
+  "NARUTOSAGA-MIND_DISTURBED_POWER.description": "本回合你不能打出攻击牌。",
+  "NARUTOSAGA-MIND_DISTURBED_POWER.smartDescription": "本回合你不能打出攻击牌。"
 }

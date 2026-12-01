@@ -79,8 +79,8 @@ public static class BondRules
         typeof(HiddenShadowSnakeHands), typeof(FirstGateOpening), typeof(WindReleaseRasenshuriken), typeof(HardWork),
         typeof(BigBallRasengan), typeof(Samehada), typeof(DanceOfTheBracken), typeof(EightSwordsStyle),
         // Genjutsu
-        typeof(CrowGenjutsu), typeof(SharinganGenjutsu), typeof(MindTransfer), typeof(DemonicIllusionHellViewing),
-        typeof(MindBodyDisturbance), typeof(TreeBindDeath), typeof(GenjutsuReversal), typeof(HiddenMist),
+        typeof(CrowGenjutsu), typeof(SharinganGenjutsu), typeof(DemonicIllusionHellViewing),
+        typeof(TreeBindDeath), typeof(GenjutsuReversal), typeof(HiddenMist),
         typeof(RinneganInsight), typeof(MangekyoSharingan), typeof(DemonicIceMirrors), typeof(SilentKilling),
         // Bond
         typeof(Shuriken), typeof(PaperDance), typeof(TelepathicLink), typeof(WillOfFire), typeof(ShogiFormation),

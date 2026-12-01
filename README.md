@@ -2,7 +2,7 @@
 
 A Slay the Spire 2 character mod built on [BaseLib](https://github.com/Alchyr/BaseLib-StS2).
 The design lives in `杀戮尖塔2 火影角色 Mod 设计案：无名人柱力.md`. This first version adds the character,
-all 83 cards of card sheet v12 (`火影Mod卡牌表_v12.xlsx`) plus 2 tokens, 9 relics and the
+all 82 cards of card sheet v13 (`火影Mod卡牌表_v13.xlsx`) plus 3 tokens, 9 relics and the
 three mechanics. Bosses, elites and acts are the base game's;
 the act 3 routes, UI and audio come later.
 
@@ -81,7 +81,8 @@ Extension points: powers and relics can implement `IChakraListener`, `IFirstChak
 - Jinchuriki Mode doubles attack damage only, so Reaper Death Seal's percentage damage is not doubled.
 - Genjutsu decays by 3 at the end of each enemy turn. A negated move's debuffs are blocked until the next
   turn starts; status cards that move adds are not blocked.
-- Mind Body Disturbance redirects the negated attack to a random other enemy.
+- Mind Body Disturbance's "cannot play other Attacks this turn" is a debuff on you (`MindDisturbedPower`,
+  心乱) that blocks your Attack cards until your turn ends.
 - 拉伸 (Stretch, from Multi-Size Technique) is a new power: the next time one of your cards gives you
   Block, it gives that much more; then it is used up.
 - Tailed Beast Resonance picks from the nine tailed beast cards (not the Ancient Tailed Beast Bomb).

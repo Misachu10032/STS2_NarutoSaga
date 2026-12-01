@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://byj1uvvn6nos0"
-path="res://.godot/imported/mind_transfer.png-336a05a47677bab21231f93c3b955c98.ctex"
+uid="uid://ciuu7cuqq07i7"
+path="res://.godot/imported/mind_disturbed_power.png-d21cacf3eb0c6c3f0002a8214415bda3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://NarutoSaga/images/card_portraits/genjutsu/mind_transfer.png"
-dest_files=["res://.godot/imported/mind_transfer.png-336a05a47677bab21231f93c3b955c98.ctex"]
+source_file="res://NarutoSaga/images/powers/mind_disturbed_power.png"
+dest_files=["res://.godot/imported/mind_disturbed_power.png-d21cacf3eb0c6c3f0002a8214415bda3.ctex"]
 
 [params]
 

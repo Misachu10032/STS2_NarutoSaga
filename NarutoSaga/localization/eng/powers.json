@@ -73,5 +73,8 @@
   "NARUTOSAGA-HARD_WORK_POWER.smartDescription": "At the start of your turn, [gold]Rub[/gold] a [gold]Rasengan[/gold] [blue]{Amount}[/blue] {Amount:plural:time|times}.",
   "NARUTOSAGA-TAILED_BEAST_BOMB_POWER.title": "Tailed Beast Bomb",
   "NARUTOSAGA-TAILED_BEAST_BOMB_POWER.description": "A few times per turn, after you play a card that spends [gold]Chakra[/gold], get that [gold]Chakra[/gold] back.",
-  "NARUTOSAGA-TAILED_BEAST_BOMB_POWER.smartDescription": "[blue]{Amount}[/blue] {Amount:plural:time|times} per turn, after you play a card that spends [gold]Chakra[/gold], get that [gold]Chakra[/gold] back."
+  "NARUTOSAGA-TAILED_BEAST_BOMB_POWER.smartDescription": "[blue]{Amount}[/blue] {Amount:plural:time|times} per turn, after you play a card that spends [gold]Chakra[/gold], get that [gold]Chakra[/gold] back.",
+  "NARUTOSAGA-MIND_DISTURBED_POWER.title": "Mind Disturbed",
+  "NARUTOSAGA-MIND_DISTURBED_POWER.description": "You cannot play Attacks this turn.",
+  "NARUTOSAGA-MIND_DISTURBED_POWER.smartDescription": "You cannot play Attacks this turn."
 }

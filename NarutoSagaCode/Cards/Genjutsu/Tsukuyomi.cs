@@ -14,17 +14,17 @@ using NarutoSaga.NarutoSagaCode.Genjutsu;
 using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Genjutsu;
-/// <summary>月读（鼬·晓）：消耗 3 查克拉：施加 14（18）幻术，获得 2 瞳力。每 2 点瞳力，费用 -1。消耗。</summary>
+/// <summary>月读（鼬·晓）：消耗 2 查克拉：施加 14（18）幻术，获得 2 瞳力。每 2 点瞳力，费用 -1。消耗。</summary>
 public class Tsukuyomi() : NarutoCard(3, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     public override Shinobi Shinobi => Shinobi.Itachi;
     public override IReadOnlyList<Squad> Squads => [Squad.Akatsuki];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
-    protected override int ChakraCost => 3;
+    protected override int ChakraCost => 2;
     protected override int CombatCostReduction => Dojutsu / 2;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("ChakraCost", 3m), new DynamicVar("Genjutsu", 14m), new PowerVar<DojutsuPower>(2m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("ChakraCost", 2m), new DynamicVar("Genjutsu", 14m), new PowerVar<DojutsuPower>(2m)];
     protected override IEnumerable<IHoverTip> CardHoverTips => [HoverTipFactory.FromPower<GenjutsuPower>(), HoverTipFactory.FromPower<DojutsuPower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
