@@ -11,7 +11,7 @@ using NarutoSaga.NarutoSagaCode.Bonds;
 using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Rampage;
-/// <summary>艺术就是爆炸（迪达拉·晓）：X 费：失去 10 生命并消耗 2 查克拉，对所有敌人造成 15（20）点伤害 X 次。消耗。</summary>
+/// <summary>艺术就是爆炸（迪达拉·晓）：X 费：失去 10 生命并消耗 2 查克拉，对所有敌人造成 X×15（X×20）点伤害（一次）。消耗。</summary>
 public class ArtIsAnExplosion() : NarutoCard(0, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
 {
     public override Shinobi Shinobi => Shinobi.Deidara;
@@ -28,7 +28,7 @@ public class ArtIsAnExplosion() : NarutoCard(0, CardType.Attack, CardRarity.Rare
         var x = XValue(play);
         if (!await SpendChakraCost(ctx)) return;
         await LoseHp(ctx, DynamicVars.HpLoss.BaseValue, play);
-        if (x > 0) await CommonActions.CardAttack(this, play, x).Execute(ctx);
+        if (x > 0) await CommonActions.CardAttack(this, play, play.Target, DynamicVars.Damage.BaseValue * x, ValueProp.Move).Execute(ctx);
     }
 
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(5m);

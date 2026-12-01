@@ -60,6 +60,9 @@ public class NamelessJinchuriki : PlaceholderCharacterModel
     public override string? CustomCharacterSelectLockedIconPath =>
         Art.IfExists(Art.Character("char_select_locked")) ?? base.CustomCharacterSelectLockedIconPath;
     public override string? CustomMapMarkerPath => Art.IfExists(Art.Character("map_marker")) ?? base.CustomMapMarkerPath;
+    /// <summary>NarutoSaga/scenes/character_icon.tscn: the top-left in-run icon, showing images/character/top_panel_icon.png.</summary>
+    public override string CustomIconPath =>
+        Art.IfExists($"{MainFile.ResPath}/scenes/character_icon.tscn") ?? base.CustomIconPath;
     public override string? CustomIconTexturePath =>
         Art.IfExists(Art.Character("top_panel_icon")) ?? base.CustomIconTexturePath;
     public override string? CustomIconOutlineTexturePath =>

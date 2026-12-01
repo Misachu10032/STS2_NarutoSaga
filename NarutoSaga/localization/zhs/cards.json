@@ -44,7 +44,7 @@
   "NARUTOSAGA-REAPER_DEATH_SEAL.title": "尸鬼封尽",
   "NARUTOSAGA-REAPER_DEATH_SEAL.description": "失去{HpLoss:diff()}点生命，对一名敌人造成其当前生命{Percent:diff()}%的伤害。\n[gold]尾兽化：[/gold]改为其最大生命的{Percent:diff()}%。",
   "NARUTOSAGA-ART_IS_AN_EXPLOSION.title": "艺术就是爆炸",
-  "NARUTOSAGA-ART_IS_AN_EXPLOSION.description": "失去{HpLoss:diff()}点生命并消耗{ChakraCost}点[gold]查克拉[/gold]，对所有敌人造成{Damage:diff()}点伤害 X 次。",
+  "NARUTOSAGA-ART_IS_AN_EXPLOSION.description": "失去{HpLoss:diff()}点生命并消耗{ChakraCost}点[gold]查克拉[/gold]，对所有敌人造成 X×{Damage:diff()}点伤害。",
   "NARUTOSAGA-TAILED_BEAST_BOMB.title": "尾兽玉",
   "NARUTOSAGA-TAILED_BEAST_BOMB.description": "每回合一次，打出「消耗[gold]查克拉[/gold]」的牌后，返还它消耗的[gold]查克拉[/gold]。",
   "NARUTOSAGA-EIGHT_GATES_DEATH_GATE.title": "八门遁甲·死门",

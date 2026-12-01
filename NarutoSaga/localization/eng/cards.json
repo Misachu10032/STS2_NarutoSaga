@@ -44,7 +44,7 @@
   "NARUTOSAGA-REAPER_DEATH_SEAL.title": "Reaper Death Seal",
   "NARUTOSAGA-REAPER_DEATH_SEAL.description": "Lose {HpLoss:diff()} HP. Deal damage equal to {Percent:diff()}% of an enemy's current HP.\n[gold]Jinchuriki Mode:[/gold] {Percent:diff()}% of its Max HP instead.",
   "NARUTOSAGA-ART_IS_AN_EXPLOSION.title": "Art Is an Explosion",
-  "NARUTOSAGA-ART_IS_AN_EXPLOSION.description": "Lose {HpLoss:diff()} HP and spend {ChakraCost} [gold]Chakra[/gold]. Deal {Damage:diff()} damage to ALL enemies X times.",
+  "NARUTOSAGA-ART_IS_AN_EXPLOSION.description": "Lose {HpLoss:diff()} HP and spend {ChakraCost} [gold]Chakra[/gold]. Deal X times {Damage:diff()} damage to ALL enemies.",
   "NARUTOSAGA-TAILED_BEAST_BOMB.title": "Tailed Beast Bomb",
   "NARUTOSAGA-TAILED_BEAST_BOMB.description": "Once per turn, after you play a card that spends [gold]Chakra[/gold], get that [gold]Chakra[/gold] back.",
   "NARUTOSAGA-EIGHT_GATES_DEATH_GATE.title": "Eight Gates: Gate of Death",

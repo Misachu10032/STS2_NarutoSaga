@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://NarutoSaga/images/character/top_panel_icon.png" id="1_icon"]
+
+; Top-left in-run character icon (also the stats screen and run history). Same structure as the
+; base game's scenes/ui/character_icons/*_icon.tscn: one full-rect TextureRect that keeps the
+; icon's aspect, centered. Wired up by NamelessJinchuriki.CustomIconPath.
+
+[node name="NarutoSagaCharacterIcon" type="TextureRect"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_icon")
+expand_mode = 1
+stretch_mode = 5
