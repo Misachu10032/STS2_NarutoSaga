@@ -30,3 +30,7 @@ obj/
 
 # Card sheet (design data, kept local)
 火影Mod卡牌表_v12.xlsx
+
+# Card art work files (kept local)
+card_art_candidates/
+images_1797150047168.zip

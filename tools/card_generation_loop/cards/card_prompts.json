@@ -1,0 +1,455 @@
+{
+ "_help": "One entry per card. scene = what to draw (danbooru tags). Optional: close / wide = framing for batch A / B, neg = extra negative tags, clones = true to allow several copies of her. Edit freely; delete a card's output folder to regenerate it.",
+ "cards": [
+  {
+   "card": "bond/dream_of_rain",
+   "zh": "雨隐之梦",
+   "ref": "Amegakure, the endless rain village",
+   "scene": "holding red paper umbrella, heavy rain, rain drops, dark gray sky, industrial towers, puddles, reflections, melancholic, wet hair"
+  },
+  {
+   "card": "bond/paper_dance",
+   "zh": "式纸之舞",
+   "ref": "Konan's paper butterflies",
+   "scene": "swarm of white paper butterflies swirling around her, origami, paper flower in hair, floating paper sheets, outstretched hand, dark blue background, light rays"
+  },
+  {
+   "card": "bond/power_of_bonds",
+   "zh": "羁绊之力",
+   "ref": "bonds between comrades",
+   "scene": "glowing red threads connecting to her hands, red string of fate, warm light, hand on chest, smile, silhouettes of friends in background, sunset, light particles"
+  },
+  {
+   "card": "bond/reverse_summoning",
+   "zh": "逆通灵之术",
+   "ref": "reverse summoning technique",
+   "scene": "puff of white smoke, summoning seal circle glowing on ground, black ink seal pattern, kneeling, palm on ground, appearing from smoke, magic circle"
+  },
+  {
+   "card": "bond/shadow_clone_jutsu",
+   "zh": "影分身之术",
+   "ref": "Shadow Clone Jutsu",
+   "scene": "shadow clones, many identical copies of her, puffs of white smoke, cross-shaped hand seal, crowd of clones, village rooftops, confident",
+   "clones": true
+  },
+  {
+   "card": "bond/shogi_formation",
+   "zh": "将棋布局",
+   "ref": "Shikamaru's shogi strategy",
+   "scene": "shogi board, holding shogi piece, thinking, hand on chin, sitting, tatami room, sliding doors, sunlight, calm, clever smile"
+  },
+  {
+   "card": "bond/shuriken",
+   "zh": "忍具补给",
+   "ref": "unsealing ninja tools from a scroll",
+   "scene": "open scroll, many shuriken and kunai flying out of scroll, weapon summoning, puff of smoke, throwing stars, dynamic pose, blue sky"
+  },
+  {
+   "card": "bond/telepathic_link",
+   "zh": "感知传心术",
+   "ref": "Yamanaka mind transmission",
+   "scene": "fingers on temple, eyes closed, concentrating, glowing blue lines of light connecting minds, floating light particles, faint silhouettes, mind link, dark background"
+  },
+  {
+   "card": "bond/will_of_fire",
+   "zh": "火之意志",
+   "ref": "the Will of Fire",
+   "scene": "leaf-shaped flame floating above palm, warm fire, hand on heart, gentle smile, embers, burning leaf symbol, sunset village behind, warm orange light"
+  },
+  {
+   "card": "general/chidori",
+   "zh": "千鸟",
+   "ref": "Chidori, chirping lightning blade",
+   "scene": "crackling blue lightning in hand, holding hand down to the side, electricity, sparks, lightning bolts, charging forward, running, glowing blue, dark background, motion blur"
+  },
+  {
+   "card": "general/crow_puppet",
+   "zh": "傀儡术·乌鸦",
+   "ref": "Kankuro's puppet Crow",
+   "scene": "controlling wooden puppet with blue chakra strings from fingertips, puppet with hidden blades, marionette, strings, dark background, sly smile"
+  },
+  {
+   "card": "general/edo_tensei",
+   "zh": "秽土转生",
+   "ref": "Impure World Reincarnation",
+   "scene": "wooden coffins rising from the ground, paper talismans, dark mist, cracked earth, ghostly glow, hand seal, ominous, purple and black sky"
+  },
+  {
+   "card": "general/eight_trigrams_rotation",
+   "zh": "八卦掌回天",
+   "ref": "Hyuga Eight Trigrams Palm Rotation",
+   "scene": "spinning, dome of blue chakra around her, rotation, whirlwind of light, dust blown away, defensive stance, arms spread, byakugan, glowing blue",
+   "eyes": "(white eyes:1.3), byakugan, no pupils"
+  },
+  {
+   "card": "general/explosive_clay_shaping",
+   "zh": "起爆黏土·捏塑",
+   "ref": "Deidara's explosive clay art",
+   "scene": "white clay birds flying around her, shaping clay in hands, small explosions, smoke, sparks, mischievous grin, blue sky"
+  },
+  {
+   "card": "general/hydrification_technique",
+   "zh": "水化之术",
+   "ref": "Hozuki hydrification",
+   "scene": "body partly turning into water, liquid arm, water splash, water droplets, transparent water body, ocean, blue water, splashing"
+  },
+  {
+   "card": "general/jiraiya_spy_network",
+   "zh": "自来也的情报网",
+   "ref": "Jiraiya's spy network",
+   "scene": "reading secret scroll, small toad on shoulder, sitting on rooftop, night city, moon, notebook, writing, sly smile"
+  },
+  {
+   "card": "general/kamui",
+   "zh": "神威",
+   "ref": "Kamui space-time warp",
+   "scene": "spiral space distortion vortex, swirling warp, space being sucked into a spiral, mangekyou sharingan eye, one hand over eye, purple and black, dimensional rift"
+  },
+  {
+   "card": "general/multi_size_technique",
+   "zh": "倍化之术",
+   "ref": "Akimichi expansion jutsu",
+   "scene": "giant enlarged fist, punching towards viewer, huge hand, foreshortening, impact, shockwave, dust cloud, determined"
+  },
+  {
+   "card": "general/parasitic_insects",
+   "zh": "寄坏虫",
+   "ref": "Aburame parasitic insects",
+   "scene": "swarm of black beetles flying around her, bugs crawling from sleeves, insect cloud, dark forest, mysterious"
+  },
+  {
+   "card": "general/sage_mode",
+   "zh": "仙人模式",
+   "ref": "Sage Mode",
+   "scene": "orange eye shadow around eyes, toad-like eyes, meditating, nature energy, glowing orange aura, sitting cross-legged on rock, waterfall, calm",
+   "eyes": "(yellow eyes:1.3), horizontal pupils, orange eyeshadow"
+  },
+  {
+   "card": "general/sand_coffin",
+   "zh": "砂缚柩",
+   "ref": "Gaara's Sand Coffin",
+   "scene": "wave of sand rising and wrapping, sand grasping, clenched fist raised, sand tsunami, desert, sunset, serious"
+  },
+  {
+   "card": "general/shadow_neck_bind",
+   "zh": "影首缚之术",
+   "ref": "Nara shadow neck bind",
+   "scene": "black shadow hands rising from ground, shadow tendrils, crouching, hand seal, long shadows, sunset, dark shadows creeping"
+  },
+  {
+   "card": "general/wind_scythe",
+   "zh": "风遁·镰鼬之术",
+   "ref": "Temari's Wind Scythe",
+   "scene": "swinging giant folding fan, wind blades, cutting wind, sweeping gust, leaves and debris flying, blue sky, clouds, dynamic"
+  },
+  {
+   "card": "general/wood_dragon",
+   "zh": "木遁·木龙之术",
+   "ref": "Wood Release Wood Dragon",
+   "scene": "giant wooden dragon made of tree trunks and roots coiling around her, wood, branches, leaves, forest, hand seal"
+  },
+  {
+   "card": "genjutsu/almighty_push",
+   "zh": "神罗天征",
+   "ref": "Shinra Tensei",
+   "scene": "rinnegan, purple ripple eyes, outstretched palm, massive shockwave, debris blown away, crater, dust explosion, floating, sphere of force",
+   "eyes": "(purple eyes:1.3), rinnegan, ringed eyes"
+  },
+  {
+   "card": "genjutsu/byakugan",
+   "zh": "白眼",
+   "ref": "Byakugan",
+   "scene": "byakugan, white pupilless eyes, bulging veins around eyes, intense stare, hand seal",
+   "close": "portrait, close-up, face focus",
+   "wide": "upper body, looking at viewer",
+   "eyes": "(white eyes:1.4), (byakugan:1.3), no pupils, pale eyes"
+  },
+  {
+   "card": "genjutsu/byakugan_insight",
+   "zh": "白眼·透视",
+   "ref": "Byakugan x-ray vision",
+   "scene": "byakugan, veins around eyes, x-ray vision, glowing blue chakra network lines, seeing through walls, blue transparent overlay, focused",
+   "eyes": "(white eyes:1.4), (byakugan:1.3), no pupils, pale eyes"
+  },
+  {
+   "card": "genjutsu/chomei_scale_powder",
+   "zh": "重明·鳞粉隐遁",
+   "ref": "Seven-Tails Chomei scale powder",
+   "scene": "large glowing insect wings on back, beetle wings, glittering scale powder, golden sparkling dust, flying, light particles, dreamy"
+  },
+  {
+   "card": "genjutsu/crow_genjutsu",
+   "zh": "乌鸦幻术",
+   "ref": "Itachi's crow genjutsu",
+   "scene": "flock of black crows bursting around her, feathers, sharingan, red eyes glowing, full moon, night, body dissolving into crows"
+  },
+  {
+   "card": "genjutsu/demon_flute_dream_sound",
+   "zh": "魔笛·梦幻音锁",
+   "ref": "Tayuya's demon flute",
+   "scene": "playing flute, transverse flute, sound waves, musical notes, purple aura, dark forest, eyes half closed"
+  },
+  {
+   "card": "genjutsu/demonic_ice_mirrors",
+   "zh": "魔镜冰晶",
+   "ref": "Haku's Demonic Ice Mirrors",
+   "scene": "dome of ice mirrors surrounding her, reflections of her in mirrors, ice crystals, snow, cold blue light, senbon needles"
+  },
+  {
+   "card": "genjutsu/demonic_illusion_hell_viewing",
+   "zh": "魔幻·奈落见之术",
+   "ref": "Hell Viewing nightmare genjutsu",
+   "scene": "nightmare, many dark hands reaching from darkness, red sky, falling leaves swirling, horror, distorted world"
+  },
+  {
+   "card": "genjutsu/eternal_mangekyo_sharingan",
+   "zh": "永恒万花筒写轮眼",
+   "ref": "Eternal Mangekyo Sharingan",
+   "scene": "eternal mangekyou sharingan, glowing red eyes, intricate eye pattern, dark aura, red light",
+   "close": "portrait, close-up, face focus",
+   "wide": "upper body, looking at viewer"
+  },
+  {
+   "card": "genjutsu/genjutsu_reversal",
+   "zh": "幻术·反噬",
+   "ref": "genjutsu reversal / Kotoamatsukami counter",
+   "scene": "sharingan, shattering glass world, cracked reality, illusion breaking, mirror shards, reflected red light, calm stare"
+  },
+  {
+   "card": "genjutsu/hidden_mist",
+   "zh": "雾隐之术",
+   "ref": "Hidden Mist Jutsu",
+   "scene": "thick white mist, fog, silhouette emerging from mist, hand seal, misty lake, eerie, muted colors"
+  },
+  {
+   "card": "genjutsu/infinite_tsukuyomi",
+   "zh": "无限月读",
+   "ref": "Infinite Tsukuyomi",
+   "scene": "giant red moon with rinnegan and sharingan pattern in sky, red light shining down, glowing eyes, world bathed in red, from below"
+  },
+  {
+   "card": "genjutsu/izanami",
+   "zh": "伊邪那美",
+   "ref": "Izanami loop",
+   "scene": "one eye closed, sharingan, looping images, repeating scenes, crow, soft light, peaceful, closed eye"
+  },
+  {
+   "card": "genjutsu/jashin_ritual",
+   "zh": "死司凭血",
+   "ref": "Hidan's Jashin ritual",
+   "scene": "blood circle with triangle symbol on ground, holding red triple-bladed scythe, black and white skin pattern, skull, crazy grin, dark"
+  },
+  {
+   "card": "genjutsu/mangekyo_sharingan",
+   "zh": "万花筒写轮眼",
+   "ref": "Mangekyo Sharingan",
+   "scene": "mangekyou sharingan, blood tear from eye, glowing red eyes, intense",
+   "close": "portrait, close-up, face focus",
+   "wide": "upper body, looking at viewer"
+  },
+  {
+   "card": "genjutsu/mind_body_disturbance",
+   "zh": "心乱身之术",
+   "ref": "Yamanaka mind body disturbance",
+   "scene": "glowing purple chakra strings from fingers, controlling, puppet master pose, confusion, swirling purple, dark background"
+  },
+  {
+   "card": "genjutsu/rinnegan_insight",
+   "zh": "轮回眼·洞察",
+   "ref": "Rinnegan",
+   "scene": "rinnegan, purple eyes with ripple pattern, concentric circles, glowing purple, calm",
+   "close": "portrait, close-up, face focus",
+   "wide": "upper body, looking at viewer",
+   "eyes": "(purple eyes:1.4), (rinnegan:1.3), ringed eyes"
+  },
+  {
+   "card": "genjutsu/shadow_imitation",
+   "zh": "影子模仿术",
+   "ref": "Shadow Imitation Jutsu",
+   "scene": "her shadow stretching long across the ground, black shadow extending, hand seal, crouching, sunset, long shadows"
+  },
+  {
+   "card": "genjutsu/sharingan_genjutsu",
+   "zh": "写轮眼·幻术",
+   "ref": "Sharingan genjutsu",
+   "scene": "sharingan, three tomoe, spinning tomoe, hypnotic red eyes, red swirl background, looking at viewer"
+  },
+  {
+   "card": "genjutsu/silent_killing",
+   "zh": "无声杀人术",
+   "ref": "Zabuza's silent killing in the mist",
+   "scene": "emerging from thick mist, holding kunai, assassin, silent, dark, crouching, mist, cold eyes"
+  },
+  {
+   "card": "genjutsu/tree_bind_death",
+   "zh": "魔幻·树缚杀",
+   "ref": "Kurenai's tree binding genjutsu",
+   "scene": "growing out of a tree trunk, tree bark, vines, roots wrapping, holding kunai, forest, red eyes, mysterious"
+  },
+  {
+   "card": "genjutsu/tsukuyomi",
+   "zh": "月读",
+   "ref": "Tsukuyomi",
+   "scene": "inverted colors world, red sky, black clouds, red moon, sharingan, monochrome red and black, eerie"
+  },
+  {
+   "card": "rampage/big_ball_rasengan",
+   "zh": "大玉螺旋丸",
+   "ref": "Big Ball Rasengan",
+   "scene": "holding huge rasengan with both hands, giant swirling blue sphere of chakra, wind, glowing blue, determined, sparks"
+  },
+  {
+   "card": "rampage/bite_me",
+   "zh": "咬我吧",
+   "ref": "Karin's healing bite",
+   "scene": "offering forearm, bite marks on arm, green healing glow, embarrassed, blush, looking away, rolled up sleeve"
+  },
+  {
+   "card": "rampage/cat_claw",
+   "zh": "猫爪·鬼火",
+   "ref": "Two-Tails Matatabi ghost fire",
+   "scene": "cat ears made of blue flame, blue fire claws, cat claws, blue ghost flames, cat tail of fire, pouncing, fangs"
+  },
+  {
+   "card": "rampage/chakra_cloak",
+   "zh": "查克拉外衣",
+   "ref": "Nine-Tails chakra cloak",
+   "scene": "red orange chakra cloak, fox-shaped aura, bubbling red chakra, fox ears of chakra, chakra tails, slit pupils, crouching, beast-like"
+  },
+  {
+   "card": "rampage/cursed_seal",
+   "zh": "咒印",
+   "ref": "Curse Mark of Heaven",
+   "scene": "black flame-shaped markings spreading over skin, curse mark on neck, dark aura, one eye glowing, painful expression, gripping neck"
+  },
+  {
+   "card": "rampage/cursed_seal_sage_transformation",
+   "zh": "咒印·仙人化",
+   "ref": "Curse Mark level 2",
+   "scene": "curse mark level 2, gray skin, black sclera, hand-shaped wings on back, dark purple aura, menacing grin"
+  },
+  {
+   "card": "rampage/dance_of_the_bracken",
+   "zh": "早蕨之舞",
+   "ref": "Kimimaro's Dance of the Seedling Fern",
+   "scene": "forest of sharp white bone spikes erupting from the ground, bones, standing on bone spike, bone sword, dark sky"
+  },
+  {
+   "card": "rampage/earth_grudge_fear",
+   "zh": "地怨虞",
+   "ref": "Kakuzu's earth grudge threads",
+   "scene": "black threads and tendrils sprouting from stitched arms, stitches, masked creatures, tentacles, dark"
+  },
+  {
+   "card": "rampage/eight_gates_death_gate",
+   "zh": "八门遁甲·死门",
+   "ref": "Eight Gates, Gate of Death",
+   "scene": "blood red steam aura, red skin, burning, glowing white eyes, intense power, cracks in ground, punching, red smoke",
+   "eyes": "(white eyes:1.3), glowing eyes, no pupils"
+  },
+  {
+   "card": "rampage/eight_swords_style",
+   "zh": "八刀流",
+   "ref": "Killer Bee's eight swords style",
+   "scene": "holding many swords, swords in both hands, swords in mouth, dual wielding, sunglasses on head, dynamic slash"
+  },
+  {
+   "card": "rampage/eight_tails_sweep",
+   "zh": "八尾·八爪横扫",
+   "ref": "Eight-Tails Gyuki tentacles",
+   "scene": "giant octopus tentacles behind her, sweeping, ink splash, ocean waves, ox horns, powerful"
+  },
+  {
+   "card": "rampage/first_gate_opening",
+   "zh": "八门遁甲·开门",
+   "ref": "Eight Gates, Gate of Opening",
+   "scene": "green aura, energy bursting, veins, muscles tense, fighting stance, wind, dust, determined shout"
+  },
+  {
+   "card": "rampage/hard_work",
+   "zh": "刻苦努力",
+   "ref": "relentless training",
+   "scene": "training, sweat, bandaged hands, practicing spinning chakra ball, small rasengan in palm, training field, wooden posts, determined"
+  },
+  {
+   "card": "rampage/hidden_shadow_snake_hands",
+   "zh": "潜影蛇手",
+   "ref": "Orochimaru's Hidden Shadow Snake Hands",
+   "scene": "many snakes shooting out of sleeves, extended arm, purple snakes, hissing, fangs, sly smile, purple background"
+  },
+  {
+   "card": "rampage/hundred_healings_seal",
+   "zh": "百豪之印",
+   "ref": "Strength of a Hundred Seal",
+   "scene": "purple diamond mark on forehead, black line patterns spreading across body, glowing green chakra, healing, powerful aura"
+  },
+  {
+   "card": "rampage/isobu_shell",
+   "zh": "矶抚·龟甲",
+   "ref": "Three-Tails Isobu shell",
+   "scene": "giant spiky turtle shell behind her, coral, hexagonal shell pattern barrier, underwater, bubbles, blue water"
+  },
+  {
+   "card": "rampage/lava_release_red_dragon",
+   "zh": "熔遁·赤龙",
+   "ref": "Lava Release",
+   "scene": "dragon made of molten lava coiling around her, lava, magma, fire, embers, volcanic, red glow"
+  },
+  {
+   "card": "rampage/mystical_palm",
+   "zh": "掌仙术",
+   "ref": "Mystical Palm healing",
+   "scene": "glowing green healing chakra on both palms, healing light, gentle expression, green sparkles, soft light"
+  },
+  {
+   "card": "rampage/reaper_death_seal",
+   "zh": "尸鬼封尽",
+   "ref": "Reaper Death Seal",
+   "scene": "giant ghostly death god behind her, shinigami with knife in mouth, prayer beads, white hair, ghostly white, hand seal, sacrificial"
+  },
+  {
+   "card": "rampage/rub_rub_rub",
+   "zh": "搓搓搓",
+   "ref": "forming a Rasengan with clones",
+   "scene": "forming rasengan between both hands, spinning chakra, swirling blue energy, rubbing hands, clone helping, glowing blue",
+   "clones": true
+  },
+  {
+   "card": "rampage/sand_shield",
+   "zh": "砂之盾",
+   "ref": "Gaara's Shield of Sand",
+   "scene": "wall of sand rising automatically in front of her, sand dome, sand barrier blocking kunai, sand grains, desert, sunset"
+  },
+  {
+   "card": "rampage/steam_armor",
+   "zh": "沸遁·蒸汽铠",
+   "ref": "Boil Release steam armor",
+   "scene": "hot steam bursting from body, boiling steam, scalding vapor, red hot skin, steam clouds, intense"
+  },
+  {
+   "card": "rampage/tailed_beast_bomb",
+   "zh": "尾兽玉",
+   "ref": "Tailed Beast Bomb",
+   "scene": "dark purple black sphere of concentrated chakra in front of mouth, energy ball, swirling red and blue particles converging, beast aura"
+  },
+  {
+   "card": "rampage/white_snake_sage_mode",
+   "zh": "仙人模式·白蛇",
+   "ref": "White Snake Sage Mode",
+   "scene": "white snakes coiling around her, yellow snake eyes, purple eye markings, snake scales on skin, mysterious smile",
+   "eyes": "(yellow eyes:1.3), slit pupils, snake eyes"
+  },
+  {
+   "card": "tokens/rasengan",
+   "zh": "螺旋丸",
+   "ref": "Rasengan",
+   "scene": "holding rasengan in one hand, spinning blue sphere of chakra, swirling wind, glowing blue, thrusting forward"
+  },
+  {
+   "card": "tokens/shuriken_token",
+   "zh": "手里剑",
+   "ref": "shuriken throw",
+   "scene": "throwing shuriken, spinning throwing stars, motion trails, dynamic pose, blue sky"
+  }
+ ]
+}
