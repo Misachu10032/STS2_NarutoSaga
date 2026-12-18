@@ -1,0 +1,10 @@
+{
+ "card": "rampage/rub_rub_rub",
+ "note": "one girl straining to rub a rasengan",
+ "existing": [
+  "C_*.png"
+ ],
+ "scene": "upper body, solo, (rasengan between hands:1.4), hands cupped around glowing blue sphere, (rubbing hands:1.2), kneading, swirling blue chakra sphere, spinning, (effort:1.2), straining, clenched teeth, furrowed brow, (sweat:1.2), sweat drops, motion lines, speed lines around hands, wind, sparks, glowing blue light on face, dramatic lighting, detailed effects, dynamic lighting, vibrant colors, anime coloring",
+ "negative": "2girls, multiple girls, clones, twins, extra arms, extra hands, extra fingers, calm, smile",
+ "prefix": "Q"
+}

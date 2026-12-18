@@ -1,0 +1,10 @@
+{
+ "card": "tokens/shuriken_token",
+ "note": "just one shuriken",
+ "no_character": true,
+ "lora_strength": null,
+ "require": "no_humans",
+ "scene": "no humans, (shuriken:1.3), single four-pointed throwing star, ninja star, dark steel, sharp blades, ring hole in the center, metallic shine, gleam, edge highlight, centered, floating, spinning, motion lines, dark background, dramatic lighting, rim lighting, detailed effects, dynamic lighting, vibrant colors, anime coloring",
+ "negative": "watermark, 1girl, person, hands, hand, multiple shuriken, many shuriken, kunai, sword, cross, flower, realistic, photo",
+ "prefix": "Q"
+}

@@ -1,0 +1,11 @@
+{
+ "card": "rampage/hard_work",
+ "note": "hammering/forging a blue rasengan",
+ "existing": [
+  "C_*.png",
+  "D_*.png"
+ ],
+ "scene": "upper body, dynamic angle, (holding hammer:1.3), (swinging hammer:1.2), blacksmith, forging, (anvil:1.2), (glowing blue rasengan on anvil:1.3), swirling blue chakra sphere, (blue sparks:1.2), impact, sweat, bandaged hands, determined, clenched teeth, forge, workshop, warm orange light, blue glow, detailed effects, dynamic lighting, vibrant colors, anime coloring",
+ "negative": "2girls, multiple girls, sword",
+ "prefix": "Q"
+}

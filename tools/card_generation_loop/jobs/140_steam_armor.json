@@ -1,0 +1,16 @@
+{
+ "card": "rampage/steam_armor",
+ "note": "v2 + much more white steam",
+ "existing": [
+  "C_*.png"
+ ],
+ "init": "outputs/12_card_batch/rampage/steam_armor/_C_sketch1.png",
+ "denoise": [
+  0.35,
+  0.45
+ ],
+ "eyes": "(orange eyes:1.2), glowing eyes",
+ "scene": "upper body, crossed arms, serious, (white steam:1.4), (billowing steam clouds:1.3), steam rising from armor, steam venting from body, mist, vapor, boiling, hot, red orange smoke, embers, dark background, dramatic lighting, detailed effects, dynamic lighting, vibrant colors, anime coloring",
+ "negative": "2girls, multiple girls, blood",
+ "prefix": "Q"
+}

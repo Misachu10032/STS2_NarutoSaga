@@ -87,6 +87,59 @@ def call(path, data=None):
     return json.loads(urllib.request.urlopen(req).read())
 
 
+# --- shared GPU gate -------------------------------------------------------------
+# Every generate.py process (any agent, any terminal) goes through this before each image:
+# only ONE image is on the GPU at a time, the GPU must be cool enough before it starts,
+# and it rests after every image. Added after the PC shut down from overheating when
+# many agents kept the ComfyUI queue full nonstop.
+GPU_LOCK = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".gpu.lock")
+TEMP_PAUSE = 72      # do not start a new image at/above this (C)
+TEMP_RESUME = 65     # once paused, wait until the GPU is back down to this (C)
+COOLDOWN = 15        # seconds of rest after every image
+STALE_LOCK = 600     # a lock older than this (crashed process) is taken over
+
+
+def gpu_temp():
+    try:
+        out = os.popen("nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader").read()
+        return int(out.strip().splitlines()[0])
+    except Exception:
+        return None
+
+
+class GpuGate:
+    def __enter__(self):
+        while True:  # 1. one image at a time across all processes
+            try:
+                fd = os.open(GPU_LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                os.write(fd, f"{os.getpid()} {time.time()}".encode())
+                os.close(fd)
+                break
+            except FileExistsError:
+                try:
+                    if time.time() - os.path.getmtime(GPU_LOCK) > STALE_LOCK:
+                        os.remove(GPU_LOCK)
+                        continue
+                except OSError:
+                    pass
+                time.sleep(2)
+        t = gpu_temp()  # 2. wait until cool
+        if t is not None and t >= TEMP_PAUSE:
+            print(f"  GPU {t} C - cooling down to {TEMP_RESUME} C", flush=True)
+            while t is not None and t > TEMP_RESUME:
+                time.sleep(15)
+                t = gpu_temp()
+        return self
+
+    def __exit__(self, *exc):
+        time.sleep(COOLDOWN)  # 3. rest, still holding the lock so nobody else starts
+        try:
+            os.remove(GPU_LOCK)
+        except OSError:
+            pass
+        return False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("scene", nargs="?", default="looking at viewer, simple background")
@@ -112,12 +165,17 @@ def main():
     ap.add_argument("--lora-strength", type=float, nargs="+", default=[0.8],
                     help="LoRA strength (0.5 light .. 1.0 full). Several values cycle per image.")
     ap.add_argument("--trigger", default="knkchibi", help="trigger word added to the prompt when --lora is used")
+    ap.add_argument("--no-character", action="store_true",
+                    help="leave out the main character's tags (and the trigger word): scene-only images")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     global NEGATIVE
     if a.negative:
         NEGATIVE = f"{NEGATIVE}, {a.negative}"
-    prompt = f"{QUALITY}, {a.trigger + ', ' if a.lora else ''}{CHARACTER}, {a.scene}"
+    if a.no_character:
+        prompt = f"{QUALITY}, {a.scene}"
+    else:
+        prompt = f"{QUALITY}, {a.trigger + ', ' if a.lora else ''}{CHARACTER}, {a.scene}"
     client = str(uuid.uuid4())
     init = upload(a.init) if a.init else None
     ref = upload(a.ref) if a.ref else None
@@ -131,13 +189,14 @@ def main():
             add_lora(wf, a.lora, ls)
         if ref:
             add_ipadapter(wf, ref, rw, a.ref_type)
-        t0 = time.time()
-        pid = call("/prompt", {"prompt": wf, "client_id": client})["prompt_id"]
-        while True:
-            hist = call(f"/history/{pid}")
-            if pid in hist:
-                break
-            time.sleep(1)
+        with GpuGate():
+            t0 = time.time()
+            pid = call("/prompt", {"prompt": wf, "client_id": client})["prompt_id"]
+            while True:
+                hist = call(f"/history/{pid}")
+                if pid in hist:
+                    break
+                time.sleep(1)
         for node in hist[pid]["outputs"].values():
             for im in node.get("images", []):
                 q = f"/view?filename={im['filename']}&subfolder={im['subfolder']}&type={im['type']}"

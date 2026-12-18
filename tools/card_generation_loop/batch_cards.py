@@ -131,8 +131,12 @@ def main():
         for pi, (tag, frame) in enumerate(PASSES):
             if any(f.startswith(tag) for f in have):
                 continue  # this pass finished in an earlier run
-            frame = c.get("close" if tag == "A" else "wide", frame)
-            prompt = f"{QUALITY}, {TRIGGER}, {character}, {frame}, {c['scene']}, {STYLE}"
+            if c.get("no_character"):  # scene-only card art: no girl, no trigger, no default framing
+                frame = c.get("close" if tag == "A" else "wide")
+                prompt = f"{QUALITY}, {frame + ', ' if frame else ''}{c['scene']}, {STYLE}"
+            else:
+                frame = c.get("close" if tag == "A" else "wide", frame)
+                prompt = f"{QUALITY}, {TRIGGER}, {character}, {frame}, {c['scene']}, {STYLE}"
             neg = f"{NEGATIVE}, {EXTRA_NEG}" + (f", {c['neg']}" if c.get("neg") else "") \
                   + (", red eyes, red pupils" if c.get("eyes") else "")
             cool_down()

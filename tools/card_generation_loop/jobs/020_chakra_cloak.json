@@ -1,0 +1,15 @@
+{
+ "card": "rampage/chakra_cloak",
+ "note": "back view, whole aura in frame",
+ "existing": [
+  "C_*.png",
+  "D_*.png",
+  "E_*.png",
+  "F_*.png",
+  "G_*.png",
+  "H_*.png"
+ ],
+ "scene": "full body, (from behind:1.4), back, facing away, standing, wide shot, centered, (red orange chakra cloak:1.3), (huge fox-shaped aura:1.3), bubbling red chakra, chakra fox ears, (multiple chakra tails:1.2), glowing aura outline, entire aura in frame, dark background, red glow, dramatic lighting, rim lighting, detailed effects, dynamic lighting, vibrant colors, anime coloring",
+ "negative": "looking at viewer, face, facing viewer, looking back, 2girls, multiple girls, multiple views, cropped, fox, animal",
+ "prefix": "Q"
+}

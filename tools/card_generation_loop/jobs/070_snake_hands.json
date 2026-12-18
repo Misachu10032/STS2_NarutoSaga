@@ -1,0 +1,10 @@
+{
+ "card": "rampage/hidden_shadow_snake_hands",
+ "note": "her arm with two snakes coiled",
+ "existing": [
+  "C_*.png"
+ ],
+ "scene": "arm focus, close-up, outstretched arm, reaching towards viewer, foreshortening, (two snakes coiled around arm:1.4), 2 snakes, snakes wrapped around arm, purple snakes, snake heads near hand, hissing, fangs, glowing snake eyes, sly smile, blurry background, purple background, dark, dramatic lighting, rim lighting, detailed effects, dynamic lighting, vibrant colors, anime coloring",
+ "negative": "many snakes, three snakes, snake hair, 2girls, multiple girls, extra arms, extra fingers",
+ "prefix": "Q"
+}

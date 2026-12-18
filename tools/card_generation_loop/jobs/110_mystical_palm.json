@@ -1,0 +1,10 @@
+{
+ "card": "rampage/mystical_palm",
+ "note": "triangle hands + round green aura",
+ "existing": [
+  "C_*.png"
+ ],
+ "scene": "upper body, front view, looking at viewer, (hands forming a triangle:1.4), (triangle hands:1.2), hands in front of chest, thumbs and index fingers touching, palms facing viewer, (circular green aura:1.3), glowing green orb covering hands, green healing chakra, green light, sparkles, soft glow on face, gentle expression, concentrating, dark background, detailed effects, dynamic lighting, vibrant colors, anime coloring",
+ "negative": "2girls, multiple girls, extra fingers, bad hands, heart hands",
+ "prefix": "Q"
+}

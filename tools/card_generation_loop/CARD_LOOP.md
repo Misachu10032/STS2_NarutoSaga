@@ -49,7 +49,8 @@ Pick one, tell Claude which (e.g. "chidori B2"), and it gets cropped to 1000x760
  "wide":  "upper body, looking at viewer",        // optional: framing for the B images
  "eyes":  "(white eyes:1.4), byakugan",           // optional: replaces her red eyes
  "neg":   "extra things to avoid",                // optional
- "clones": true}                                  // optional: allow several copies of her
+ "clones": true,                                   // optional: allow several copies of her
+ "no_character": true}                            // optional: scene only - no girl/trigger/default framing (generate.py --no-character)
 ```
 - Use danbooru-style tags. `(tag:1.3)` = stronger, `(tag:0.7)` = weaker.
 - Use **jutsu/effect** words, not other characters' names (names make the model draw *them*).
@@ -69,3 +70,15 @@ Pick one, tell Claude which (e.g. "chidori B2"), and it gets cropped to 1000x760
 - Effects the model doesn't know well (sand orbiting the body, etc.) may need the
   **sketch + img2img** trick — see `tools\sketch_sand_front.py` and README.md.
 - Some images will have extra copies of her or odd hands; that's why there are 6 per card.
+
+## Job queue (preferred since 2026-12-17)
+
+One program drives the GPU; no AI agents, no AI image review.
+
+- **Start:** double-click `run_queue.bat` (starts ComfyUI if needed). Keeps running and waits for new jobs.
+- **Add work:** drop a JSON file into `jobs/pending/` (processed in filename order). Fields are documented at the top of `run_queue.py`; minimum is `card` + `scene`.
+- **Per job:** one image at a time through the GPU gate in `generate.py` (one image on the GPU, pause at 72 C until 65 C, 15 s rest after each image) -> WD14 tagger check (`tools/tag_check.py`) -> keep if it passes, else move to `<card>/_rejected/` -> until 6 pass or 12 were made.
+- **Result:** `<card folder>/_<prefix>_sheet.jpg` = passing images on top, rejected ones (with the tagger's reason) below. Job file moves to `jobs/done/`.
+- **Progress:** `jobs/status.txt` (current job, GPU temp) and `jobs/queue.log`.
+- **Tagger rules:** fails on 2girls / multiple_girls / 1boy / multiple_views / horns / blood / fishnets / nude / text / watermark, missing 1girl, or noise. Scene-only cards (`no_character`) forbid people instead. Per job: `extra_forbid`, `forbid`, `require`.
+- **Reuse:** `existing` (file globs) tag-checks images already in the card folder first and counts the passing ones.

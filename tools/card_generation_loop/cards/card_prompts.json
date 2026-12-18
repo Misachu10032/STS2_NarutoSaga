@@ -308,7 +308,7 @@
    "card": "rampage/cat_claw",
    "zh": "猫爪·鬼火",
    "ref": "Two-Tails Matatabi ghost fire",
-   "scene": "cat ears made of blue flame, blue fire claws, cat claws, blue ghost flames, cat tail of fire, pouncing, fangs"
+   "scene": "crouching, predator pose, about to pounce, claw pose, cat ears made of blue flame, (blue fire claws:1.3), (hands on fire, blue fire:1.2), blue ghost flames, (cat tail of blue fire:1.2), (glaring:1.2), sharp eyes, v-shaped eyebrows, slit pupils, glowing red eyes, evil grin, clenched teeth, fangs, shaded face, looking at viewer, dark background, blue fire lighting from below, dramatic lighting, high contrast, rim lighting"
   },
   {
    "card": "rampage/chakra_cloak",
@@ -320,13 +320,14 @@
    "card": "rampage/cursed_seal",
    "zh": "咒印",
    "ref": "Curse Mark of Heaven",
-   "scene": "black flame-shaped markings spreading over skin, curse mark on neck, dark aura, one eye glowing, painful expression, gripping neck"
+   "scene": "upper body, (from behind:1.5), back focus, facing away, nape, bare shoulders, shoulder blades, hand gripping own shoulder, (curse mark:1.3), (three black tomoe marks on nape:1.3), (black flame-shaped body markings spreading over shoulder and upper back:1.4), (black tattoo:1.3), black markings crawling outward, dark purple aura, purple glow, hair tied up, scarf pushed aside, dark background, dramatic lighting, rim lighting"
   },
   {
    "card": "rampage/cursed_seal_sage_transformation",
    "zh": "咒印·仙人化",
    "ref": "Curse Mark level 2",
-   "scene": "curse mark level 2, gray skin, black sclera, hand-shaped wings on back, dark purple aura, menacing grin"
+   "scene": "(serious:1.3), angry glare, frown, v-shaped eyebrows, (clenched teeth:1.2), (fangs:1.1), (black sclera:1.3), colored sclera, glowing yellow eyes, (slit pupils:1.2), (curse mark on face:1.4), (black flame tattoos spreading across cheeks and forehead:1.2), (gray skin:1.2), half of face dark gray, dark cross-shaped mark on nose bridge, feral, beast-like, wild messy hair floating, (dark purple aura:1.2), purple chakra flames around head, dark background, dramatic lighting, rim lighting, high contrast",
+   "close": "portrait, (face close-up:1.3), looking at viewer"
   },
   {
    "card": "rampage/dance_of_the_bracken",
@@ -338,7 +339,8 @@
    "card": "rampage/earth_grudge_fear",
    "zh": "地怨虞",
    "ref": "Kakuzu's earth grudge threads",
-   "scene": "black threads and tendrils sprouting from stitched arms, stitches, masked creatures, tentacles, dark"
+   "scene": "no humans, monster, hulking creature made entirely of (black tentacles:1.3), mass of writhing black threads, cracked white porcelain mask, (white mask:1.2), glowing green eyes behind mask, tendrils spreading outward, menacing, looming, green and red glow, sparks, forbidden jutsu, dark background, dramatic lighting, rim lighting",
+   "no_character": true
   },
   {
    "card": "rampage/eight_gates_death_gate",
