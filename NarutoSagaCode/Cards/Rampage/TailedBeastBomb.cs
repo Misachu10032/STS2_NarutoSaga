@@ -1,27 +1,34 @@
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
-using NarutoSaga.NarutoSagaCode.Bonds;
-using NarutoSaga.NarutoSagaCode.Powers;
+using NarutoSaga.NarutoSagaCode.Chakra;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Rampage;
-/// <summary>尾兽玉（九尾，先古，能力）：固有。每回合一次，返还「消耗 N 查克拉」的牌消耗的查克拉。</summary>
-public class TailedBeastBomb() : NarutoCard(2, CardType.Power, CardRarity.Ancient, TargetType.Self)
+/// <summary>
+/// 尾兽玉（九尾，稀有，攻击）：需要至少 5 点查克拉才能打出。消耗所有查克拉，对所有敌人造成 30（36）点伤害；
+/// 超过 5 点的部分，每点查克拉伤害 +8（+10）。
+/// </summary>
+public class TailedBeastBomb() : NarutoCard(3, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
 {
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Innate];
+    protected override int ChakraCost => DynamicVars["ChakraCost"].IntValue;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<TailedBeastBombPower>(1m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new DynamicVar("ChakraCost", 5m), new DamageVar(30m, ValueProp.Move), new DynamicVar("PerChakra", 8m)];
 
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
-        await CommonActions.ApplySelf<TailedBeastBombPower>(ctx, this);
+        if (!ChakraCmd.CanSpend(Owner, ChakraCost)) return;
+        var spent = await ChakraCmd.SpendAll(ctx, Owner);
+        var damage = DynamicVars.Damage.BaseValue + (spent - ChakraCost) * DynamicVars["PerChakra"].BaseValue;
+        await CommonActions.CardAttack(this, play, play.Target, damage, ValueProp.Move).Execute(ctx);
     }
 
-    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Damage.UpgradeValueBy(6m);
+        DynamicVars["PerChakra"].UpgradeValueBy(2m);
+    }
 }

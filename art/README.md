@@ -10,6 +10,7 @@
 | `cards/打击_strike.png` | 卡图 打击（1000×760） | `NarutoSaga/images/card_portraits/basic/strike.png` |
 | `cards/防御_defend.png` | 卡图 防御（1000×760） | `NarutoSaga/images/card_portraits/basic/defend.png` |
 | `cards/查克拉提炼_chakra_refine.png` | 卡图 查克拉提炼（1000×760） | `NarutoSaga/images/card_portraits/basic/chakra_refine.png` |
+| `cards/查克拉涌现_chakra_surge.png` | 卡图 查克拉涌现（1000×760） | `NarutoSaga/images/card_portraits/basic/chakra_surge.png` |
 | `cards/尾兽共鸣_tailed_beast_resonance.png` | 卡图 尾兽共鸣（1000×760） | `NarutoSaga/images/card_portraits/basic/tailed_beast_resonance.png` |
 | `cards/鲛肌_samehada.png` | 卡图 鲛肌（1000×760） | `NarutoSaga/images/card_portraits/rampage/samehada.png` |
 | `cards/樱花冲_cherry_blossom_impact.png` | 卡图 樱花冲（1000×760） | `NarutoSaga/images/card_portraits/general/cherry_blossom_impact.png` |

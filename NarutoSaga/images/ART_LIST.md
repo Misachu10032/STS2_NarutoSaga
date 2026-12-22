@@ -18,6 +18,7 @@
 | 文件 | 卡牌 | English | 类型 | 稀有度 |
 | --- | --- | --- | --- | --- |
 | `chakra_refine.png` | 查克拉提炼 | Chakra Refining | 技能 | Basic |
+| `chakra_surge.png` | 查克拉涌现 | Chakra Surge | 技能 | Ancient |
 | `defend.png` | 防御 | Defend | 技能 | Basic |
 | `strike.png` | 打击 | Strike | 攻击 | Basic |
 | `tailed_beast_resonance.png` | 尾兽共鸣 | Tailed Beast Resonance | 技能 | Basic |
@@ -51,7 +52,7 @@
 | `samehada.png` | 鲛肌 | Samehada | 攻击 | Uncommon |
 | `sand_shield.png` | 砂之盾 | Sand Shield | 技能 | Common |
 | `steam_armor.png` | 沸遁·蒸汽铠 | Boil Release: Steam Armor | 能力 | Uncommon |
-| `tailed_beast_bomb.png` | 尾兽玉 | Tailed Beast Bomb | 能力 | Ancient |
+| `tailed_beast_bomb.png` | 尾兽玉 | Tailed Beast Bomb | 攻击 | Rare |
 | `white_snake_sage_mode.png` | 仙人模式·白蛇 | Sage Mode: White Snake | 能力 | Rare |
 | `wind_release_rasenshuriken.png` | 风遁·螺旋手里剑 | Wind Release: Rasenshuriken | 攻击 | Uncommon |
 
@@ -70,7 +71,7 @@
 | `eternal_mangekyo_sharingan.png` | 永恒万花筒写轮眼 | Eternal Mangekyo Sharingan | 能力 | Rare |
 | `genjutsu_reversal.png` | 幻术·反噬 | Genjutsu Reversal | 攻击 | Uncommon |
 | `hidden_mist.png` | 雾隐之术 | Hidden Mist | 技能 | Uncommon |
-| `infinite_tsukuyomi.png` | 无限月读 | Infinite Tsukuyomi | 能力 | Rare |
+| `infinite_tsukuyomi.png` | 无限月读 | Infinite Tsukuyomi | 能力 | Ancient |
 | `izanami.png` | 伊邪那美 | Izanami | 技能 | Rare |
 | `jashin_ritual.png` | 死司凭血 | Jashin Ritual | 技能 | Rare |
 | `mangekyo_sharingan.png` | 万花筒写轮眼 | Mangekyo Sharingan | 技能 | Uncommon |
@@ -89,7 +90,7 @@
 | `dream_of_rain.png` | 雨隐之梦 | Dream of the Rain Village | 能力 | Rare |
 | `paper_dance.png` | 式纸之舞 | Dance of the Shikigami | 技能 | Common |
 | `power_of_bonds.png` | 羁绊之力 | Power of Bonds | 能力 | Rare |
-| `reverse_summoning.png` | 逆通灵之术 | Reverse Summoning | 能力 | Uncommon |
+| `reverse_summoning.png` | 逆通灵之术 | Reverse Summoning | 能力 | Uncommon（本版本已删除，下个版本加回） |
 | `shadow_clone_jutsu.png` | 影分身之术 | Shadow Clone Jutsu | 技能 | Rare |
 | `shogi_formation.png` | 将棋布局 | Shogi Formation | 技能 | Uncommon |
 | `shuriken.png` | 忍具补给 | Ninja Tool Supply | 技能 | Common |
@@ -166,7 +167,7 @@
 | 八门遁甲·开门 | Eight Gates: Gate of Opening | `flex_potion_power` |
 | 寄坏虫 | Parasitic Insects | `piercing_wail_power` |
 | 影首缚之术 | Shadow Neck Bind | `piercing_wail_power` |
-| 逆通灵之术 | Reverse Summoning | `retain_hand_power` |
+| 逆通灵之术（本版本已删除） | Reverse Summoning | `retain_hand_power` |
 | 将棋布局 | Shogi Formation | `retain_hand_power` |
 | 情报网 | Spy Network | `retain_hand_power` |
 

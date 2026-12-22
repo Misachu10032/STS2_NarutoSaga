@@ -14,8 +14,8 @@ using NarutoSaga.NarutoSagaCode.Genjutsu;
 using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Genjutsu;
-/// <summary>无限月读（宇智波斑·晓）：消耗 6（4）查克拉：获得 3 瞳力；此后幻术完全抵消攻击后不再清零，只在每回合结束时 -3。</summary>
-public class InfiniteTsukuyomi() : NarutoCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
+/// <summary>无限月读（宇智波斑·晓，先古）：消耗 6（4）查克拉：获得 3 瞳力；此后幻术完全抵消攻击后不再清零，只在每回合结束时 -3。</summary>
+public class InfiniteTsukuyomi() : NarutoCard(2, CardType.Power, CardRarity.Ancient, TargetType.Self)
 {
     public override Shinobi Shinobi => Shinobi.Madara;
     public override IReadOnlyList<Squad> Squads => [Squad.Akatsuki];

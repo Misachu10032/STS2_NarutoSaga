@@ -137,15 +137,8 @@ public abstract class NarutoCard(int cost, CardType type, CardRarity rarity, Tar
 
     protected override bool IsPlayable => base.IsPlayable && (ChakraCost <= 0 || !IsInCombat || ChakraCmd.CanSpend(Owner, ChakraCost));
 
-    /// <summary>Pay the chakra cost. Tailed Beast Bomb may give it back right away.</summary>
-    protected async Task<bool> SpendChakraCost(PlayerChoiceContext ctx)
-    {
-        var cost = ChakraCost;
-        if (!await ChakraCmd.Spend(ctx, Owner, cost)) return false;
-        if (Owner.Creature.GetPower<TailedBeastBombPower>() is { } bomb)
-            await bomb.AfterChakraCostPaid(ctx, Owner, cost);
-        return true;
-    }
+    /// <summary>Pay the chakra cost.</summary>
+    protected Task<bool> SpendChakraCost(PlayerChoiceContext ctx) => ChakraCmd.Spend(ctx, Owner, ChakraCost);
 
     protected Task GainChakra(PlayerChoiceContext ctx, int amount) => ChakraCmd.Gain(ctx, Owner, amount);
 
@@ -167,12 +160,8 @@ public abstract class NarutoCard(int cost, CardType type, CardRarity rarity, Tar
     protected Task LoseHp(PlayerChoiceContext ctx, decimal amount, CardPlay? play) =>
         CreatureCmd.Damage(ctx, Owner.Creature, amount, ValueProp.Unblockable | ValueProp.Unpowered | ValueProp.Move, this, play);
 
-    /// <summary>Heal the player; boosted by Power of Bonds when this card was brought by a bond.</summary>
-    protected Task HealSelf(decimal amount)
-    {
-        var bonus = Owner.Creature.GetPower<PowerOfBondsPower>()?.MultiplierFor(this) ?? 1m;
-        return CreatureCmd.Heal(Owner.Creature, Math.Floor(amount * bonus));
-    }
+    /// <summary>Heal the player.</summary>
+    protected Task HealSelf(decimal amount) => CreatureCmd.Heal(Owner.Creature, amount);
 
     // ---- Genjutsu helpers ----
 
