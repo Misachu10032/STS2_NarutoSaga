@@ -60,8 +60,8 @@
 | `NarutoSagaCode/` | 全部 C# 代码：角色、卡牌、遗物、能力，以及查克拉、幻术、羁绊三个机制 |
 | `NarutoSaga/localization/{zhs,eng}/` | 中英文文本 |
 | `NarutoSaga/images/` | 全部图片 |
-| `杀戮尖塔2 火影角色 Mod 设计案：无名人柱力.md` | 设计案 |
-| `火影Mod卡牌表_v13.xlsx` | 卡牌数值表 |
+| [`docs/杀戮尖塔2 火影角色 Mod 设计案：无名人柱力.md`](docs/) | 设计案 |
+| [`docs/火影Mod卡牌表_v13.xlsx`](docs/) | 卡牌数值表 |
 
 ## 贡献
 

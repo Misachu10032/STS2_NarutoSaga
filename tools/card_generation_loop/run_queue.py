@@ -20,6 +20,9 @@ Job fields (only "card" and "scene" are required):
   eyes            replaces "red eyes" in the character tags (and blocks red eyes)
   init            img2img start image (path relative to D:\image_generation, or absolute)
   denoise         list, cycled per image (img2img only), default [0.55]
+  mask            with init: mask image, WHITE = repaint, BLACK = keep pixel-exact (inpaint/outpaint).
+                  Outpaint/new content: denoise [1.0]; edits guided by the init: 0.5-0.8.
+  paste_back      with mask: copy the black area back from the init (default true)
   ref             IP-Adapter style reference image; ref_weight list (default [0.6]); ref_type
   lora_strength   number, or null for no LoRA (default 0.9)
   seed, w, h, steps, cfg     defaults: crc of card, 1216, 928, 28, 6.0
@@ -108,7 +111,7 @@ def build_prompts(job):
     return f"{G.QUALITY}, {trig}{character}, {job['scene']}", neg
 
 
-def generate_one(job, prompt, neg, init_name, ref_name, i, seed, out_dir):
+def generate_one(job, prompt, neg, init_name, ref_name, i, seed, out_dir, mask_name=None):
     dn_list = job.get("denoise", [0.55])
     rw_list = job.get("ref_weight", [0.6])
     dn = dn_list[i % len(dn_list)] if init_name else 1.0
@@ -121,6 +124,8 @@ def generate_one(job, prompt, neg, init_name, ref_name, i, seed, out_dir):
         G.add_lora(wf, LORA, ls)
     if ref_name:
         G.add_ipadapter(wf, ref_name, rw, job.get("ref_type", "style transfer"))
+    if mask_name and init_name:  # last, so Differential Diffusion wraps the LoRA/IP-Adapter model
+        G.add_mask(wf, mask_name, job.get("w", 1216), job.get("h", 928), job.get("paste_back", True))
     with G.GpuGate():
         t0 = time.time()
         pid = G.call("/prompt", {"prompt": wf, "client_id": str(uuid.uuid4())})["prompt_id"]
@@ -216,6 +221,7 @@ def run_job(path, model):
     prompt, neg = build_prompts(job)
     init_name = G.upload(abspath(job["init"])) if job.get("init") else None
     ref_name = G.upload(abspath(job["ref"])) if job.get("ref") else None
+    mask_name = G.upload(abspath(job["mask"])) if job.get("mask") else None
     seed0 = job.get("seed", zlib.crc32(card.encode()) % 1_000_000 + 500_000)
     while len(state["passed"]) < keep and state["tries"] < max_tries:
         i = state["tries"]
@@ -223,12 +229,13 @@ def run_job(path, model):
                f"GPU {G.gpu_temp()} C")
         wait_server()
         try:
-            fn, secs = generate_one(job, prompt, neg, init_name, ref_name, i, seed0 + i, out_dir)
+            fn, secs = generate_one(job, prompt, neg, init_name, ref_name, i, seed0 + i, out_dir, mask_name)
         except Exception as e:  # server restart etc.: log, back off, retry the same image
             log(f"{name}: generation failed ({e}); retrying in 30 s")
             time.sleep(30)
             init_name = G.upload(abspath(job["init"])) if job.get("init") else None
             ref_name = G.upload(abspath(job["ref"])) if job.get("ref") else None
+            mask_name = G.upload(abspath(job["mask"])) if job.get("mask") else None
             continue
         state["tries"] += 1
         r = T.check(model, fn, forbid, require, job.get("thresh", T.THRESH))

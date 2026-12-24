@@ -41,6 +41,29 @@ def workflow(prompt, w, h, seed, steps, cfg, init=None, denoise=1.0, batch=1):
     return wf
 
 
+def add_mask(wf, mask, w, h, paste_back=True):
+    """Masked img2img / inpaint / outpaint. Needs an init image.
+    `mask` = uploaded image name; WHITE = repaint, BLACK = keep (grey/blurred edges = soft blend).
+    Only the white area is sampled (SetLatentNoiseMask + Differential Diffusion for soft edges), and with
+    paste_back the black area is copied back pixel-exact from the init after decoding.
+    For outpainting use denoise 1.0 so the new area is drawn from scratch (it still sees the kept area)."""
+    wf["40"] = {"class_type": "LoadImage", "inputs": {"image": mask}}
+    wf["41"] = {"class_type": "ImageScale", "inputs": {"image": ["40", 0], "upscale_method": "bilinear",
+                                                       "width": w, "height": h, "crop": "center"}}
+    wf["42"] = {"class_type": "ImageToMask", "inputs": {"image": ["41", 0], "channel": "red"}}
+    wf["43"] = {"class_type": "SetLatentNoiseMask", "inputs": {"samples": wf["3"]["inputs"]["latent_image"],
+                                                               "mask": ["42", 0]}}
+    wf["3"]["inputs"]["latent_image"] = ["43", 0]
+    wf["44"] = {"class_type": "DifferentialDiffusion", "inputs": {"model": wf["3"]["inputs"]["model"]}}
+    wf["3"]["inputs"]["model"] = ["44", 0]
+    if paste_back:
+        wf["45"] = {"class_type": "ImageCompositeMasked", "inputs": {
+            "destination": ["11", 0], "source": ["8", 0], "x": 0, "y": 0, "resize_source": False,
+            "mask": ["42", 0]}}
+        wf["9"]["inputs"]["images"] = ["45", 0]
+    return wf
+
+
 IPA_FILE = "noobIPAMARK1_mark1.safetensors"
 CLIP_VISION = "CLIP-ViT-bigG-14-laion2B-39B-b160k.safetensors"
 
@@ -154,6 +177,7 @@ def main():
     ap.add_argument("--init", help="img2img: start from this image file")
     ap.add_argument("--denoise", type=float, nargs="+", default=[0.55],
                     help="img2img strength (0.3 subtle .. 0.8 loose). Several values cycle per image.")
+    ap.add_argument("--mask", help="with --init: white = repaint, black = keep (inpaint/outpaint)")
     ap.add_argument("--ref", help="IP-Adapter: copy the style/look of this image (pose stays free)")
     ap.add_argument("--ref-weight", type=float, nargs="+", default=[0.8],
                     help="IP-Adapter strength (0.5 light .. 1.0 strong). Several values cycle per image.")
@@ -179,6 +203,7 @@ def main():
     client = str(uuid.uuid4())
     init = upload(a.init) if a.init else None
     ref = upload(a.ref) if a.ref else None
+    mask = upload(a.mask) if (a.mask and init) else None
     for i in range(a.n):
         seed = a.seed + i if a.seed is not None else random.randint(0, 2**31)
         dn = a.denoise[i % len(a.denoise)] if init else 1.0
@@ -189,6 +214,8 @@ def main():
             add_lora(wf, a.lora, ls)
         if ref:
             add_ipadapter(wf, ref, rw, a.ref_type)
+        if mask:  # last, so Differential Diffusion wraps the LoRA/IP-Adapter model
+            add_mask(wf, mask, a.w, a.h)
         with GpuGate():
             t0 = time.time()
             pid = call("/prompt", {"prompt": wf, "client_id": client})["prompt_id"]

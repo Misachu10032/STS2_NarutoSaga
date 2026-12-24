@@ -60,8 +60,8 @@ Build against the Steam **release** branch. A build made against the beta may no
 | `NarutoSagaCode/` | All C# code: character, cards, relics, powers, and the Chakra, Genjutsu and Bond mechanics |
 | `NarutoSaga/localization/{zhs,eng}/` | Chinese and English text |
 | `NarutoSaga/images/` | All images |
-| `杀戮尖塔2 火影角色 Mod 设计案：无名人柱力.md` | Design document (Chinese) |
-| `火影Mod卡牌表_v13.xlsx` | Card numbers sheet (Chinese) |
+| [`docs/杀戮尖塔2 火影角色 Mod 设计案：无名人柱力.md`](docs/) | Design document (Chinese) |
+| [`docs/火影Mod卡牌表_v13.xlsx`](docs/) | Card numbers sheet (Chinese) |
 
 ## Contributing
 
