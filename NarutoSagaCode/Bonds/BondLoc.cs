@@ -11,6 +11,17 @@ public static class BondLoc
 
     public static LocString TipTitle => new(Tips, "NARUTOSAGA-BOND.title");
 
+    public static string ShinobiName(Shinobi shinobi) =>
+        new LocString(Tips, $"NARUTOSAGA-SHINOBI_{shinobi.ToString().ToUpperInvariant()}.title").GetFormattedText();
+
+    /// <summary>Bond tip title with the card's character, e.g. "羁绊 · 鸣人".</summary>
+    public static LocString TitleFor(Shinobi shinobi)
+    {
+        var loc = new LocString(Tips, "NARUTOSAGA-BOND.titleWithShinobi");
+        loc.Add("Shinobi", ShinobiName(shinobi));
+        return loc;
+    }
+
     public static string SquadName(Squad squad) =>
         new LocString(Tips, $"NARUTOSAGA-SQUAD_{squad.ToString().ToUpperInvariant()}.title").GetFormattedText();
 

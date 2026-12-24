@@ -95,19 +95,8 @@ public abstract class NarutoCard(int cost, CardType type, CardRarity rarity, Tar
     {
         if (!BondRules.CanBond(this)) yield break;
 
-        var description = BondLoc.SquadLine(Squads);
-        var holder = BondHolder;
-        var owner = IsMutable ? _owner : null;
-        if (holder is { BondId: not 0 } && owner != null)
-        {
-            var group = BondRules.GetGroup(owner, holder.BondId);
-            if (group.Count > 0)
-            {
-                var partners = group.Where(c => c != holder).Select(c => c.Title).ToList();
-                description += "\n" + BondLoc.BondLine(holder.Bond, partners);
-            }
-        }
-        yield return new HoverTip(BondLoc.TipTitle, description);
+        // 羁绊 · <character> / 小队：<squads>
+        yield return new HoverTip(BondLoc.TitleFor(Shinobi), BondLoc.SquadLine(Squads));
     }
 
     // ---- Tailed Beast Chakra helpers ----
