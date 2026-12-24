@@ -71,9 +71,9 @@
 | `demonic_ice_mirrors.png` | 魔镜冰晶 | Demonic Ice Mirrors | 技能 | Uncommon |
 | `demonic_illusion_hell_viewing.png` | 魔幻·奈落见之术 | Demonic Illusion: Hell Viewing | 能力 | Rare |
 | `eternal_mangekyo_sharingan.png` | 永恒万花筒写轮眼 | Eternal Mangekyo Sharingan | 能力 | Rare |
-| `genjutsu_reversal.png` | 幻术·反噬 | Genjutsu Reversal | 攻击 | Uncommon |
+| `genjutsu_reversal.png` | 天照（原幻术·反噬） | Amaterasu | 攻击 | Uncommon |
 | `hidden_mist.png` | 雾隐之术 | Hidden Mist | 技能 | Uncommon |
-| `infinite_tsukuyomi.png` | 无限月读 | Infinite Tsukuyomi | 能力 | Ancient（应为 606×852 竖版，现在还是 1000×760） |
+| `infinite_tsukuyomi.png` | 无限月读 | Infinite Tsukuyomi | 能力 | Ancient（606×852 竖版，月亮） |
 | `izanami.png` | 伊邪那美 | Izanami | 技能 | Rare |
 | `jashin_ritual.png` | 死司凭血 | Jashin Ritual | 技能 | Rare |
 | `mangekyo_sharingan.png` | 万花筒写轮眼 | Mangekyo Sharingan | 技能 | Uncommon |

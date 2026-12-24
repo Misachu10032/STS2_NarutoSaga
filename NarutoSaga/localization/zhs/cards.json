@@ -65,7 +65,7 @@
   "NARUTOSAGA-MIND_BODY_DISTURBANCE.description": "施加{Genjutsu:diff()}层[gold]幻术[/gold]。本回合你不能再打出攻击牌。",
   "NARUTOSAGA-TREE_BIND_DEATH.title": "魔幻·树缚杀",
   "NARUTOSAGA-TREE_BIND_DEATH.description": "造成{Damage:diff()}点伤害；目标每有 1 层[gold]幻术[/gold]，伤害 +1（不消耗幻术）。",
-  "NARUTOSAGA-GENJUTSU_REVERSAL.title": "幻术·反噬",
+  "NARUTOSAGA-GENJUTSU_REVERSAL.title": "天照",
   "NARUTOSAGA-GENJUTSU_REVERSAL.description": "造成目标[gold]幻术[/gold]层数 ×{Multiplier:diff()}的伤害（不消耗幻术）。",
   "NARUTOSAGA-HIDDEN_MIST.title": "雾隐之术",
   "NARUTOSAGA-HIDDEN_MIST.description": "对所有敌人施加{Genjutsu:diff()}层[gold]幻术[/gold]；下一张攻击牌伤害 +{VigorPower:diff()}（获得[gold]活力[/gold]）。",

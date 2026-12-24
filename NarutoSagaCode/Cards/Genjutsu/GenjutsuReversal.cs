@@ -14,7 +14,7 @@ using NarutoSaga.NarutoSagaCode.Genjutsu;
 using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Genjutsu;
-/// <summary>幻术·反噬（鼬·晓）：造成目标幻术层数 ×2（×3）的伤害（不消耗幻术）。</summary>
+/// <summary>天照（原名幻术·反噬；鼬·晓）：造成目标幻术层数 ×2（×3）的伤害（不消耗幻术）。</summary>
 public class GenjutsuReversal() : NarutoCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     public override Shinobi Shinobi => Shinobi.Itachi;
