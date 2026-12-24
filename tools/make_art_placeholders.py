@@ -154,7 +154,7 @@ powers_loc = load_loc("powers.json")
 powers = []
 # Powers that show a base-game icon (same effect as a vanilla power); no placeholder, nothing to draw.
 VANILLA_ICON = {
-    "ParasiticInsectsPower": "piercing_wail_power", "ShadowNeckBindPower": "piercing_wail_power",
+    "ParasiticInsectsPower": "piercing_wail_power", "ShadowImitationPower": "piercing_wail_power",
     "FirstGateOpeningPower": "flex_potion_power", "ShadowClonePower": "duplication_power",
     "SageModePower": "echo_form_power",
     "ReverseSummoningPower": "retain_hand_power", "ShogiFormationPower": "retain_hand_power",

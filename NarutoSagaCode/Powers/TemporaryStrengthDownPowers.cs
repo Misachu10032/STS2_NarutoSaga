@@ -1,3 +1,4 @@
+using NarutoSaga.NarutoSagaCode.Cards.Genjutsu;
 using NarutoSaga.NarutoSagaCode.Cards.Rampage;
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Models;
@@ -32,10 +33,10 @@ public sealed class FirstGateOpeningPower : TemporaryStrengthPower, ICustomPower
     public string? CustomBigBetaIconPath => null;
 }
 
-/// <summary>影首缚之术：使一名敌人本回合失去力量.</summary>
-public sealed class ShadowNeckBindPower : TemporaryStrengthPower, ICustomPower
+/// <summary>影子模仿术：使一名敌人本回合失去力量（原影首缚之术的效果，影首缚之术本版本暂时删除）.</summary>
+public sealed class ShadowImitationPower : TemporaryStrengthPower, ICustomPower
 {
-    public override AbstractModel OriginModel => ModelDb.Card<ShadowNeckBind>();
+    public override AbstractModel OriginModel => ModelDb.Card<ShadowImitation>();
     protected override bool IsPositive => false;
 
     public string? CustomPackedIconPath =>

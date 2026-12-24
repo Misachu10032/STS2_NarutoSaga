@@ -14,7 +14,10 @@ using NarutoSaga.NarutoSagaCode.Genjutsu;
 using NarutoSaga.NarutoSagaCode.Powers;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Genjutsu;
-/// <summary>影子模仿术（鹿丸·第十班）：施加 1（2）虚弱；若目标意图为攻击，再施加 3 幻术。消耗。</summary>
+/// <summary>
+/// 影子模仿术（鹿丸·第十班）：消耗 1 查克拉，施加 1（2）虚弱，目标本回合失去 3 力量，再施加 2（4）幻术。消耗。
+/// Took over Shadow Neck Bind's temporary Strength loss; Shadow Neck Bind is out for now.
+/// </summary>
 public class ShadowImitation() : NarutoCard(0, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy)
 {
     public override Shinobi Shinobi => Shinobi.Shikamaru;
@@ -22,16 +25,37 @@ public class ShadowImitation() : NarutoCard(0, CardType.Skill, CardRarity.Common
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<WeakPower>(1m), new DynamicVar("Genjutsu", 3m)];
-    protected override IEnumerable<IHoverTip> CardHoverTips => [HoverTipFactory.FromPower<WeakPower>(), HoverTipFactory.FromPower<GenjutsuPower>()];
+    protected override int ChakraCost => 1;
+
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+    [
+        new DynamicVar("ChakraCost", 1m),
+        new PowerVar<WeakPower>(1m),
+        new DynamicVar("StrengthLoss", 3m),
+        new DynamicVar("Genjutsu", 2m),
+    ];
+
+    protected override IEnumerable<IHoverTip> CardHoverTips =>
+    [
+        HoverTipFactory.FromPower<WeakPower>(),
+        HoverTipFactory.FromPower<StrengthPower>(),
+        HoverTipFactory.FromPower<GenjutsuPower>(),
+    ];
 
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
         if (play.Target is not { IsAlive: true } target) return;
-        var intendsToAttack = target.Monster?.IntendsToAttack ?? false;
+        if (!await SpendChakraCost(ctx)) return;
         await CommonActions.Apply<WeakPower>(ctx, target, this);
-        if (intendsToAttack) await ApplyGenjutsu(ctx, target, DynamicVars["Genjutsu"].BaseValue);
+        if (target.IsAlive)
+            await PowerCmd.Apply<ShadowImitationPower>(ctx, target, DynamicVars["StrengthLoss"].BaseValue, Owner.Creature, this);
+        if (target.IsAlive)
+            await ApplyGenjutsu(ctx, target, DynamicVars["Genjutsu"].BaseValue);
     }
 
-    protected override void OnUpgrade() => DynamicVars.Weak.UpgradeValueBy(1m);
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Weak.UpgradeValueBy(1m);
+        DynamicVars["Genjutsu"].UpgradeValueBy(2m);
+    }
 }

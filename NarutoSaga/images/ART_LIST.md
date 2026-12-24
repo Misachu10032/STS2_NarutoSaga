@@ -13,12 +13,14 @@
 
 画面会被卡框裁掉一部分边缘，重要内容放中间。
 
+**先古（Ancient）卡例外：606×852 竖版**，铺满整张卡（原版 break.png 等都是这个尺寸，游戏用单独的 AncientPortrait 槽位显示）。目前是查克拉涌现、无限月读。
+
 ### 基础（`card_portraits/basic/`，4 张）
 
 | 文件 | 卡牌 | English | 类型 | 稀有度 |
 | --- | --- | --- | --- | --- |
 | `chakra_refine.png` | 查克拉提炼 | Chakra Refining | 技能 | Basic |
-| `chakra_surge.png` | 查克拉涌现 | Chakra Surge | 技能 | Ancient |
+| `chakra_surge.png` | 查克拉涌现 | Chakra Surge | 技能 | Ancient（606×852 竖版） |
 | `defend.png` | 防御 | Defend | 技能 | Basic |
 | `strike.png` | 打击 | Strike | 攻击 | Basic |
 | `tailed_beast_resonance.png` | 尾兽共鸣 | Tailed Beast Resonance | 技能 | Basic |
@@ -71,13 +73,13 @@
 | `eternal_mangekyo_sharingan.png` | 永恒万花筒写轮眼 | Eternal Mangekyo Sharingan | 能力 | Rare |
 | `genjutsu_reversal.png` | 幻术·反噬 | Genjutsu Reversal | 攻击 | Uncommon |
 | `hidden_mist.png` | 雾隐之术 | Hidden Mist | 技能 | Uncommon |
-| `infinite_tsukuyomi.png` | 无限月读 | Infinite Tsukuyomi | 能力 | Ancient |
+| `infinite_tsukuyomi.png` | 无限月读 | Infinite Tsukuyomi | 能力 | Ancient（应为 606×852 竖版，现在还是 1000×760） |
 | `izanami.png` | 伊邪那美 | Izanami | 技能 | Rare |
 | `jashin_ritual.png` | 死司凭血 | Jashin Ritual | 技能 | Rare |
 | `mangekyo_sharingan.png` | 万花筒写轮眼 | Mangekyo Sharingan | 技能 | Uncommon |
 | `mind_body_disturbance.png` | 心乱身之术 | Mind Body Disturbance | 技能 | Uncommon |
 | `rinnegan_insight.png` | 轮回眼·洞察 | Rinnegan: Insight | 技能 | Uncommon |
-| `shadow_imitation.png` | 影子模仿术 | Shadow Imitation | 技能 | Common |
+| `shadow_imitation.png` | 影子模仿术 | Shadow Imitation | 技能 | Common（卡图用的是影首缚之术那张） |
 | `sharingan_genjutsu.png` | 写轮眼·幻术 | Sharingan Genjutsu | 技能 | Common |
 | `silent_killing.png` | 无声杀人术 | Silent Killing | 攻击 | Common |
 | `tree_bind_death.png` | 魔幻·树缚杀 | Demonic Illusion: Tree Bind Death | 攻击 | Common |
@@ -117,7 +119,7 @@
 | `sage_mode.png` | 仙人模式 | Sage Mode | 能力 | Rare |
 | `sand_armor.png` | 砂之铠 | Armor of Sand | 技能 | Uncommon |
 | `sand_coffin.png` | 砂缚柩 | Sand Coffin | 攻击 | Uncommon |
-| `shadow_neck_bind.png` | 影首缚之术 | Shadow Neck Bind | 技能 | Uncommon |
+| `shadow_neck_bind.png` | 影首缚之术 | Shadow Neck Bind | 技能 | Uncommon（本版本已删除，卡图保留） |
 | `wind_scythe.png` | 风遁·镰鼬之术 | Wind Release: Sickle Weasel | 攻击 | Common |
 | `wood_dragon.png` | 木遁·木龙之术 | Wood Release: Wood Dragon | 攻击 | Uncommon |
 
@@ -166,7 +168,7 @@
 | 仙人模式 | Sage Mode | `echo_form_power` |
 | 八门遁甲·开门 | Eight Gates: Gate of Opening | `flex_potion_power` |
 | 寄坏虫 | Parasitic Insects | `piercing_wail_power` |
-| 影首缚之术 | Shadow Neck Bind | `piercing_wail_power` |
+| 影子模仿术（原影首缚之术的减力量） | Shadow Imitation | `piercing_wail_power` |
 | 逆通灵之术（本版本已删除） | Reverse Summoning | `retain_hand_power` |
 | 将棋布局 | Shogi Formation | `retain_hand_power` |
 | 情报网 | Spy Network | `retain_hand_power` |
