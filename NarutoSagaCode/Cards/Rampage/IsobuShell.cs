@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Rampage;
 
-/// <summary>矶抚·龟甲（三尾）：获得 11（14）格挡。保留。这张牌每在手里保留一回合，格挡 +2。3 尾：改为每保留一回合格挡 +4。</summary>
+/// <summary>矶抚·龟甲（三尾）：获得 11（14）格挡。保留。这张牌每在手里保留一回合，格挡 +2，打出后重置。3 尾：改为每保留一回合格挡 +4。</summary>
 public class IsobuShell() : NarutoCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     private decimal _retainBonus;
@@ -30,6 +30,15 @@ public class IsobuShell() : NarutoCard(2, CardType.Skill, CardRarity.Uncommon, T
         _retainBonus += bonus;
         DynamicVars.Block.BaseValue += bonus;
         return Task.CompletedTask;
+    }
+
+    /// <summary>Back to the printed Block once played. When it is played twice in a row, both plays keep the bonus.</summary>
+    public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    {
+        await base.AfterCardPlayed(choiceContext, cardPlay);
+        if (cardPlay.Card != this || !cardPlay.IsLastInSeries) return;
+        DynamicVars.Block.BaseValue -= _retainBonus;
+        _retainBonus = 0m;
     }
 
     protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3m);

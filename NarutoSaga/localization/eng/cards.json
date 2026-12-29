@@ -160,7 +160,7 @@
   "NARUTOSAGA-EIGHT_TAILS_SWEEP.title": "Eight Tails: Tentacle Sweep",
   "NARUTOSAGA-EIGHT_TAILS_SWEEP.description": "Deal {Damage:diff()} damage to ALL enemies.\n[gold]8 Tails:[/gold] Do it twice.",
   "NARUTOSAGA-ISOBU_SHELL.title": "Isobu: Shell",
-  "NARUTOSAGA-ISOBU_SHELL.description": "Gain {Block:diff()} [gold]Block[/gold].\nEach turn this is [gold]Retained[/gold], it gains {RetainBonus} Block.\n[gold]3 Tails:[/gold] {ThreeTailsBonus} instead.",
+  "NARUTOSAGA-ISOBU_SHELL.description": "Gain {Block:diff()} [gold]Block[/gold].\nEach turn this is [gold]Retained[/gold], it gains {RetainBonus} Block. Resets when played.\n[gold]3 Tails:[/gold] {ThreeTailsBonus} instead.",
   "NARUTOSAGA-RUB_RUB_RUB.title": "Rub Rub Rub",
   "NARUTOSAGA-RUB_RUB_RUB.description": "[gold]Rub[/gold] a [gold]Rasengan[/gold] X{IfUpgraded:show:+1|} times.",
   "NARUTOSAGA-CHOMEI_SCALE_POWDER.title": "Chomei: Scale Powder Concealment",

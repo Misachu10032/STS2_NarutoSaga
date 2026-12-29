@@ -160,7 +160,7 @@
   "NARUTOSAGA-EIGHT_TAILS_SWEEP.title": "八尾·八爪横扫",
   "NARUTOSAGA-EIGHT_TAILS_SWEEP.description": "对所有敌人造成{Damage:diff()}点伤害。\n[gold]8 尾：[/gold]打出 2 次。",
   "NARUTOSAGA-ISOBU_SHELL.title": "矶抚·龟甲",
-  "NARUTOSAGA-ISOBU_SHELL.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n每在手里[gold]保留[/gold]一回合，格挡 +{RetainBonus}。\n[gold]3 尾：[/gold]改为 +{ThreeTailsBonus}。",
+  "NARUTOSAGA-ISOBU_SHELL.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n每在手里[gold]保留[/gold]一回合，格挡 +{RetainBonus}，打出后重置。\n[gold]3 尾：[/gold]改为 +{ThreeTailsBonus}。",
   "NARUTOSAGA-RUB_RUB_RUB.title": "搓搓搓",
   "NARUTOSAGA-RUB_RUB_RUB.description": "[gold]搓[/gold] X{IfUpgraded:show:+1|} 次[gold]螺旋丸[/gold]。",
   "NARUTOSAGA-CHOMEI_SCALE_POWDER.title": "重明·鳞粉隐遁",

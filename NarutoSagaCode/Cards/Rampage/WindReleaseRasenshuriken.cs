@@ -12,13 +12,13 @@ using NarutoSaga.NarutoSagaCode.Powers;
 using NarutoSaga.NarutoSagaCode.RasenganRub;
 
 namespace NarutoSaga.NarutoSagaCode.Cards.Rampage;
-/// <summary>风遁·螺旋手里剑（鸣人·第七班）：搓 1 次螺旋丸，并使螺旋丸的单次伤害 +5。费用 2（1）。</summary>
+/// <summary>风遁·螺旋手里剑（鸣人·第七班）：搓 1 次螺旋丸，并使螺旋丸的单次伤害 +4。费用 2（1）。</summary>
 public class WindReleaseRasenshuriken() : NarutoCard(2, CardType.Attack, CardRarity.Uncommon, TargetType.Self)
 {
     public override Shinobi Shinobi => Shinobi.Naruto;
     public override IReadOnlyList<Squad> Squads => [Squad.Team7];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Rub", 1m), new DynamicVar("Bonus", 5m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Rub", 1m), new DynamicVar("Bonus", 4m)];
     protected override IEnumerable<IHoverTip> CardHoverTips => RasenganCmd.HoverTips;
 
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
