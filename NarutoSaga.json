@@ -3,7 +3,7 @@
   "name": "Naruto Saga: The Nameless Jinchuriki",
   "author": "John Z",
   "description": "Adds the Nameless Jinchuriki, a shinobi without a village carrying chakra from all nine tailed beasts. Bonds, Tailed Beast Chakra and Genjutsu.",
-  "version": "v0.1.1",
+  "version": "v0.1.2",
   "min_game_version": "0.111.0",
   "has_pck": true,
   "has_dll": true,

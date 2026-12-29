@@ -51,7 +51,7 @@ public static class BondRules
     };
 
     /// <summary>Cross-squad pairs: mentor (Konoha), partner (Rogue) and jinchuriki partner (Neutral).</summary>
-    private static readonly (Shinobi A, Shinobi B, BondKind Kind)[] SpecialPairs =
+    public static readonly IReadOnlyList<(Shinobi A, Shinobi B, BondKind Kind)> SpecialPairs =
     [
         (Shinobi.Jiraiya, Shinobi.Naruto, BondKind.Mentor),
         (Shinobi.Kakashi, Shinobi.Sasuke, BondKind.Mentor),
@@ -78,6 +78,7 @@ public static class BondRules
         // Rampage
         typeof(HiddenShadowSnakeHands), typeof(FirstGateOpening), typeof(WindReleaseRasenshuriken), typeof(HardWork),
         typeof(BigBallRasengan), typeof(Samehada), typeof(DanceOfTheBracken), typeof(EightSwordsStyle),
+        typeof(WhiteSnakeSageMode), typeof(HundredHealingsSeal), typeof(BiteMe),
         // Genjutsu
         typeof(CrowGenjutsu), typeof(SharinganGenjutsu), typeof(DemonicIllusionHellViewing),
         typeof(TreeBindDeath), typeof(GenjutsuReversal), typeof(HiddenMist),
@@ -143,6 +144,7 @@ public static class BondRules
     public static BondOption? PairOption(NarutoCard a, NarutoCard b, Faction factionLock)
     {
         if (a == b || a.BondId != 0 || b.BondId != 0 || !CanBond(a) || !CanBond(b)) return null;
+        if (a.Shinobi == b.Shinobi) return null; // two cards of one character never bond
 
         foreach (var (x, y, kind) in SpecialPairs)
         {
@@ -175,6 +177,13 @@ public static class BondRules
 
     public static bool HasAnyPairOption(Player player) => DeckCards(player).Any(c => PairOptions(player, c).Any());
 
+    /// <summary>
+    /// Whether a card may be part of a trio of this squad. Like every bond, only <see cref="BondableCards"/> count.
+    /// The bond list uses this too, so it always matches.
+    /// </summary>
+    public static bool CanCompleteTrio(NarutoCard card, Squad squad) =>
+        CanBond(card) && card.Squads.Contains(squad) && TrioMembers.TryGetValue(squad, out var trio) && trio.Contains(card.Shinobi);
+
     /// <summary>Cards that could complete a trio with the pair bond containing <paramref name="member"/>.</summary>
     public static IEnumerable<NarutoCard> TrioCandidates(Player player, NarutoCard member)
     {
@@ -185,8 +194,8 @@ public static class BondRules
 
         foreach (var card in DeckCards(player))
         {
-            if (card.BondId != 0 || !card.Squads.Contains(member.BondSquad)) continue;
-            if (!trio.Contains(card.Shinobi) || group.Any(g => g.Shinobi == card.Shinobi)) continue;
+            if (card.BondId != 0 || !CanCompleteTrio(card, member.BondSquad)) continue;
+            if (group.Any(g => g.Shinobi == card.Shinobi)) continue;
             yield return card;
         }
     }

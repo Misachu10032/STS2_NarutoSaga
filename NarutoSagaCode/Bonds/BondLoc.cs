@@ -43,6 +43,12 @@ public static class BondLoc
         return loc.GetFormattedText();
     }
 
+    public static string FactionName(Faction faction) =>
+        new LocString(Tips, $"NARUTOSAGA-FACTION_{faction.ToString().ToUpperInvariant()}.title").GetFormattedText();
+
+    /// <summary>Text of the bond list in the deck screen, e.g. "button", "hint", "statusReady".</summary>
+    public static string List(string key) => new LocString(Tips, $"NARUTOSAGA-BOND_LIST.{key}").GetFormattedText();
+
     public static LocString SelectFirst => new(Selection, "NARUTOSAGA-BOND_SELECT_FIRST");
     public static LocString SelectPartner => new(Selection, "NARUTOSAGA-BOND_SELECT_PARTNER");
     public static LocString SelectThird => new(Selection, "NARUTOSAGA-BOND_SELECT_THIRD");

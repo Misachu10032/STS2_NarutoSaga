@@ -32,7 +32,7 @@ public enum Faction
 
 /// <summary>
 /// 羁绊类型. Stored as an int on deck cards.
-/// Pair: two cards of the same squad. Mentor/Partner/JinchurikiPartner: the specified cross-squad pairs.
+/// Pair: two cards of the same squad, of different characters. Mentor/Partner/JinchurikiPartner: the specified cross-squad pairs.
 /// Trio: an upgraded Pair plus a third trio member.
 /// </summary>
 public enum BondKind
