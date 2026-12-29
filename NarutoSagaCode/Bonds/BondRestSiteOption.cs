@@ -2,6 +2,7 @@ using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Localization;
+using NarutoSaga.NarutoSagaCode.Core;
 
 namespace NarutoSaga.NarutoSagaCode.Bonds;
 
@@ -10,8 +11,8 @@ public sealed class BondRestSiteOption(Player owner) : CustomRestSiteOption(owne
 {
     public override string OptionId => "NARUTOSAGA_BOND";
 
-    // Placeholder icon until the UI pass.
-    public override string CustomIconPath => ImageHelper.GetImagePath("ui/rest_site/option_smith.png");
+    public override string CustomIconPath =>
+        Art.IfExists($"{Art.Root}/ui/option_bond.png") ?? ImageHelper.GetImagePath("ui/rest_site/option_smith.png");
 
     public override bool IsEnabled => BondRules.HasAnyPairOption(Owner) || BondRules.HasAnyTrioOption(Owner);
 
